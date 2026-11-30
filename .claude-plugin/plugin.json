@@ -11,7 +11,7 @@
   "homepage": "https://github.com/MikolajSapek/vaultcraft",
   "repository": "https://github.com/MikolajSapek/vaultcraft",
   "icon": "./.claude-plugin/icon.png",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
     "obsidian",
     "study",

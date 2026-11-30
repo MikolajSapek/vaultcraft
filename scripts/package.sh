@@ -10,7 +10,7 @@ cd "${REPO_ROOT}"
 version="$(python3 -c 'import json; print(json.load(open(".claude-plugin/plugin.json"))["version"])')"
 out="dist/vaultcraft-${version}.zip"
 out_openai="dist/vaultcraft-${version}-openai.zip"
-files=(.claude-plugin .codex-plugin agents skills assets README.md LICENSE PRIVACY.md TERMS.md)
+files=(.claude-plugin .codex-plugin agents skills assets README.md LICENSE NOTICE PRIVACY.md TERMS.md)
 
 mkdir -p dist
 rm -f "${out}" "${out_openai}"

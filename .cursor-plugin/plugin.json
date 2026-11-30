@@ -8,7 +8,7 @@
   },
   "homepage": "https://github.com/MikolajSapek/vaultcraft",
   "repository": "https://github.com/MikolajSapek/vaultcraft",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "logo": "assets/logo.svg",
   "keywords": [
     "obsidian",

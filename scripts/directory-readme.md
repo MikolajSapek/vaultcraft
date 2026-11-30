@@ -23,4 +23,4 @@ notes in batches and runs the goal checks in `skills/vaultcraft/references/goal-
 - Writes only inside the vault folder you choose. In claude.ai chat it builds the vault in the sandbox and hands back a zip.
 - Runs no scripts and installs nothing. It sends nothing to any other service.
 
-[Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md) · License: MIT (see LICENSE)
+[Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md) · License: Apache 2.0 (see LICENSE and NOTICE)

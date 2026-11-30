@@ -8,7 +8,7 @@
 
 [![Get it in ChatGPT](https://img.shields.io/badge/Get%20it%20in%20ChatGPT-official%20plugin%20directory-7C5CB8?style=for-the-badge)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-violet.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-violet.svg)](LICENSE)
 [![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-plugin-7C5CB8)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
 [![Obsidian](https://img.shields.io/badge/Obsidian-compatible-7C5CB8)](https://obsidian.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -448,7 +448,7 @@ Codex is used as a review and maintenance tool, not an automatic committer. Ever
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 ---
 

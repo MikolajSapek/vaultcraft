@@ -1,6 +1,6 @@
 # Terms of use
 
-vaultcraft is free, open-source software by Mikołaj Sapek, released under the [MIT License](LICENSE). By installing or using it you agree to these terms.
+vaultcraft is free, open-source software by Mikołaj Sapek, released under the [Apache License 2.0](LICENSE). By installing or using it you agree to these terms.
 
 ## What you get
 
@@ -13,7 +13,7 @@ You are responsible for the materials you give vaultcraft and for having the rig
 
 ## No warranty
 
-vaultcraft is provided "as is", without warranty of any kind, as the MIT License states. Notes are written by an AI assistant and can contain mistakes: check anything you rely on, especially before an exam or a work decision. The author is not liable for any loss arising from its use.
+vaultcraft is provided "as is", without warranty of any kind, as the Apache License 2.0 states. Notes are written by an AI assistant and can contain mistakes: check anything you rely on, especially before an exam or a work decision. The author is not liable for any loss arising from its use.
 
 ## The optional server
 

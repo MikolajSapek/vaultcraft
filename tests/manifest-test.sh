@@ -108,7 +108,7 @@ bash scripts/build-claude-directory.sh "${tmp_dir}/cd"
 diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ is stale: run scripts/build-claude-directory.sh"
 while IFS= read -r f; do
   case "${f}" in
-    */LICENSE) ;;
+    */LICENSE|*/NOTICE) ;;
     *.md|*.txt|*.json|*.yaml|*.yml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) ;;
     *) fail "claude-directory holds a refused file type: ${f}" ;;
   esac
