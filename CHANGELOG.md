@@ -17,7 +17,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 - The `pele` diagram checker is installed only after the user agrees.
 - Removed the `deep-research` and `exa-search` suggestions (third-party search services); web supplements use only the host's own web tools.
 
-
 ## [0.6.1] - 2026-11-10
 
 ### Added
