@@ -558,12 +558,14 @@ On completion or on hitting budget limit, UPDATE this file before your final mes
 For each input:
 
 - **PDFs** - use `Read` (handles PDFs directly; for large PDFs use the `pages` parameter). Then run figure extraction (see below).
-- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir /tmp/`, then Read the resulting PDF.
+- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.
 - **Python files** - read in full; extract imports (library inventory), function signatures, class definitions, key logic blocks.
 - **Jupyter notebooks** - `Read` handles `.ipynb` natively; treat markdown cells as lecture notes, code cells as examples, outputs as verification.
 - **Web supplements** - when a concept is under-explained in the source, use `WebSearch` + `WebFetch` (preferentially Wikipedia, official docs, university lecture notes). Always cite in the note.
 
 **Figure extraction from PDFs (CRITICAL for visual notes):**
+
+Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in `/tmp` or anywhere else outside the vault. Delete that folder at the end of the run.
 
 Run for every PDF that contains diagrams, charts, screenshots, or figures. Skip for text-only PDFs (e.g., pure equation sheets).
 
@@ -573,10 +575,10 @@ which pdfimages || echo "poppler missing: ask the user before running brew insta
 
 # 2. Extract all embedded images from the PDF
 # -png: output as PNG, -p: prefix filenames with page number
-pdfimages -png -p "<source.pdf>" /tmp/fig-extract
+pdfimages -png -p "<source.pdf>" <vault>/.vaultcraft/tmp/fig-extract
 
 # 3. Inspect what was extracted (reject very small images - likely icons/bullets)
-ls -lh /tmp/fig-extract-*.png | awk '$5 > 20k'
+ls -lh <vault>/.vaultcraft/tmp/fig-extract-*.png | awk '$5 > 20k'
 ```
 
 After extraction:
@@ -908,7 +910,7 @@ Before writing any note, initialize an in-memory set of valid wikilink targets:
 
 ```bash
 # Existing notes
-find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > /tmp/registry.txt
+find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > <vault>/.vaultcraft/tmp/registry.txt
 ```
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
@@ -1578,7 +1580,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir <output_dir> <input.pptx>
+soffice --headless --convert-to pdf --outdir <vault>/<Course>/Slides/ <input.pptx>
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -1655,13 +1657,11 @@ for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
 - After conversion, delete `.pptx` / `.docx` sources from `<vault>/<Course>/Slides/` — the PDF replaces them, embeds work, and you save 50–80% disk space.
 
 **Cleanup of source folders:**
-After confirming all files are copied into vault and embeds render correctly (open Obsidian, verify a sample lecture shows the PDF inline), the original course folders on Desktop / Downloads can be moved to Trash via Finder AppleScript:
-
-```bash
-osascript -e 'tell application "Finder" to delete (POSIX file "/path/to/source" as alias)'
-```
+Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
 
 Always copy first (`cp`), never move (`mv`) — vault must have an independent copy.
+
+**Scratch cleanup:** delete `<vault>/.vaultcraft/tmp/` at the end of the run, and leave it out of the zip in a sandbox.
 
 **Audit after embedding:**
 Run the broken-embed check from Phase 9 — `![[L01_slides.pdf]]` should resolve in every lecture note. Slide files become "orphan" in some naive audits because the same filename (`L01_slides.pdf`) exists in multiple courses; a path-aware resolver (Phase 9) avoids that false positive.
@@ -1712,7 +1712,7 @@ Before declaring done:
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks, ≥ 2 flashcards.
-- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>` must print `DONE` (exit 0). It needs Node and installs `pele` next to itself on first run. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>` must print `DONE` (exit 0). It needs Node and the `pele` package; ask the user before it installs `pele` on first run. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 - If Canvas exists: verify it's valid JSON and references real note paths.
 - Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
 
@@ -1817,8 +1817,6 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 | `obsidian-cli` | Programmatic vault ops (bulk rename, bulk move, link verification) | When doing >20 file operations in one pass; replaces manual `Bash` shelling |
 | `json-canvas` | `.canvas` concept-map files | Phase 7 - low priority; only if budget allows and user wants visual overview |
 | `defuddle` | Clean markdown extraction from noisy web pages | Phase 2 supplementary research when a page has ads/nav/comments polluting Read output |
-| `deep-research` | Multi-source web research (firecrawl + exa) with synthesis | When a concept is too under-explained in slides AND requires >2 sources to clarify (e.g., obscure algorithm, recent paper) |
-| `exa-search` | Neural web search for specific papers, university lecture notes | When you need to find a specific paper by topic, a good explanation of a technique, or reference implementations |
 | `docs` | Official library docs via Context7 | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
 | `iterative-retrieval` | Progressive context retrieval for very long documents | When a PDF is >100 pages and you need page-by-page summaries rather than a single Read |
 | `context-engineering` | Meta-skill for optimizing agent context setup | Rare - only if you find yourself thrashing on agent setup issues |
@@ -1826,7 +1824,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 **Priority heuristics:**
 
 - In Phase 2 extraction: prefer direct `Read` for small PDFs/notebooks; invoke `iterative-retrieval` only for oversized ones.
-- In web supplements: `WebSearch`+`WebFetch` for one-off facts; `deep-research` for depth; `exa-search` for finding a specific resource.
+- In web supplements: use only your host's own `WebSearch`+`WebFetch`. Send search terms, never the user's file contents.
 - For lab notes with unfamiliar libraries: always invoke `docs` before writing code patterns - prevents invented-API errors.
 - In Phase 8 Tables.md: pure synthesis from your own concept notes - no skills needed.
 

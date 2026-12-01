@@ -32,7 +32,7 @@ Or manually, by following the instructions in that repository.
 
 ## Other skills the agent can use if you have them
 
-`defuddle`, `deep-research`, `exa-search`, `docs` and `iterative-retrieval` are general-purpose skills with their own install paths. None is required:
+`defuddle`, `docs` and `iterative-retrieval` are general-purpose skills with their own install paths. None is required:
 
 - web supplementation falls back to `WebSearch` + `WebFetch`,
 - lab notes skip API verification without `docs`,

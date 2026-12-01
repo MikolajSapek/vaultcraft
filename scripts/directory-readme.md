@@ -19,8 +19,24 @@ notes in batches and runs the goal checks in `skills/vaultcraft/references/goal-
 
 ## What the plugin does on your machine
 
-- Reads only the files and folders you give it.
-- Writes only inside the vault folder you choose. In claude.ai chat it builds the vault in the sandbox and hands back a zip.
-- Runs no scripts and installs nothing. It sends nothing to any other service.
+vaultcraft ships Markdown instructions and a listing icon; it has no executable scripts or install hooks, and no telemetry. The instructions contain shell and Python snippets that Claude may run. When you ask it to
+build a vault, Claude uses its own tools as follows:
+
+- **Reads** the files and folders you point it at, plus the plugin's own templates.
+- **Writes** notes, `.obsidian/` settings, copies of your sources and extracted figures only inside the vault folder you
+  choose. Scratch files go in `<vault>/.vaultcraft/tmp/` and are deleted at the end. vaultcraft does not direct Claude to delete or move files outside that folder. In claude.ai chat it builds the
+  vault in the sandbox and hands back a zip.
+- **Runs local commands** (Claude Code and Cowork, with the `Bash` tool) to read and convert your files and check the
+  vault, for example `pdftotext`, `pdfimages`, `soffice --convert-to pdf`, `textutil`, headless Chrome to print a page
+  to PDF, `find`, `ls`, `awk`, `md5`, `python3` with libraries such as `pymupdf` or `python-pptx`, and `node`, using
+  only what is already installed. It asks you before installing anything (for example poppler, LibreOffice or the
+  `pele` diagram checker).
+- **Uses the web** with Claude's own `WebSearch` and `WebFetch` tools, only to fill a gap your materials leave: search
+  terms based on topics in your materials go out, and pages and openly licensed images come back into the vault, each
+  with its source cited. Your files themselves are not uploaded. It contacts no server run by the author.
+- **Starts worker agents** (`vaultcraft-extractor`, `vaultcraft-writer`, `vaultcraft-drafter`) in Claude Code and Cowork,
+  on your account, with the same file access.
+- **May call other skills you installed yourself** (for example the Obsidian skills or a docs lookup). They work under
+  their own terms; vaultcraft does not need them.
 
 [Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md) · License: Apache 2.0 (see LICENSE and NOTICE)

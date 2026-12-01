@@ -262,9 +262,9 @@ Optional helpers on your own machine: **poppler** (`brew install poppler`) extra
 vaultcraft is instructions plus one small check script: no telemetry, no code that runs on install. When you run it, the assistant:
 
 - reads the files and folders you point it at;
-- writes notes, `.obsidian/` settings and copies of your sources only inside the vault folder you chose (or into the zip in a sandbox);
-- runs local commands such as `pdfimages` and `soffice --convert-to pdf` to extract figures and convert slides. It asks before installing anything;
-- searches the web (your assistant's own web tool) only to fill gaps in a concept, and cites every source in the note. Those search queries leave your machine; your files do not.
+- writes notes, `.obsidian/` settings, copies of your sources and extracted figures only inside the vault folder you chose (or into the zip in a sandbox); scratch files go in `<vault>/.vaultcraft/tmp/` and are deleted at the end;
+- runs local commands such as `pdfimages` and `soffice --convert-to pdf` to extract figures and convert slides. It asks before installing anything, including the `pele` diagram checker;
+- searches and fetches web pages (your assistant's own `WebSearch`/`WebFetch`) only to fill gaps in a concept, may save openly licensed images into `Assets/`, and cites every source in the note. Search terms based on topics in your materials leave your machine; your files themselves are not uploaded.
 - runs `python3 skills/vaultcraft/scripts/check_vault.py <vault>` (standard library only, reads the vault, writes nothing) to check the goal: coverage, links, definitions, examples, visuals (every concept and lecture note needs a Pele diagram or a slide image);
 - in Claude Code and Cowork, starts its own worker agents (`vaultcraft-extractor`, `vaultcraft-writer`, `vaultcraft-drafter`) on your account, with the same file access.
 

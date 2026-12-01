@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-11-30
+
+### Fixed
+
+- Claude directory policy (`DP_TAG_BOUNCE`): the directory README said the plugin "runs no scripts and installs nothing" and "sends nothing to any other service", while its agents use `Bash`, `WebSearch` and `WebFetch`. The README, root README and PRIVACY.md now list every command, write location and web use.
+- The Claude directory listing clarifies that the plugin ships instructions and an icon, while the assistant runs any shell/Python snippets; privacy wording no longer implies the assistant performs no web requests.
+- Scratch files (`soffice` output, `pdfimages` output, the link registry) go in `<vault>/.vaultcraft/tmp/` instead of `/tmp` and are deleted at the end, so "writes only inside the vault folder" is true.
+- The finish phase no longer moves the user's original folders to the Trash with Finder; it tells the user they can delete them.
+- The `pele` diagram checker is installed only after the user agrees.
+- Removed the `deep-research` and `exa-search` suggestions (third-party search services); web supplements use only the host's own web tools.
+
+
 ## [0.6.1] - 2026-11-10
 
 ### Added

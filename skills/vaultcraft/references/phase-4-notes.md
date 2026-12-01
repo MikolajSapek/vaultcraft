@@ -24,9 +24,11 @@ Keep your own budget for decisions: inventory deduplication, the depth-check, so
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
 
+Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.
+
 ```bash
 # Existing notes
-find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > /tmp/registry.txt
+find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > <vault>/.vaultcraft/tmp/registry.txt
 ```
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.

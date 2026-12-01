@@ -4,19 +4,19 @@ vaultcraft is a set of instructions for an AI assistant (Claude, ChatGPT, Codex 
 
 ## What it reads
 
-Only the files, folders and attachments you point it at. These can contain personal data, for example names in meeting notes. vaultcraft does not look for personal data and does not treat it differently.
+Only the files, folders and attachments you point it at, plus the plugin's own templates. These can contain personal data, for example names in meeting notes. vaultcraft does not look for personal data and does not treat it differently.
 
 ## What it writes
 
-Notes, `.obsidian/` settings and copies of your sources, only inside the vault folder you chose. In a sandbox (claude.ai chat, ChatGPT) it gives you the vault as a zip file instead. Nothing is written anywhere else.
+Notes, `.obsidian/` settings, copies of your sources, extracted figures and web images it cites, only inside the vault folder you chose. Scratch files go in `.vaultcraft/tmp/` inside that folder and are deleted at the end of the run. vaultcraft does not direct the assistant to delete or move files outside that folder. In a sandbox (claude.ai chat, ChatGPT) it gives you the vault as a zip file instead.
 
 ## What leaves your machine
 
-- Web search queries, made with your assistant's own web tool, to fill gaps in a concept. Your files are not sent.
+- Web search queries and page requests, made with your assistant's own web tools (for Claude: `WebSearch` and `WebFetch`), to fill gaps in a concept. The search terms are based on topics in your materials; your files themselves are not uploaded.
 - Whatever your assistant provider (Anthropic, OpenAI or Cursor) processes to run the conversation, under that provider's own privacy policy.
 - Only in the ChatGPT and Codex directory version: requests to the optional vaultcraft server, below.
 
-vaultcraft sends nothing to any other service.
+Other than the assistant provider's processing and web tools described above, vaultcraft makes no network requests. If you installed other skills yourself and the assistant calls them, they work under their own terms.
 
 ## Optional vaultcraft server (ChatGPT and Codex directory version only)
 

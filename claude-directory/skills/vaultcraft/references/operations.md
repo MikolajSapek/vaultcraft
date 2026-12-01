@@ -11,8 +11,6 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 | `obsidian-cli` | Programmatic vault ops (bulk rename, bulk move, link verification) | When doing >20 file operations in one pass; replaces manual `Bash` shelling |
 | `json-canvas` | `.canvas` concept-map files | Phase 7 - low priority; only if budget allows and user wants visual overview |
 | `defuddle` | Clean markdown extraction from noisy web pages | Phase 2 supplementary research when a page has ads/nav/comments polluting Read output |
-| `deep-research` | Multi-source web research (firecrawl + exa) with synthesis | When a concept is too under-explained in slides AND requires >2 sources to clarify (e.g., obscure algorithm, recent paper) |
-| `exa-search` | Neural web search for specific papers, university lecture notes | When you need to find a specific paper by topic, a good explanation of a technique, or reference implementations |
 | `docs` | Official library docs via Context7 | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
 | `iterative-retrieval` | Progressive context retrieval for very long documents | When a PDF is >100 pages and you need page-by-page summaries rather than a single Read |
 | `context-engineering` | Meta-skill for optimizing agent context setup | Rare - only if you find yourself thrashing on agent setup issues |
@@ -20,7 +18,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 **Priority heuristics:**
 
 - In Phase 2 extraction: prefer direct `Read` for small PDFs/notebooks; invoke `iterative-retrieval` only for oversized ones.
-- In web supplements: `WebSearch`+`WebFetch` for one-off facts; `deep-research` for depth; `exa-search` for finding a specific resource.
+- In web supplements: use only your host's own `WebSearch`+`WebFetch`. Send search terms, never the user's file contents.
 - For lab notes with unfamiliar libraries: always invoke `docs` before writing code patterns - prevents invented-API errors.
 - In Phase 8 Tables.md: pure synthesis from your own concept notes - no skills needed.
 
