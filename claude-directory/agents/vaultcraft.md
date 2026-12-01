@@ -566,6 +566,7 @@ For each input:
 **Figure extraction from PDFs (CRITICAL for visual notes):**
 
 Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in `/tmp` or anywhere else outside the vault. Delete that folder at the end of the run.
+Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.
 
 Run for every PDF that contains diagrams, charts, screenshots, or figures. Skip for text-only PDFs (e.g., pure equation sheets).
 
@@ -907,6 +908,8 @@ Keep your own budget for decisions: inventory deduplication, the depth-check, so
 **Build the wikilink registry FIRST (enforces Principle 20):**
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
+
+Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.
 
 ```bash
 # Existing notes
