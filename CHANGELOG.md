@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.3] - 2026-12-04
+
+### Fixed
+
+- Claude directory policy refused 0.6.2 ("Remove the images and fonts the plugin doesn't need"): `claude-directory/` no longer bundles `.claude-plugin/icon.png` and its `plugin.json` drops the `icon` key. Without a bundled icon the listing may show the first letter instead. `tests/manifest-test.sh` now fails on any image or font in `claude-directory/` and on an `icon` key there. The repo-root plugin (Claude Code marketplace, Codex, Cursor) and the OpenAI package keep their icons.
+
 ## [0.6.2] - 2026-11-30
 
 ### Fixed

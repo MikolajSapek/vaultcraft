@@ -78,7 +78,7 @@ case "${desc}" in *"<"*|*">"*) fail "SKILL.md description contains angle bracket
 [ -z "$(git ls-files | grep -E '(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)')" ] || fail "OS junk files tracked"
 # The whole repo is the plugin, and the Claude scan holds any image a file names.
 # README images live on the media branch; the only image is the Claude directory icon.
-binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' -e 'claude-directory/.claude-plugin/icon.png' || true)"
+binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' || true)"
 [ -z "${binaries}" ] || fail "binary files tracked (move them to the media branch): ${binaries}"
 while IFS= read -r f; do
   [ "$(wc -c < "${f}")" -le 262144 ] || fail "${f} is over 256 KiB"
@@ -109,10 +109,11 @@ diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ i
 while IFS= read -r f; do
   case "${f}" in
     */LICENSE|*/NOTICE) ;;
-    *.md|*.txt|*.json|*.yaml|*.yml|*.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) ;;
-    *) fail "claude-directory holds a refused file type: ${f}" ;;
+    *.md|*.txt|*.json|*.yaml|*.yml) ;;
+    *) fail "claude-directory holds a refused file type (no images or fonts: directory policy): ${f}" ;;
   esac
   [ "$(head -c2 "${f}")" = '#!' ] && fail "claude-directory file starts with #!: ${f}"
-  case "${f}" in *.png|*.jpg|*.jpeg|*.gif|*.webp|*.ico) ;; *) python3 -c "import sys; b=open(sys.argv[1],'rb').read(); b.decode('utf-8'); sys.exit(b'\\0' in b)" "${f}" || fail "not UTF-8 or NUL byte in ${f}" ;; esac
+  python3 -c "import sys; b=open(sys.argv[1],'rb').read(); b.decode('utf-8'); sys.exit(b'\\0' in b)" "${f}" || fail "not UTF-8 or NUL byte in ${f}"
 done < <(find claude-directory -type f)
+python3 -c "import json,sys; sys.exit('icon' in json.load(open('claude-directory/.claude-plugin/plugin.json')))" || fail "claude-directory plugin.json declares an icon (directory policy refuses bundled images)"
 echo "claude-directory ok"

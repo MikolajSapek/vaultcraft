@@ -19,7 +19,7 @@ notes in batches and runs the goal checks in `skills/vaultcraft/references/goal-
 
 ## What the plugin does on your machine
 
-vaultcraft ships Markdown instructions and a listing icon; it has no executable scripts or install hooks, and no telemetry. The instructions contain shell and Python snippets that Claude may run. When you ask it to
+vaultcraft ships only Markdown instructions and JSON manifests (no images, fonts or binaries); it has no executable scripts or install hooks, and no telemetry. The instructions contain shell and Python snippets that Claude may run. When you ask it to
 build a vault, Claude uses its own tools as follows:
 
 - **Reads** the files and folders you point it at, plus the plugin's own templates.
