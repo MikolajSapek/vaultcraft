@@ -23,5 +23,5 @@ git ls-files -- skills agents | grep -v '^skills/vaultcraft/scripts/' | while re
   mkdir -p "${out}/$(dirname "${f}")"
   cp "${f}" "${out}/${f}"
 done
-cp LICENSE NOTICE PRIVACY.md "${out}/"
+cp LICENSE NOTICE PRIVACY.md SECURITY.md "${out}/"
 cp scripts/directory-readme.md "${out}/README.md"
