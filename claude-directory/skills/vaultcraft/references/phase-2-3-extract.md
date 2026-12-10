@@ -5,29 +5,21 @@
 For each input:
 
 - **PDFs** - use `Read` (handles PDFs directly; for large PDFs use the `pages` parameter). Then run figure extraction (see below).
-- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.
+- **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already installed, then Read the resulting PDF.
 - **Python files** - read in full; extract imports (library inventory), function signatures, class definitions, key logic blocks.
 - **Jupyter notebooks** - `Read` handles `.ipynb` natively; treat markdown cells as lecture notes, code cells as examples, outputs as verification.
 - **Web supplements** - when a concept is under-explained in the source, use `WebSearch` + `WebFetch` (preferentially Wikipedia, official docs, university lecture notes). Always cite in the note.
 
 **Figure extraction from PDFs (CRITICAL for visual notes):**
 
-Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in `/tmp` or anywhere else outside the vault. Delete that folder at the end of the run.
-Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.
+Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in a system temp folder or anywhere else outside the vault. Delete that folder at the end of the run.
+Create the scratch folder before using it.
 
 Run for every PDF that contains diagrams, charts, screenshots, or figures. Skip for text-only PDFs (e.g., pure equation sheets).
 
-```bash
-# 1. Check if poppler is installed (provides pdfimages)
-which pdfimages || echo "poppler missing: ask the user before running brew install poppler"
-
-# 2. Extract all embedded images from the PDF
-# -png: output as PNG, -p: prefix filenames with page number
-pdfimages -png -p "<source.pdf>" <vault>/.vaultcraft/tmp/fig-extract
-
-# 3. Inspect what was extracted (reject very small images - likely icons/bullets)
-ls -lh <vault>/.vaultcraft/tmp/fig-extract-*.png | awk '$5 > 20k'
-```
+1. Check that a PDF image extraction tool is installed. If none is, ask the user before installing one.
+2. Extract every embedded image from the PDF as PNG into `<vault>/.vaultcraft/tmp/`, with the page number in each file name.
+3. Reject very small images (under about 20 KB): they are usually icons or bullets.
 
 After extraction:
 

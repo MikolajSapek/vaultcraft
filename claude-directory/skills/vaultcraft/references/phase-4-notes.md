@@ -2,68 +2,29 @@
 
 ## Phase 4 - Generate Concept Notes
 
-**Token economy - model routing (enforces Principle 18):**
-
-Phase 4 is mostly mechanical (template-filling) but has judgement-heavy edge cases. Apply 3-tier routing:
-
-- **Haiku (`vaultcraft-writer`)** - bulk concept-note writing from briefs. Standard concepts with clear definitions, common formulas, well-known mechanisms.
-- **Sonnet (`vaultcraft-drafter`)** - exemplar notes and hard concepts where the ELI5 analogy needs invention (cross-entropy, backprop, attention, LDA), or where deep extraction is ambiguous and you need to decide whether to split a topic into sub-notes.
-
-Workflow:
+**Work order (Principle 18):**
 
 1. Build the wikilink registry (below).
 2. Assemble per-concept briefs: `{name, source_lecture, key_facts, formula_if_any, example_if_any, difficulty, related_concepts}`.
-3. **Sort the inventory** into two queues: easy/templated (Haiku) vs hard/judgement (Sonnet). `difficulty: 1-3` and well-known concepts → Haiku; `difficulty: 4-5` and abstract/novel concepts → Sonnet.
-4. **Bulk-process the Haiku queue** with `vaultcraft-writer` calls of at most 10 briefs each, up to 5 in parallel (the work loop in Principle 18).
-5. **Send the Sonnet queue to `vaultcraft-drafter`** - these need reasoning, not templating. Its first note of each type is the exemplar for the Haiku writers.
-6. Verify outputs pass the post-audit.
+3. **Write the hard concepts first** (`difficulty: 4-5`, abstract or novel concepts, ambiguous splits): its first note of each type is the exemplar.
+4. **Write the rest** from briefs, template and exemplar, at most 10 notes at a time.
+5. Verify outputs pass the post-audit.
 
-Keep your own budget for decisions: inventory deduplication, the depth-check, sorting the queues, writing briefs and judging the audit. Do NOT write template prose yourself (Haiku) or narrative notes (Sonnet).
+Spend the most care on decisions: inventory deduplication, the depth-check, writing briefs and judging the audit.
 
 **Build the wikilink registry FIRST (enforces Principle 20):**
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
 
-Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.
-
-```bash
-# Existing notes
-find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > <vault>/.vaultcraft/tmp/registry.txt
-```
+Create the scratch folder first if it does not exist. List the names of all existing notes (every `.md` file outside
+`.obsidian/`, without the extension) into `<vault>/.vaultcraft/tmp/registry.txt`.
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
 
 After Phase 4 completes, do a pre-audit sweep:
 
-```bash
-python3 -c "
-import os, re
-vault = '<path>'
-existing = {f[:-3] for r,_,fs in os.walk(vault) for f in fs if f.endswith('.md') and '.obsidian' not in r}
-aliases = set()
-for r,_,fs in os.walk(vault):
-    if '.obsidian' in r: continue
-    for f in fs:
-        if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh:
-            for line in fh:
-                m = re.match(r'^aliases:\s*\[(.*?)\]', line)
-                if m:
-                    aliases.update(a.strip() for a in m.group(1).split(','))
-valid = existing | aliases
-def strip_code(t): return re.sub(r'\`\`\`.*?\`\`\`', '', t, flags=re.DOTALL)
-broken = []
-for r,_,fs in os.walk(vault):
-    if '.obsidian' in r: continue
-    for f in fs:
-        if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh: c = strip_code(fh.read())
-        for m in re.findall(r'\[\[([^\]|#\^]+)', c):
-            if m.strip() not in valid: broken.append((f, m.strip()))
-print(f'Broken: {len(broken)}')
-for b in broken[:20]: print(b)
-"
-```
+Collect every note name plus every alias from the notes' `aliases:` frontmatter. Then, ignoring text inside code
+blocks, list every wikilink whose target is in neither set, with the file it appears in.
 
 Fix every hit before moving to Phase 5. This catches filename drift (plural/singular, L0X prefix) at write time, not post-delivery.
 
@@ -241,7 +202,7 @@ created: <YYYY-MM-DD>
 
 | Field | Value |
 |-------|-------|
-| Website | [company.com](https://company.com) |
+| Website | <company website> |
 | HQ | <City, Country> |
 | Size | <employees / ARR estimate> |
 | Founded | <Year> |

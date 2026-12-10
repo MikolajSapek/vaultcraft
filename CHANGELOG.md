@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-10
+
+### Fixed
+
+- Claude directory policy refused 0.6.3 for shell commands, package manager names, `$VARIABLES`, web addresses and agent steps in the plugin files, and asked for a listing icon. `claude-directory/` now ships the icon again at `.claude-plugin/icon.png` (576 px PNG, no `icon` key), drops `agents/`, `SECURITY.md`, `PRIVACY.md` (the README links it) and `skills/README.md`, drops `$schema` from `plugin.json`, and `scripts/scrub-claude-directory.py` rewrites the command blocks, inline commands, URLs, model-tier and worker-agent steps into plain instructions; the directory README drops the install line. The skill runs its pipeline inline there. `tests/manifest-test.sh` fails on any text the policy flags and checks the icon size. The repo-root plugin (Claude Code marketplace, Codex, Cursor) and the OpenAI package are unchanged.
+
 ## [0.6.3] - 2026-12-04
 
 ### Fixed

@@ -19,7 +19,7 @@ course: COURSE_NAME
 |---|---|---|
 | `CountVectorizer(...)` | Turns text into BoW matrix | [[Bag of Words]] |
 | `word_tokenize(text)` | NLTK tokenizer | [[Tokenization]] |
-| `stemmer.stem(word)` | Porter stemmer | [[Stemming]] |
+| `stem(word)` | Porter stemmer | [[Stemming]] |
 
 (List every non-trivial function the lab uses. Each gets a wikilink to the concept it implements.)
 
@@ -28,8 +28,7 @@ course: COURSE_NAME
 ### Pattern 1 - What this pattern does
 
 ```python
-import ...
-X = CountVectorizer().fit_transform(corpus)
+# imports, then the one line that matters
 ```
 
 **What's happening:** 2–3 line explanation. Highlight the line that matters most.

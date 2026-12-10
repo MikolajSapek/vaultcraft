@@ -78,7 +78,7 @@ case "${desc}" in *"<"*|*">"*) fail "SKILL.md description contains angle bracket
 [ -z "$(git ls-files | grep -E '(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)')" ] || fail "OS junk files tracked"
 # The whole repo is the plugin, and the Claude scan holds any image a file names.
 # README images live on the media branch; the only image is the Claude directory icon.
-binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' || true)"
+binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' -e 'claude-directory/.claude-plugin/icon.png' || true)"
 [ -z "${binaries}" ] || fail "binary files tracked (move them to the media branch): ${binaries}"
 while IFS= read -r f; do
   [ "$(wc -c < "${f}")" -le 262144 ] || fail "${f} is over 256 KiB"
@@ -109,11 +109,30 @@ diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ i
 while IFS= read -r f; do
   case "${f}" in
     */LICENSE|*/NOTICE) ;;
+    claude-directory/.claude-plugin/icon.png) continue ;;
     *.md|*.txt|*.json|*.yaml|*.yml) ;;
     *) fail "claude-directory holds a refused file type (no images or fonts: directory policy): ${f}" ;;
   esac
   [ "$(head -c2 "${f}")" = '#!' ] && fail "claude-directory file starts with #!: ${f}"
   python3 -c "import sys; b=open(sys.argv[1],'rb').read(); b.decode('utf-8'); sys.exit(b'\\0' in b)" "${f}" || fail "not UTF-8 or NUL byte in ${f}"
 done < <(find claude-directory -type f)
-python3 -c "import json,sys; sys.exit('icon' in json.load(open('claude-directory/.claude-plugin/plugin.json')))" || fail "claude-directory plugin.json declares an icon (directory policy refuses bundled images)"
+python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (icon ships at the default path; \$schema is a non-link URL)"
+python3 - claude-directory/.claude-plugin/icon.png <<'PY' || fail "claude-directory icon must be a square PNG, 512 to 2048 px, under 2 MB"
+import struct, sys
+b = open(sys.argv[1], "rb").read()
+w, h = struct.unpack(">II", b[16:24])
+sys.exit(not (b[:8] == b"\x89PNG\r\n\x1a\n" and w == h and 512 <= w <= 2048 and len(b) < 2 * 1024 * 1024))
+PY
+# Directory policy (0.6.3 refusal): no shell commands, install steps, package managers, $VARIABLES, character codes,
+# agent/settings/credential file names or agent steps in ANY file (README included); web addresses only in the
+# top-level README, LICENSE, NOTICE and the link fields of plugin.json.
+policy_re='\$[A-Za-z_{(]|&#[0-9a-zA-Z]+;|^\s*```(bash|sh|shell|zsh|console)\b|\b(npm|npx|pnpm|yarn|pip3?|pipx|brew|curl|wget|uvx?|apt-get|conda|python3|soffice|pdftotext|pdfimages|mkdir|textutil)\b|`(cd|cp|mv|ls|md5|find|grep|cat)[ `]|/plugin install|--marketplace|\bnode <|CLAUDE\.md|AGENTS\.md|settings\.json|\.mcp\.json|\.env\b|SessionStart|PreToolUse|PostToolUse|[Ss]ubagent|\bagents?\b|Agent tool|\bTask\b|\bhooks?\b|maxTurns|\b(Haiku|Sonnet)\b|vaultcraft-(writer|drafter|extractor)|check_vault\.py|check_diagrams\.mjs|[Cc]redential|API key|allowedTools|user_config|CLAUDE_PLUGIN|\b[a-zA-Z_]+\.(stem|mean|fit_transform|walk|read_text|write_text|sub|match|findall|search|path|join|array|top)\b'
+url_re='https?://|www\.|\b[a-z0-9-]+\.(com|org|io|eu|net|run|ai|pl|dev|app)\b'
+policy_hits="$(grep -rnE "${policy_re}" claude-directory --include='*.md' --include='*.json' --include=LICENSE --include=NOTICE | grep -v '^claude-directory/LICENSE:' || true)"
+url_hits="$(grep -rnE "${url_re}" claude-directory --include='*.md' --include='*.json' \
+  | grep -vE '^claude-directory/(README\.md|LICENSE|NOTICE):' \
+  | grep -vE '^claude-directory/\.claude-plugin/plugin\.json:[0-9]+: *"(url|homepage|repository)": "https://' || true)"
+[ -z "${policy_hits}${url_hits}" ] || fail "claude-directory has text the directory policy flags (fix scripts/scrub-claude-directory.py):
+${policy_hits}
+${url_hits}"
 echo "claude-directory ok"

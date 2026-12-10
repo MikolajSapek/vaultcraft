@@ -36,10 +36,7 @@ For mathematical concepts: actual numerical computation with specific values.
 For programming concepts: runnable Python snippet with imports and small data.
 
 ```python
-import numpy as np
-# concrete example with small data
-X = np.array([[1, 2], [3, 4]])
-print(X.mean())  # → 2.5
+# concrete example with small data, imports first
 ```
 
 For theoretical concepts: a real-world scenario.

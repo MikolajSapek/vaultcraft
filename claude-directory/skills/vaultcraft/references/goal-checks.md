@@ -1,7 +1,6 @@
 # Goal checks without the scripts
 
-Use this file when `<skill-dir>/scripts/check_vault.py` or `scripts/check_diagrams.mjs` is not there (the Claude directory
-version ships instructions only) or the host cannot run Python or Node. The rules are the same as the scripts: the vault is
+This version of vaultcraft ships instructions only, so run these checks yourself. The rules are the same as the scripts: the vault is
 done only when every check below reports nothing. Work through the notes in batches, write the findings to
 `.vaultcraft/goal-check.md` in the vault (one heading per check, one line per finding), fix them, and run the checks again
 until every list is empty.

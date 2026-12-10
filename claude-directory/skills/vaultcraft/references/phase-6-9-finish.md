@@ -6,23 +6,14 @@
 
 **Why this matters:** Obsidian renders `![[file.pdf]]` as an inline scrollable PDF viewer. Students can see the original presentation inside the note while reading their summary. Native support for `.pdf` and images only — `.pptx` and `.docx` show as file-link cards without inline preview.
 
-**Required conversion:** if source materials are `.pptx` or `.docx`, convert to PDF first using LibreOffice headless.
-
-```bash
-# Check / install LibreOffice (one-time, ~600 MB on macOS)
-which soffice || echo "LibreOffice missing: ask the user before running brew install --cask libreoffice"
-# Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
-
-# Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir <vault>/<Course>/Slides/ <input.pptx>
-```
-
-For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
+**Required conversion:** if source materials are `.pptx` or `.docx`, convert them to PDF first with an office suite
+that is already installed (LibreOffice in headless mode keeps layout, tables and images). If none is installed, ask
+the user before installing one.
 
 **Workflow:**
 
 1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders).
-2. Identify lecture-to-file mapping by content peek (`pdftotext "$f" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
+2. Identify lecture-to-file mapping by content peek (read the first page of each file). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
 3. Create `<vault>/<Course>/Slides/` directory if missing.
 4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. Delete the source pptx/docx from the vault after a successful conversion (the PDF carries identical content; keeping both wastes 100–500 MB across a course).
@@ -38,37 +29,9 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 7. If the note already contains the marker `Course slides (auto-embedded)`, skip it (idempotent).
 8. Add `source-file: <original filename>` to the lecture note frontmatter so the original mapping is preserved.
 
-**Reference Python embedding script:**
-
-```python
-import re
-from pathlib import Path
-
-def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] = None):
-    txt = note_path.read_text(encoding='utf-8')
-    if "Course slides (auto-embedded)" in txt or f"![[{slide_filename}]]" in txt:
-        return False  # idempotent
-    if txt.startswith("---\n"):
-        end = txt.find("\n---\n", 4)
-        insert_at = end + 5 if end != -1 else 0
-    else:
-        insert_at = 0
-    callout = f"\n> [!example]+ 🎞️ Course slides (auto-embedded)\n> ![[{slide_filename}]]\n"
-    for b in (bonus or []):
-        callout += f"> \n> **Bonus**: ![[{b}]]\n"
-    callout += "\n"
-    note_path.write_text(txt[:insert_at] + callout + txt[insert_at:], encoding='utf-8')
-    return True
-
-# Walk lectures and embed matching slides
-for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
-    m = re.match(r'L(\d+)', note.stem)
-    if not m: continue
-    n = int(m.group(1))
-    slide = VAULT / "ML" / "Slides" / f"L{n:02d}_slides.pdf"
-    if slide.exists():
-        insert_slide_callout(note, slide.name)
-```
+**Embedding rule:** for each lecture note `LNN`, if `Slides/LNN_slides.pdf` exists and the note has no
+`Course slides (auto-embedded)` marker yet, insert the callout right after the frontmatter (or at the top when
+there is none), followed by one `**Bonus**` line per bonus file.
 
 **Same pattern for Examples / Problem Sets** (PS01 ↔ L01, PS02 ↔ L02, etc.):
 
@@ -86,14 +49,14 @@ for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
 
 **File naming hygiene after the import:**
 
-- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (`pdftotext "$f" - | head -10` reveals title/author).
-- Delete duplicate PDFs (compare with `md5 -q`).
+- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (the first page shows title and author).
+- Delete duplicate PDFs (compare file checksums).
 - After conversion, delete `.pptx` / `.docx` sources from `<vault>/<Course>/Slides/` — the PDF replaces them, embeds work, and you save 50–80% disk space.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
 
-Always copy first (`cp`), never move (`mv`) — vault must have an independent copy.
+Always copy first, never move — vault must have an independent copy.
 
 **Scratch cleanup:** delete `<vault>/.vaultcraft/tmp/` at the end of the run, and leave it out of the zip in a sandbox.
 
@@ -146,60 +109,15 @@ Before declaring done:
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks, ≥ 2 flashcards.
-- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>` must print `DONE` (exit 0). It needs Node and the `pele` package; ask the user before it installs `pele` on first run. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+- Verify every diagram by hand with `references/goal-checks.md`.
 - If Canvas exists: verify it's valid JSON and references real note paths.
-- Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
-
-  ```python
-  import os, re
-  vault = '<path>'
-  existing = set()
-  for root, _, fs in os.walk(vault):
-      if '.obsidian' in root: continue
-      for f in fs:
-          if f.endswith('.md'): existing.add(f[:-3])
-  def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
-  broken = []
-  for root, _, fs in os.walk(vault):
-      if '.obsidian' in root: continue
-      for f in fs:
-          if not f.endswith('.md'): continue
-          with open(os.path.join(root, f)) as fh: c = strip_code(fh.read())
-          for m in re.findall(r'\[\[([^\]|#\^]+)(?:[|#\^][^\]]*)?\]\]', c):
-              if m.strip() not in existing: broken.append((f, m.strip()))
-  ```
+- Broken-link audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.
 
   Fix every hit (wrong target → correct; missing but ≥3 refs → stub; missing and <3 refs → plain italic text).
 
 **Bidirectional link audit (studies vaults):**
-Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Run this check:
-
-```python
-import os, re, yaml
-vault = '<path>'
-# Build: concept → declared source lecture
-concept_sources = {}
-for root, _, fs in os.walk(vault):
-    for f in fs:
-        if not f.endswith('.md') or '.obsidian' in root: continue
-        txt = open(os.path.join(root, f)).read()
-        fm = re.match(r'^---\n(.*?)\n---', txt, re.DOTALL)
-        if fm:
-            try:
-                meta = yaml.safe_load(fm.group(1))
-                if meta.get('tags') and 'concept' in str(meta.get('tags', '')):
-                    src = str(meta.get('source', ''))
-                    lec = re.search(r'\[\[(.+?)\]\]', src)
-                    if lec: concept_sources[f[:-3]] = lec.group(1)
-            except: pass
-# Check each lecture's "Concepts introduced" section contains its declared concepts
-for concept, lecture in concept_sources.items():
-    lec_path = os.path.join(vault, 'Lectures', lecture + '.md')  # adjust path as needed
-    if not os.path.exists(lec_path): continue
-    lec_txt = open(lec_path).read()
-    if f'[[{concept}]]' not in lec_txt:
-        print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')
-```
+Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Check: for every concept note, read the lecture named in its `source:` frontmatter and confirm that lecture's
+`## Concepts introduced` section links to the concept.
 
 For every gap found: add `[[ConceptName]]` to the lecture's `## Concepts introduced` section.
 

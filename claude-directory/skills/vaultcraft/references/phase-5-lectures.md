@@ -4,7 +4,7 @@
 
 **Choose format from Principle 16 based on user's answer in Phase 1. Respect depth setting (lean/standard/thorough) from Phase 1.**
 
-**Token economy:** lecture notes are also templatable. `vaultcraft-drafter` (Sonnet) writes L01 as the quality exemplar. If depth=lean or depth=standard with Study Sheet format, or Format (c) Golden Template, send the remaining lectures to `vaultcraft-writer` (Haiku) with L01 as the exemplar (Principle 18). For depth=thorough with Detailed Lecture Notes format, keep every lecture with the drafter.
+**Work order:** write L01 first as the quality exemplar, then the remaining lectures in the same format and depth with L01 as the model (Principle 18).
 
 Formats (a) and (b) share this skeleton (Format (c) has its own fixed skeleton further below):
 
@@ -249,6 +249,6 @@ Quality checklist for Format (c) - verify before marking a note done:
 - Every first mention of a concept gets a `[[wikilink]]`. No exceptions.
 - Comparison tables for any 2+ alternatives compared in slides.
 - Mermaid diagrams for pipelines, state machines, hierarchies.
-- Formulas in LaTeX ($inline$, $$display$$).
+- Formulas in LaTeX: single dollar signs inline, double dollar signs for display.
 - Preserve exam questions section - it is mandatory, don't shrink.
 - **For labs specifically**: include key Python patterns in a `## Core code patterns` section, each with 3–8 line snippets and "What's happening" + "Gotcha" annotations. Full lab script can go in a collapsible `> [!example]- Full lab script` callout.

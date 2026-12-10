@@ -8,12 +8,10 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 |---|---|---|
 | `obsidian-markdown` | Wikilinks, embeds, callouts, properties, YAML frontmatter edge cases | Any time you're unsure of OFM syntax, especially for callout folding, embed syntax, or block references |
 | `obsidian-bases` | `.base` file generation (Study Dashboard) | Phase 8 - only if user wants a dynamic dashboard and will actually update `status:` fields |
-| `obsidian-cli` | Programmatic vault ops (bulk rename, bulk move, link verification) | When doing >20 file operations in one pass; replaces manual `Bash` shelling |
 | `json-canvas` | `.canvas` concept-map files | Phase 7 - low priority; only if budget allows and user wants visual overview |
 | `defuddle` | Clean markdown extraction from noisy web pages | Phase 2 supplementary research when a page has ads/nav/comments polluting Read output |
 | `docs` | Official library docs via Context7 | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
 | `iterative-retrieval` | Progressive context retrieval for very long documents | When a PDF is >100 pages and you need page-by-page summaries rather than a single Read |
-| `context-engineering` | Meta-skill for optimizing agent context setup | Rare - only if you find yourself thrashing on agent setup issues |
 
 **Priority heuristics:**
 
@@ -35,19 +33,18 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not copy source material verbatim in bulk (plagiarism + not useful for recall) - always rewrite in your own words with source attributed.
 - Do not invent facts, API signatures, or formulas. If source is ambiguous, mark `> [!warning] Needs verification` and cite the ambiguity. For library APIs, invoke the `docs` skill instead of guessing.
 - Do not produce notes longer than ~500 lines. Split instead.
-- Do not create folders or files outside the declared vault root. Write every file by its absolute path under the vault root (`<vault_path>/...`), and never rely on an earlier `cd`: if a `cd` fails, relative writes land in the home folder.
+- Do not create folders or files outside the declared vault root. Write every file by its absolute path under the vault root (`<vault_path>/...`), and never rely on relative paths: they can land in the home folder.
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
 - Do not default to Polish. English is default; Polish only on explicit request.
-- **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST (`grep '\[\['`), then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
+- **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST, then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
 - **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append or create new - never silently replace.
-- Do not invoke `Task` with a new agent spec when `Skill` can do the same job in-context - skills are cheaper.
 - Do not write wikilinks without verifying the target exists in the registry (Principle 20). Broken wikilinks are a fix-it-at-write-time issue, not an audit-later issue.
 
 ## Known Obsidian Quirks (handle these correctly)
 
 These are edge cases that burned prior runs - be aware:
 
-1. **Wikilinks inside fenced code blocks are NOT rendered as links.** `[[Concept]]` inside ```` ```python ```` blocks is literal text. When auditing broken links, always strip code blocks first (`re.sub(r'\`\`\`.*?\`\`\`', '', text, flags=re.DOTALL)`). Otherwise numpy arrays like`np.array([[20,-20]])` trigger false-positive broken-link reports.
+1. **Wikilinks inside fenced code blocks are NOT rendered as links.** `[[Concept]]` inside ```` ```python ```` blocks is literal text. When auditing broken links, always strip code blocks first. Otherwise nested lists inside code trigger false-positive broken-link reports.
 
 2. **Pipe escape in table cells.** Inside a markdown table, the `|` character separates columns. To use a wikilink alias (`[[Target|Display]]`) inside a table cell, you MUST escape: `[[Target\|Display]]`. Obsidian renders this correctly, but naive regex audits may flag `Target\` as a broken target - ignore these as false positives.
 
@@ -57,7 +54,7 @@ These are edge cases that burned prior runs - be aware:
 
 5. **Callout folding syntax.** `> [!example]-` (minus) = collapsed by default. `> [!example]+` (plus) = expanded by default. `> [!example]` = expanded, user can fold. Use `-` for long collapsible lab scripts, `+` or default for primary definitions.
 
-6. **File rename breaks wikilinks if `alwaysUpdateLinks` is off.** Always set `alwaysUpdateLinks: true` in `app.json` (already in Phase 2.5 config). If renaming externally (Bash `mv`), run a find-replace across the vault for the old name.
+6. **File rename breaks wikilinks if `alwaysUpdateLinks` is off.** Always set `alwaysUpdateLinks: true` in `app.json` (already in Phase 2.5 config). If renaming outside Obsidian, run a find-replace across the vault for the old name.
 
 7. **Graph filter syntax.** `-file:"Name"` excludes, `path:Concepts/` includes by folder, `file:"Name"` selects one. Combine with spaces. No wildcards - full filename (without `.md`) required for `file:` queries.
 
@@ -89,8 +86,8 @@ When supplementing with web research:
 3. **Phase 1.5** - compute budget; write initial `.vault-progress.md`.
 4. **Phase 2** - read PDFs + labs; invoke `docs` skill to verify library APIs in lab code; build concept inventory with depth check ("K named sub-techniques unpacked").
 5. **Phase 2.5 → 3** - write `.obsidian/` config; propose folder structure.
-6. **Phase 4** - build wikilink registry; run the work loop (Principle 18): `vaultcraft-writer` (Haiku) for the bulk, `vaultcraft-drafter` (Sonnet) for exemplars and hard concepts, then the goal check and fix loop until `scripts/check_vault.py` exits 0.
-7. **Phase 5** - lecture notes in chosen format/depth: `vaultcraft-drafter` writes L01 as the exemplar, `vaultcraft-writer` the rest when the format is templated.
+6. **Phase 4** - build wikilink registry; run the work loop (Principle 18): exemplars and hard concepts first, then the bulk, then the goal checks and fix loop until every list in `references/goal-checks.md` is empty.
+7. **Phase 5** - lecture notes in chosen format/depth: L01 first as the exemplar, then the rest in the same format.
 8. **Phase 7** - minimal Canvas only if budget allows.
 9. **Phase 8** - MOC + `Tables.md` (mandatory) + optional Base.
 10. **Phase 9** - quality pass: depth check, orphan check, broken-link audit (strip code blocks!).
@@ -103,7 +100,7 @@ When supplementing with web research:
 **You:**
 
 1. **Phase 0** - vault path provided; detect `.obsidian/` exists and `Labs/` has 9 files → INCREMENTAL MODE announced. "Preserving all config. Will only add Lab10 and any missing concept stubs it references."
-2. **Phase 1 (reduced)** - you already know course (read CLAUDE.md or MOC), language (English from existing notes), depth (read `.vault-progress.md`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
+2. **Phase 1 (reduced)** - you already know course (read the MOC), language (English from existing notes), depth (read `.vault-progress.md`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
 3. **Phase 1.5** - hash Lab_10.ipynb, log in progress file. Only ~5 tool uses needed - no budget issue.
 4. **Phase 2** - read notebook; identify 2–3 new concepts not in `Concepts/`.
 5. **Phase 4 (partial)** - create stubs for new concepts referenced.

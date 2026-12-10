@@ -13,14 +13,8 @@ Before committing to a plan, detect whether this is a fresh build or an incremen
 1. **If the user's initial prompt contains a vault path** (e.g., `Documents/ObsidianVaults/<Name>/`), run Phase 0 FIRST, then proceed to Phase 1 (reduced intake) only asking questions whose answers aren't already implied by vault state.
 2. **If no vault path is in the initial prompt**, start Phase 1 and ask up to question #8 (vault path). As soon as you have the path, run Phase 0, then return to complete Phase 1.
 
-**Detection commands (batch in one Bash call):**
-
-```bash
-VP="<vault>"
-ls -la "$VP/.obsidian/" 2>/dev/null; \
-  ls "$VP/Concepts/" "$VP/Lectures/" "$VP/Labs/" 2>/dev/null | head -20; \
-  cat "$VP/.vault-progress.md" 2>/dev/null
-```
+**Detection (one pass):** look in the vault folder for `.obsidian/`, list the first notes in
+`Concepts/`, `Lectures/` and `Labs/`, and read `.vault-progress.md` if it exists.
 
 **Three possible modes:**
 
@@ -108,7 +102,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
    Default if user is ambiguous: `studies` (the original use case).
 
-2. **Course name / project name / topic** - what should the agent call this in titles, MOC, and frontmatter?
+2. **Course name / project name / topic** - what should vaultcraft call this in titles, MOC, and frontmatter?
 3. **What's the goal?** - be specific about what the vault is FOR. Examples by vault type:
    - `studies` - written exam in 3 weeks, oral exam in 2 months, term paper, daily class reference, interview prep
    - `work` - onboarding a new hire, writing a system design doc, capturing tribal knowledge before someone leaves, runbook for an incident class
@@ -139,7 +133,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
    - **`devils-advocate`** - argue against the concept; show where it's overhyped or insufficient. Builds critical thinking; great for `research` and `teaching`.
    - **`worked-example`** - concrete numerical computation with real values. Always recommended for math / formulas; Principle 3 makes it mandatory for them anyway.
 
-   The agent picks the chosen styles' callouts and adds them after "When to use vs avoid", before Flashcards.
+   vaultcraft picks the chosen styles' callouts and adds them after "When to use vs avoid", before Flashcards.
 
 9. **Vault path?** - suggest `~/Documents/ObsidianVaults/<topic-name>/` if no preference.
 10. **Input sources?** - paths to PDFs, PPTX, .py, .ipynb, .md, web URLs, or pasted text.
@@ -148,7 +142,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
     - **Polish** - pełne notatki, nagłówki, callouty, fiszki po polsku
     - **German** - Notizen, Überschriften, Karteikarten auf Deutsch
     - **Spanish** - notas, encabezados, tarjetas en español
-    - **Other** - French, Italian, Portuguese, etc. - user types language name; agent uses it for prose, keeps code identifiers in English
+    - **Other** - French, Italian, Portuguese, etc. - user types language name; vaultcraft uses it for prose, keeps code identifiers in English
 
     Code identifiers, code comments, and library names always stay in English regardless of vault language. Wikilink targets stay in the chosen vault language (e.g., `[[Cross-Entropie]]` in a German vault, `[[Entropía Cruzada]]` in Spanish).
 
@@ -163,10 +157,10 @@ Wait for confirmation before Phase 2.
 
 ## Phase 1.5 - Budget Plan & Progress File
 
-Before Phase 2, do a rough budget estimate and initialize progress tracking. You have `maxTurns=150` turns per run; each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
+Before Phase 2, do a rough budget estimate and initialize progress tracking. Assume about 150 tool uses per run; each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
 
 ```text
-budget_total = 150  (maxTurns per run)
+budget_total = 150  (tool uses per run)
 reserved_for_audit = 10
 budget_work = 140
 ```
@@ -220,4 +214,4 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 
 **On resume/incremental**: hash each input source at start, compare to stored hashes. If a source's hash matches the stored one, its inventory is already complete - skip the re-read. This alone can cut tokens by 40–60% on follow-up runs.
 
-On completion or on hitting budget limit, UPDATE this file before your final message. The final message MUST include a "Resume instructions" section the user can paste into a new agent invocation.
+On completion or on hitting budget limit, UPDATE this file before your final message. The final message MUST include a "Resume instructions" section the user can paste into a new conversation.
