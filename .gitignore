@@ -23,3 +23,4 @@ dist/
 
 # Pele installed by check_diagrams.mjs on first run
 skills/vaultcraft/scripts/.pele/
+__pycache__/
