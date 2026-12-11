@@ -151,7 +151,7 @@ bold (weight 700) at 1.05em.
 
 `concept-cards.css` - concept notes look like study cards (H1 accent border, H2 left-border, rounded code blocks).
 
-**Community plugins** - create `<vault_path>/Plugin guide` (absolute path) that lists the plugins to turn on (do NOT add them yourself). List differs by vault type:
+**Community plugins** - create `<vault_path>/Plugin guide` (absolute path) that names the optional Obsidian plugins the vault works best with. List differs by vault type:
 
 For **`studies`** vaults:
 
@@ -224,10 +224,7 @@ TASK FROM "Meetings" WHERE !completed
 
 ````
 
-After generating the dashboard, tell the user: *"Dashboard created. Open Obsidian and enable the Kanban plugin (Settings → Community plugins) to activate the board view."*
-
-After writing config files, tell the user (English):
-> "Vault configured. To activate everything: open Obsidian, enable Community Plugins (Settings → Community plugins → Turn on), and add the plugins listed in `Plugin guide` (~2 min)."
+After writing config files, tell the user (English): "Vault configured. Open the folder as a vault in Obsidian."
 
 ## Phase 3 - Plan the Vault Structure
 

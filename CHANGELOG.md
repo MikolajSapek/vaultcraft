@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.10] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.9 only for "install" in `references/phase-2-3-extract.md`: steps telling the user to turn on and add Obsidian community plugins. The directory build now only names those optional plugins and tells the user to open the folder as a vault.
+
 ## [0.6.9] - 2026-12-11
 
 ### Fixed

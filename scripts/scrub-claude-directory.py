@@ -379,6 +379,11 @@ FINAL = [
      "references. Do not call other skills.\n\n"),
     ("skills/vaultcraft/references/phase-6-9-finish.md", r"Generate via the `obsidian-bases` skill: ", "Write by hand: "),
     ("skills/*", r"README_PLUGINS|README_plugins", "Plugin guide"),
+    # 0.6.9 refusal: "skills/vaultcraft/references/phase-2-3-extract.md (install)": steps telling the user to turn on and add Obsidian community plugins.
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"that lists the plugins to turn on \(do NOT add them yourself\)", "that names the optional Obsidian plugins the vault works best with"),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"After generating the dashboard, tell the user: \*\"Dashboard created\.[^\n]*\n", ""),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"After writing config files, tell the user \(English\):\n> \"Vault configured\.[^\n]*\n",
+     "After writing config files, tell the user (English): \"Vault configured. Open the folder as a vault in Obsidian.\"\n"),
     ("skills/vaultcraft/SKILL.md", r"zip it as `<name>-vault\.zip` and", "pack it into one zip archive named after the vault and"),
     ("skills/*", r"([\w\]\)>}*-])\.md\b", r"\1"),
 ]
