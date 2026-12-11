@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.8] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.7 only for the bundled icon ("images or fonts that the automated review can't check"); every text finding was cleared. `claude-directory/` ships no image again, and `tests/manifest-test.sh` refuses any.
+
 ## [0.6.7] - 2026-12-11
 
 ### Fixed
