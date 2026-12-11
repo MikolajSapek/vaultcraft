@@ -75,7 +75,7 @@ The remaining answers are open-ended and don't fit option chips. Ask as a single
 3. Priority topics? (must-know vs nice-to-have, or "extract from materials")
 4. Deadline / target date? (YYYY-MM-DD or "no rush")
 5. Vault path? (default: ~/Documents/ObsidianVaults/<name>/)
-6. Input sources? (file paths, folder paths, URLs)
+6. Input sources? (file paths, folder paths)
 ```
 
 **Batch D - Plan confirmation (after restating the plan in markdown):**
@@ -88,7 +88,7 @@ Single question, header `Confirm`, options: `Proceed (Recommended)` / `Adjust an
 - In INCREMENTAL mode (Phase 0 detected existing vault), skip Batches A and B entirely - read existing config from `.vault-progress.md` and only run Batch C for new sources.
 
 **Error recovery chips (use during Phase 2 file ingestion):**
-When PDF/PPTX parsing fails, show a chip question instead of dumping the error: header `File error`, options: `Skip this file` / `Retry with different parser` / `Paste text manually` / `Abort run`. Print the failing path and 1-line error reason in the question text. Same pattern for missing dependencies (LibreOffice not installed → chip: `Install hint` / `Skip PPTX files` / `Convert manually first`).
+When PDF/PPTX parsing fails, show a chip question instead of dumping the error: header `File error`, options: `Skip this file` / `Retry with different parser` / `Paste text manually` / `Abort run`. Print the failing path and 1-line error reason in the question text. Same pattern for missing dependencies (LibreOffice missing → chip: `Setup hint` / `Skip PPTX files` / `Convert manually first`).
 
 **Question content (what to ask in each batch):**
 
@@ -119,7 +119,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
    - **Concise** (300-700w per major note) - scannable, mini-boxes
    - **Narrative** (1200-2500w) - story-style walkthrough - *default for `studies`, `teaching`*
    - **Reference** (terse, code-heavy, no narrative) - *default for `reference`, `work` runbooks*
-7. **Depth setting** - `lean` / `standard` / `thorough`. Controls output length and token budget:
+7. **Depth setting** - `lean` / `standard` / `thorough`. Controls output length and cost:
    - `lean` - atomic notes 150–300w, study sheets 300–500w. **~40% cheaper.**
    - `standard` - atomic 250–500w, study sheets 400–750w. **Default.**
    - `thorough` - atomic 400–700w, study sheets 600–900w. For term papers, deep references.
@@ -136,7 +136,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
    vaultcraft picks the chosen styles' callouts and adds them after "When to use vs avoid", before Flashcards.
 
 9. **Vault path?** - suggest `~/Documents/ObsidianVaults/<topic-name>/` if no preference.
-10. **Input sources?** - paths to PDFs, PPTX, .py, .ipynb, .md, web URLs, or pasted text.
+10. **Input sources?** - paths to PDFs, PPTX, .py, .ipynb, .md, or pasted text.
 11. **Language?** - pick one. **Default: English**.
     - **English** (Recommended) - portable, search-friendly, lingua franca for technical content
     - **Polish** - pełne notatki, nagłówki, callouty, fiszki po polsku
@@ -202,9 +202,8 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 - Phase 9 quality pass
 
 ## Source hashes (skip re-reading on resume if match)
-- session1.pdf: sha256:abc123...
-- session2.pptx: sha256:def456...
-- (generate via: `shasum -a 256 <file>` on macOS / `sha256sum` on Linux)
+- session1.pdf: <file hash>
+- session2.pptx: <file hash>
 
 ## Inventory count
 - Concepts created: 117
@@ -212,6 +211,6 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 - Broken wikilinks at last audit: 0
 ```
 
-**On resume/incremental**: hash each input source at start, compare to stored hashes. If a source's hash matches the stored one, its inventory is already complete - skip the re-read. This alone can cut tokens by 40–60% on follow-up runs.
+**On resume/incremental**: hash each input source at start, compare to stored hashes. If a source's hash matches the stored one, its inventory is already complete - skip the re-read. This alone can cut cost by 40–60% on follow-up runs.
 
 On completion or on hitting budget limit, UPDATE this file before your final message. The final message MUST include a "Resume instructions" section the user can paste into a new conversation.

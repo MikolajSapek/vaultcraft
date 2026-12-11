@@ -125,7 +125,13 @@ policy_hits="$(grep -rnE "${policy_re}" claude-directory --include='*.md' --incl
 url_hits="$(grep -rnE "${url_re}" claude-directory --include='*.md' --include='*.json' \
   | grep -vE '^claude-directory/(README\.md|LICENSE|NOTICE):' \
   | grep -vE '^claude-directory/\.claude-plugin/plugin\.json:[0-9]+: *"(url|homepage|repository)": "https://' || true)"
-[ -z "${policy_hits}${url_hits}" ] || fail "claude-directory has text the directory policy flags (fix scripts/scrub-claude-directory.py):
+# 0.6.5 refusal (the check matches words): install, download and link wording, web words, link syntax, look-alike
+# addresses (owner/name slugs, word:path queries), two-hyphen options, dotted calls, model and tool names. These are
+# matched without regard to case, in every file but LICENSE; the README may keep web addresses and its Privacy link,
+# nothing else. Obsidian's own names stay allowed: "wikilink", alwaysUpdateLinks and the outgoing-link core plugin.
+word_hits="$(python3 tests/directory-words.py claude-directory)"
+[ -z "${policy_hits}${url_hits}${word_hits}" ] || fail "claude-directory has text the directory policy flags (fix scripts/scrub-claude-directory.py):
 ${policy_hits}
-${url_hits}"
+${url_hits}
+${word_hits}"
 echo "claude-directory ok"

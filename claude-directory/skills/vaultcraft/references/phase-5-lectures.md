@@ -186,7 +186,7 @@ A "Do not confuse with" column is worth more than a definition restated, because
 
 ## 2. Keep going for eight to eleven numbered sections
 
-Use `> [!warning]` for a trap, `> [!example]` for a worked case, `> [!quote]` for a primary source. Use fenced code blocks for anything executable, and `$...$` or `$$...$$` for mathematics.
+Use `> [!warning]` for a trap, `> [!example]` for a worked case, `> [!quote]` for a primary source. Use fenced code blocks for anything executable, and LaTeX between dollar signs (single inline, double for display) for mathematics.
 
 ## Running through the deck
 
@@ -238,7 +238,7 @@ Quality checklist for Format (c) - verify before marking a note done:
 
 - [ ] PDF embedded in a `[!example]+` callout; 6-11 figures extracted with DESCRIPTIVE names, each followed by a bold "**Read the visual.**" lead-in
 - [ ] TL;DR is prose paragraphs stating the argument; numbered section headings are claims, not labels; `## Navigate this lecture` mermaid present
-- [ ] All concepts linked to concept notes via wikilinks; Key terms table exam-ready
+- [ ] All concepts connected to concept notes via wikilinks; Key terms table exam-ready
 - [ ] Exam cues carry model answers, not bare questions; any flashcards (optional) are ≤15 words
 - [ ] Relations section connects course hub + prerequisites; sources cited explicitly
 

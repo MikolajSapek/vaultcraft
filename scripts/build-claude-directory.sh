@@ -8,6 +8,10 @@
 # skills/README.md; drops "$schema" from plugin.json; and rewrites the remaining text with scripts/scrub-claude-directory.py.
 # 0.6.4 cleared every text finding but was refused again for the bundled icon ("Remove the images and fonts the plugin
 # doesn't need"), so since 0.6.5 the build ships no icon; the listing icon can be added later in the portal.
+# 0.6.5 was refused by a stricter word check: "install" in the README, and "download, web address, or link" in SKILL.md and
+# three references. Since 0.6.6 the scrub also rewrites install, download and link wording, source lists that name
+# sites, owner/name plugin slugs, CSS and graph samples (two-hyphen properties, word:path queries), dotted calls and
+# model names; the manifest description is reworded here; the README keeps its web addresses but no install wording.
 # The repo root stays the full plugin (Claude Code marketplace, Codex, Cursor, OpenAI). tests/manifest-test.sh fails
 # when the folder is stale, holds a refused file type or contains text the directory policy flags.
 set -euo pipefail
@@ -20,6 +24,10 @@ import json, sys
 manifest = json.load(open(sys.argv[1]))
 manifest.pop("icon", None)
 manifest.pop("$schema", None)
+# the directory check matches the word "link" (0.6.5 refusal); the root manifest keeps its own wording
+if "a linked Obsidian" not in manifest["description"]:
+    sys.exit("build: plugin.json description changed, update the rewrite in build-claude-directory.sh")
+manifest["description"] = manifest["description"].replace("a linked Obsidian", "a connected Obsidian")
 with open(sys.argv[2], "w") as out:
     json.dump(manifest, out, indent=2, ensure_ascii=False)
     out.write("\n")

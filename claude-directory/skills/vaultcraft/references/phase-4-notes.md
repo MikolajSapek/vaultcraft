@@ -106,7 +106,7 @@ What is the formula for <X>?::<formula>
 When to AVOID <Name>?::<condition>
 
 ---
-**Sources:** `<slide-or-pdf-filename>`, [wikipedia](<url>)
+**Sources:** `<slide-or-pdf-filename>`, <outside source name>
 
 ````
 
@@ -147,7 +147,7 @@ created: <YYYY-MM-DD>
 
 ## Context
 
-<Why this meeting happened. Link to project or previous meeting.>
+<Why this meeting happened. Point to project or previous meeting.>
 
 ## Discussion
 
@@ -304,7 +304,7 @@ created: <YYYY-MM-DD>
 |---------|---------|
 | Email | <email> |
 | Phone | <phone> |
-| LinkedIn | [Profile](<url>) |
+| LinkedIn | <profile> |
 
 ## Documents
 

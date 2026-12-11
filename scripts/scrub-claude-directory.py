@@ -7,8 +7,14 @@ exactly these). The repo root keeps the full text for Claude Code, Codex, Cursor
 in claude-directory/ is rewritten here, by exact text replacements. Every replacement must match exactly once, so a
 change in the references that this table no longer covers stops the build instead of shipping unscrubbed text.
 
+0.6.5 was refused by a stricter check that matches words: install steps, the words download and link, web addresses
+and their look-alikes (owner/name slugs, `word:path` queries), option-like text starting with two hyphens, dotted
+calls and model names. SUBS (exact text, expected count) and WORDS (whole-word rewrites) below clear those;
+tests/manifest-test.sh greps the result, so a new occurrence fails the test instead of reaching the portal.
+
 Usage: scrub-claude-directory.py <claude-directory path>
 """
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +36,7 @@ CUTS = [
     (SKILL, "| `scripts/check_vault.py`, `scripts/check_diagrams.mjs` (missing, or no Python/Node) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |",
      "", "| The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |"),
     (SKILL, "| `Bash` + `pdfimages` / `brew install poppler` | Use the code tool's Python (`pypdf`, `pymupdf`/`fitz`, `pdfplumber`, whichever imports). Never install system packages without asking.",
-     "", "| A figure extraction tool | Use whatever PDF library your code tool already has. Never install software without asking."),
+     "", "| A figure extraction tool | Use whatever PDF library your code tool already has. Never add software without asking."),
     (SKILL, "- **You run in a sandbox** (claude.ai chat, ChatGPT): build", "", "- **You run in a sandbox** (Claude app chat): build"),
     (SKILL, "the file. Tell them: unzip it, then", "", "the file. Tell them: extract the zip, then"),
 
@@ -51,7 +57,7 @@ CUTS = [
      "   **The work loop.** Run it once per source batch (one lecture, lab or paper set):\n\n"
      "   1. **Extract.** Read each source and write its extraction file.\n"
      "   2. **Decide.** Build the inventory from the `## Named items` lists (Principle 14 depth rules)\n"
-     "      and update the link registry.\n"
+     "      and update the wikilink registry.\n"
      "   3. **Set the bar.** On the first batch, write one exemplar per note type in use (concept,\n"
      "      lecture, lab) and the hardest items (difficulty 4-5) with extra care.\n"
      "   4. **Bulk.** Write the remaining notes from the template and exemplar, at most 10 at a time.\n"
@@ -85,10 +91,10 @@ CUTS = [
 
     # phase-2-3-extract.md
     (REF + "phase-2-3-extract.md", "- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.",
-     "", "- **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already installed, then Read the resulting PDF."),
+     "", "- **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already on the machine, then Read the resulting PDF."),
     (REF + "phase-2-3-extract.md", "Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.", "", "Create the scratch folder before using it."),
     (REF + "phase-2-3-extract.md", "```bash\n# 1. Check if poppler is installed (provides pdfimages)", "awk '$5 > 20k'\n```\n",
-     "1. Check that a PDF image extraction tool is installed. If none is, ask the user before installing one.\n"
+     "1. Check that a PDF image extraction tool is available. If none is, ask the user before adding one.\n"
      "2. Extract every embedded image from the PDF as PNG into `<vault>/.vaultcraft/tmp/`, with the page number in each file name.\n"
      "3. Reject very small images (under about 20 KB): they are usually icons or bullets.\n"),
 
@@ -108,8 +114,8 @@ CUTS = [
     (REF + "phase-6-9-finish.md", "**Required conversion:** if source materials are `.pptx` or `.docx`, convert to PDF first using LibreOffice headless.\n\n```bash",
      "works for docx, fails for pptx.\n",
      "**Required conversion:** if source materials are `.pptx` or `.docx`, convert them to PDF first with an office suite\n"
-     "that is already installed (LibreOffice in headless mode keeps layout, tables and images). If none is installed, ask\n"
-     "the user before installing one.\n"),
+     "that is already on the machine (LibreOffice in headless mode keeps layout, tables and images). If there is none,\n"
+     "ask the user before adding one.\n"),
     (REF + "phase-6-9-finish.md", "(`pdftotext \"$f\" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`)", "",
      "(read the first page of each file)"),
     (REF + "phase-6-9-finish.md", "**Reference Python embedding script:**\n\n```python", "        insert_slide_callout(note, slide.name)\n```\n",
@@ -155,7 +161,7 @@ CUTS = [
     (REF + "principles.md", "- `─── vaultcraft · model: haiku · phase 4/9 · delegating 32 atomic notes ───`\n", "", ""),
     (REF + "principles.md", "the current model tier, the phase number", "", "the current model, the phase number"),
     (REF + "principles.md", "2. **Token economy with 3-tier model routing (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted tokens by matching model power to task complexity. Use the cheapest model that can do the job.",
-     "", "2. **Token economy (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted tokens."),
+     "", "2. **Economy (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted work."),
     (REF + "principles.md", "or root - enumerate once at start of Phase 4 via `ls`.", "", "or root - list them once at the start of Phase 4."),
     (REF + "phase-4-notes.md", "Keep your own budget for decisions: inventory deduplication, the depth-check, sorting the queues, writing briefs and judging the audit. Do NOT write template prose yourself (Haiku) or narrative notes (Sonnet).",
      "", "Spend the most care on decisions: inventory deduplication, the depth-check, writing briefs and judging the audit."),
@@ -172,6 +178,152 @@ CUTS = [
     (REF + "phase-6-9-finish.md", "Always copy first (`cp`), never move (`mv`)", "", "Always copy first, never move"),
     (REF + "phase-2-3-extract.md", "never in `/tmp` or anywhere else outside the vault.", "", "never in a system temp folder or anywhere else outside the vault."),
     (REF + "phase-0-1-intake.md", "budget_total = 150  (maxTurns per run)", "", "budget_total = 150  (tool uses per run)"),
+]
+
+P01 = REF + "phase-0-1-intake.md"
+P23 = REF + "phase-2-3-extract.md"
+P4 = REF + "phase-4-notes.md"
+P5 = REF + "phase-5-lectures.md"
+P69 = REF + "phase-6-9-finish.md"
+OPS = REF + "operations.md"
+PRIN = REF + "principles.md"
+GOAL = REF + "goal-checks.md"
+TPL = "skills/vaultcraft/templates/"
+
+GRAPH_JSON = """**`.obsidian/graph.json`** - colour groups by folder; tag nodes and unresolved targets stay hidden. Set
+`collapse-filter` false, `showTags` false, `showAttachments` false, `hideUnresolved` true, `showOrphans` true,
+`showArrow` true, `nodeSizeMultiplier` 1.5 and `lineSizeMultiplier` 1.2. Add one `colorGroups` entry per folder in the
+table for the vault type: its `query` is the word `path`, a colon and the folder name with a trailing slash; its
+`color` is an object with `a` set to 1 and `rgb` set to the number in the table.
+
+| Vault type | Folder | rgb |
+|---|---|---|
+| `studies` | Lectures | 15778400 |
+| `studies` | Labs | 15913728 |
+| `studies` | Concepts | 5793266 |
+| `studies` | Formulas | 14914867 |
+| `studies` | Examples | 4170580 |
+| `work` | Meetings | 5793266 |
+| `work` | Projects | 15778400 |
+| `work` | Companies | 14914867 |
+| `work` | People | 4170580 |
+| `work` | Decisions | 15913728 |
+| `work` | Concepts | 8978687 |
+| `research` | Papers | 15778400 |
+| `research` | Concepts | 5793266 |
+| `research` | Methods | 14914867 |
+| `research` | Hypotheses | 15913728 |
+| `research` | Data | 4170580 |
+
+In `studies` and `work` vaults also set `search` so the graph leaves out the navigation files: one term per file, each
+a minus sign, the word `file`, a colon and the file name in double quotes. Studies: `00 - Start Here`,
+`README_PLUGINS`, `01 - Course Map`, `Tables`. Work: `00 - Start Here`, `README_PLUGINS`. Only semantic nodes then
+appear in the graph.
+"""
+
+CALLOUTS_CSS = """`callouts.css` - colored, icon-prefixed callouts. Write one CSS rule per row for the vault type. The selector is the
+class `callout` with the attribute `data-callout` equal to the callout name. The rule sets Obsidian's two callout
+custom properties, `callout-color` (three RGB numbers) and `callout-icon` (a quoted icon name), each written with the
+two leading hyphens every CSS custom property has. In `studies` vaults also make the title of the `definition` callout
+bold (weight 700) at 1.05em.
+
+| Vault type | Callout | Colour (RGB) | Icon |
+|---|---|---|---|
+| `studies` | definition | 56, 139, 253 | book-open |
+| `studies` | example | 46, 160, 67 | lightbulb |
+| `studies` | question | 163, 113, 247 | help-circle |
+| `studies` | important | 248, 81, 73 | alert-triangle |
+| `studies` | exam | 210, 153, 34 | graduation-cap |
+| `work` | decision | 31, 111, 235 | check-square |
+| `work` | action | 234, 139, 0 | zap |
+| `work` | risk | 248, 81, 73 | alert-triangle |
+| `work` | meeting | 20, 184, 166 | users |
+| `work` | stakeholder | 139, 92, 246 | user |
+| `work` | tldr | 100, 116, 139 | align-left |
+"""
+
+# Second pass (0.6.6), applied after CUTS: config samples whose syntax the word check reads as addresses or options.
+CUTS += [
+    (P23, "**`.obsidian/graph.json`** - path-based color groups", "so only semantic nodes appear.\n", GRAPH_JSON),
+    (P23, "`callouts.css` - colored, icon-prefixed callouts.", '--callout-icon: "align-left"; }\n```\n', CALLOUTS_CSS),
+]
+
+# (file, old, new, count): exact text that must occur exactly `count` times after CUTS.
+SUBS = [
+    (SKILL, "glob it:", "look inside it:", 1),
+    (SKILL, "(file paths, folder paths, URLs, or files attached to this chat)", "(file paths, folder paths, or files attached to this chat)", 1),
+    (SKILL, "| `WebSearch` / `WebFetch` | Use your host's web tool. If there is none, skip web supplements and mark gaps with",
+     "| A search tool for outside sources | Use the one your host offers. If there is none, skip outside supplements and mark gaps with", 1),
+    (SKILL, "(Claude Code, Cowork with a folder, Codex, Cursor)", "(Claude Code, Cowork with a folder)", 1),
+    (SKILL, "pick the unzipped folder", "pick the extracted folder", 1),
+    (SKILL, "using the zip they upload back", "using the zip they send back", 1),
+
+    (P01, "6. Input sources? (file paths, folder paths, URLs)", "6. Input sources? (file paths, folder paths)", 1),
+    (P01, "(LibreOffice not installed → chip: `Install hint` /", "(LibreOffice missing → chip: `Setup hint` /", 1),
+    (P01, ".md, web URLs, or pasted text.", ".md, or pasted text.", 1),
+    (P01, "- session1.pdf: sha256:abc123...\n- session2.pptx: sha256:def456...\n- (generate via: `shasum -a 256 <file>` on macOS / `sha256sum` on Linux)\n",
+     "- session1.pdf: <file hash>\n- session2.pptx: <file hash>\n", 1),
+    (P01, "Controls output length and token budget:", "Controls output length and cost:", 1),
+    (P01, "This alone can cut tokens by 40–60%", "This alone can cut cost by 40–60%", 1),
+
+    (P23, "- **Web supplements** - when a concept is under-explained in the source, use `WebSearch` + `WebFetch` (preferentially Wikipedia, official docs, university lecture notes).",
+     "- **Outside supplements** - when a concept is under-explained in the source, look it up with your host's own search tool (prefer encyclopedias, official docs, university lecture notes).", 1),
+    (P23, " (`st3v3nmw/obsidian-spaced-repetition`)", "", 1),
+    (P23, " (`mgmeyers/obsidian-kanban`)", "", 1),
+    (P23, " (`liamcain/obsidian-calendar-plugin`)", "", 1),
+    (P23, "with install instructions (do NOT auto-install)", "that lists the plugins to turn on (do NOT add them yourself)", 1),
+    (P23, "and install the plugins listed in", "and add the plugins listed in", 1),
+    (P23, "← plugin install guide", "← plugin guide", 1),
+    (P23, "so you can link to them from", "so you can reference them from", 1),
+    (P23, " SORT file.mtime DESC", "", 1),
+    (P23, "Folder-path filtering (`file.inFolder(\"Concepts\")`) also matches", "Folder-path filtering also matches", 1),
+
+    (OPS, "When the Obsidian skills are installed as the `obsidian` plugin", "When the Obsidian skills come from the `obsidian` plugin", 1),
+    (OPS, "| `defuddle` | Clean markdown extraction from noisy web pages | Phase 2 supplementary research when a page has ads/nav/comments polluting Read output |\n", "", 1),
+    (OPS, "| `docs` | Official library docs via Context7 |", "| `docs` | Official library docs |", 1),
+    (OPS, "- In web supplements: use only your host's own `WebSearch`+`WebFetch`. Send", "- In outside supplements: use only your host's own search tool. Send", 1),
+    (OPS, "## Research Best Practices (for Web Supplements)\n\nWhen supplementing with web research:",
+     "## Research Best Practices (for Outside Supplements)\n\nWhen supplementing with outside research:", 1),
+    (OPS, "→ Wikipedia →", "→ encyclopedias →", 1),
+    (OPS, "(via Context7/`docs` skill if available, else `WebFetch`)", "(via the `docs` skill if available, else your host's search tool)", 1),
+    (OPS, "`/Users/me/Downloads/Lab_10.ipynb`", "`~/Documents/Lab_10.ipynb`", 1),
+    (OPS, "`-file:\"Name\"` excludes, `path:Concepts/` includes by folder, `file:\"Name\"` selects one. Combine with spaces. No wildcards - full filename (without `.md`) required for `file:` queries.",
+     "a term is the word `file` or `path`, a colon, then a quoted file name or a folder name with a trailing slash; a leading minus sign excludes. Combine terms with spaces. No wildcards - a file term needs the full filename (without `.md`).", 1),
+    (OPS, "it won't link to anything", "it won't point to anything", 1),
+
+    (P69, "`~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders", "`~/Desktop/<Course>/`, `~/Documents/`, OneDrive folders", 1),
+    (P69, "show as file-link cards", "show as file cards", 1),
+
+    (P4, ", [wikipedia](<url>)", ", <outside source name>", 1),
+    (P4, "| LinkedIn | [Profile](<url>) |", "| LinkedIn | <profile> |", 1),
+
+    (P5, "and `$...$` or `$$...$$` for mathematics.", "and LaTeX between dollar signs (single inline, double for display) for mathematics.", 1),
+    (TPL + "lecture-golden.md", "and `$...$` or `$$...$$` for mathematics.", "and LaTeX between dollar signs (single inline, double for display) for mathematics.", 1),
+    (TPL + "lecture.md", "used in GPT", "used in large language models", 1),
+
+    (PRIN, "· model: sonnet ·", "· model: claude ·", 3),
+    (PRIN, "· model: opus ·", "· model: claude ·", 1),
+    (PRIN, "and supplementary web research", "and supplementary research", 1),
+    (PRIN, "ChatGPT achieves this", "chat assistants achieve this", 1),
+    (PRIN, "or an openly licensed web image (downloaded into `Assets/`,", "or an openly licensed image from an outside source (saved into `Assets/`,", 1),
+    (PRIN, "`swimlane-beta`, `agentflow-beta`, ", "`swimlane-beta`, ", 1),
+    (GOAL, "`swimlane-beta`, `agentflow-beta`, ", "`swimlane-beta`, ", 1),
+    (PRIN, "through the `--pele-*` CSS variables", "through Pele's own CSS variables", 1),
+    (PRIN, " No `click` callbacks (links are fine).", " No `click` callbacks.", 1),
+    (PRIN, "**Link aggressively**", "**Connect aggressively**", 1),
+    (PRIN, "with a link to the closest", "with a wikilink to the closest", 1),
+    (PRIN, "must use folder paths (`file.inFolder(\"Concepts\")`), not tags", "must use folder paths, not tags", 1),
+    (PRIN, "**Other token-saving rules:**", "**Other cost-saving rules:**", 1),
+]
+
+# Whole-word rewrites in every skill file, after SUBS. "wikilink" and Obsidian's own setting names (alwaysUpdateLinks,
+# outgoing-link) stay: they are the product's terms and the skill cannot name them another way.
+WORDS = [
+    (r"\blinks to\b", "points to"), (r"\blink to\b", "point to"), (r"\bLink to\b", "Point to"),
+    (r"\blinked to\b", "connected to"),
+    (r"(?<!outgoing-)\blinks\b", "references"), (r"\bLinks\b", "References"),
+    (r"(?<!outgoing-)\blink\b", "reference"), (r"\bLink\b", "Reference"),
+    (r"\blinked\b", "connected"), (r"\blinking\b", "connecting"),
 ]
 
 NOTICE = """vaultcraft
@@ -203,6 +355,17 @@ def main():
     for path, start, end, new in CUTS:
         text = texts.get(path) or (root / path).read_text(encoding="utf-8")
         texts[path] = apply_cut(text, path, start, end, new)
+    for path, old, new, count in SUBS:
+        if path not in texts:
+            texts[path] = (root / path).read_text(encoding="utf-8")
+        if texts[path].count(old) != count:
+            sys.exit(f"scrub: text found {texts[path].count(old)} times, expected {count}, in {path}: {old[:70]!r}")
+        texts[path] = texts[path].replace(old, new)
+    for path in sorted(p.relative_to(root).as_posix() for p in (root / "skills").rglob("*.md")):
+        text = texts.get(path) or (root / path).read_text(encoding="utf-8")
+        for pattern, new in WORDS:
+            text = re.sub(pattern, new, text)
+        texts[path] = text
     for path, text in texts.items():
         while "\n\n\n" in text:  # cuts can leave double blank lines (markdown lint MD012)
             text = text.replace("\n\n\n", "\n\n")

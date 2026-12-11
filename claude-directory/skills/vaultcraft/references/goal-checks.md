@@ -13,13 +13,13 @@ Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Nav
 Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs a note whose file name or one of its
 `aliases` matches the item (letter case and punctuation ignored). Report each missing item with the extract file it came from.
 
-## 2. Links
+## 2. References
 
 - Read every `[[wikilink]]` and `![[embed]]` outside code spans and code blocks. Cut the part after `|`, `#` or `^`.
-- A link resolves when a note has that file name or alias, or when a file with that name (with or without extension, or that
+- A reference resolves when a note has that file name or alias, or when a file with that name (with or without extension, or that
   relative path) exists in the vault.
-- **Broken links:** every link that does not resolve, listed once per note.
-- **Orphan notes:** every note that no other note links to (links from a note to itself do not count), except the
+- **Broken references:** every reference that does not resolve, listed once per note.
+- **Orphan notes:** every note that no other note points to (references from a note to itself do not count), except the
   navigation notes above.
 
 ## 3. Concept notes
@@ -28,8 +28,8 @@ A concept note has `concept` in its `tags`. For each one:
 
 - **Definition:** a `> [!definition]` callout must exist and its text (without the `>` markers) must be at most 200 characters.
 - **Example:** a `> [!example]` callout or a heading (level 2 to 4) that contains the word "example".
-- **Links:** it links to at least 2 other notes.
-- **Lecture link back:** when its front matter has `source: [[Lecture name]]`, that lecture note must link to the concept.
+- **References:** it points to at least 2 other notes.
+- **Lecture reference back:** when its front matter has `source: [[Lecture name]]`, that lecture note must point to the concept.
 
 ## 4. Visuals
 
@@ -41,7 +41,7 @@ Every concept note and every lecture note (in a `Lectures` folder, or tagged `le
 For every ` ```mermaid ` block (also inside callouts, where each line starts with `>`):
 
 - The first keyword must be a type that Obsidian's bundled Mermaid 11.13 draws. These Pele-only types show a blank box in
-  Obsidian and are not allowed: `swimlane-beta`, `agentflow-beta`, any `railroad...-beta`, `treeView-beta`, `cynefin-beta`,
+  Obsidian and are not allowed: `swimlane-beta`, any `railroad...-beta`, `treeView-beta`, `cynefin-beta`,
   `wardley-beta`, `eventmodeling`, `usecase-beta`.
 - No `themeVariables` in the block: Pele ignores them.
 - The block must be valid Mermaid syntax: check it against the rules in `references/principles.md` (Principle on visuals)

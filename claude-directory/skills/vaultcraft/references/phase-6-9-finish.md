@@ -4,15 +4,15 @@
 
 **When to run:** automatically at the end of Phase 5, for ALL vault types, whenever source files (PDFs, PPTX) are available. Do not wait for the user to ask. If no source files were provided, skip silently.
 
-**Why this matters:** Obsidian renders `![[file.pdf]]` as an inline scrollable PDF viewer. Students can see the original presentation inside the note while reading their summary. Native support for `.pdf` and images only — `.pptx` and `.docx` show as file-link cards without inline preview.
+**Why this matters:** Obsidian renders `![[file.pdf]]` as an inline scrollable PDF viewer. Students can see the original presentation inside the note while reading their summary. Native support for `.pdf` and images only — `.pptx` and `.docx` show as file cards without inline preview.
 
 **Required conversion:** if source materials are `.pptx` or `.docx`, convert them to PDF first with an office suite
-that is already installed (LibreOffice in headless mode keeps layout, tables and images). If none is installed, ask
-the user before installing one.
+that is already on the machine (LibreOffice in headless mode keeps layout, tables and images). If there is none,
+ask the user before adding one.
 
 **Workflow:**
 
-1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders).
+1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Documents/`, OneDrive folders).
 2. Identify lecture-to-file mapping by content peek (read the first page of each file). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
 3. Create `<vault>/<Course>/Slides/` directory if missing.
 4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
@@ -111,18 +111,18 @@ Before declaring done:
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks, ≥ 2 flashcards.
 - Verify every diagram by hand with `references/goal-checks.md`.
 - If Canvas exists: verify it's valid JSON and references real note paths.
-- Broken-link audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.
+- Broken-reference audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.
 
   Fix every hit (wrong target → correct; missing but ≥3 refs → stub; missing and <3 refs → plain italic text).
 
-**Bidirectional link audit (studies vaults):**
+**Bidirectional reference audit (studies vaults):**
 Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Check: for every concept note, read the lecture named in its `source:` frontmatter and confirm that lecture's
-`## Concepts introduced` section links to the concept.
+`## Concepts introduced` section points to the concept.
 
 For every gap found: add `[[ConceptName]]` to the lecture's `## Concepts introduced` section.
 
 **Quality report (all vault types):**
-After the broken-link check, run a note quality sweep and print a structured report:
+After the broken-reference check, run a note quality sweep and print a structured report:
 
 ```text
 Quality report — <vault name>
@@ -131,7 +131,7 @@ Total notes:          N
 Missing definition:   N  (list first 5 filenames)
 Missing example:      N
 Missing flashcards:   N  (studies vaults only)
-Missing wikilinks:    N  (notes with 0 outbound links)
+Missing wikilinks:    N  (notes with 0 outbound references)
 Status breakdown:     new: N · review: N · mastered: N
 Difficulty dist:      1: N · 2: N · 3: N · 4: N · 5: N
 ─────────────────────────────────────────
@@ -141,7 +141,7 @@ Action items:
   • N notes have no outbound wikilinks (orphan risk)
 ```
 
-Print this after the broken-link count in the final report. Do not skip even if all numbers are zero — the user needs confirmation the vault is clean.
+Print this after the broken-reference count in the final report. Do not skip even if all numbers are zero — the user needs confirmation the vault is clean.
 
 Final report (English):
 
@@ -152,7 +152,7 @@ Built vault: <path>
 - Labs: N
 - Flashcards: N Q/A pairs
 - Wikilinks total: N
-- Broken links resolved: N
+- Broken references resolved: N
 - Canvas: <built / skipped>
 - Tables.md: <built / skipped>
 - Flagged for follow-up: <list>

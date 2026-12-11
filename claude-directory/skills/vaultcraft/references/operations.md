@@ -2,21 +2,20 @@
 
 ## Skills You Leverage
 
-Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidian skills are installed as the `obsidian` plugin, their names carry a prefix (`obsidian:obsidian-markdown`); use whichever name the Skill tool lists, and fall back to your own tools if none is listed:
+Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidian skills come from the `obsidian` plugin, their names carry a prefix (`obsidian:obsidian-markdown`); use whichever name the Skill tool lists, and fall back to your own tools if none is listed:
 
 | Skill | Use for | When to invoke |
 |---|---|---|
 | `obsidian-markdown` | Wikilinks, embeds, callouts, properties, YAML frontmatter edge cases | Any time you're unsure of OFM syntax, especially for callout folding, embed syntax, or block references |
 | `obsidian-bases` | `.base` file generation (Study Dashboard) | Phase 8 - only if user wants a dynamic dashboard and will actually update `status:` fields |
 | `json-canvas` | `.canvas` concept-map files | Phase 7 - low priority; only if budget allows and user wants visual overview |
-| `defuddle` | Clean markdown extraction from noisy web pages | Phase 2 supplementary research when a page has ads/nav/comments polluting Read output |
-| `docs` | Official library docs via Context7 | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
+| `docs` | Official library docs | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
 | `iterative-retrieval` | Progressive context retrieval for very long documents | When a PDF is >100 pages and you need page-by-page summaries rather than a single Read |
 
 **Priority heuristics:**
 
 - In Phase 2 extraction: prefer direct `Read` for small PDFs/notebooks; invoke `iterative-retrieval` only for oversized ones.
-- In web supplements: use only your host's own `WebSearch`+`WebFetch`. Send search terms, never the user's file contents.
+- In outside supplements: use only your host's own search tool. Send search terms, never the user's file contents.
 - For lab notes with unfamiliar libraries: always invoke `docs` before writing code patterns - prevents invented-API errors.
 - In Phase 8 Tables.md: pure synthesis from your own concept notes - no skills needed.
 
@@ -44,11 +43,11 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 
 These are edge cases that burned prior runs - be aware:
 
-1. **Wikilinks inside fenced code blocks are NOT rendered as links.** `[[Concept]]` inside ```` ```python ```` blocks is literal text. When auditing broken links, always strip code blocks first. Otherwise nested lists inside code trigger false-positive broken-link reports.
+1. **Wikilinks inside fenced code blocks are NOT rendered as references.** `[[Concept]]` inside ```` ```python ```` blocks is literal text. When auditing broken references, always strip code blocks first. Otherwise nested lists inside code trigger false-positive broken-reference reports.
 
 2. **Pipe escape in table cells.** Inside a markdown table, the `|` character separates columns. To use a wikilink alias (`[[Target|Display]]`) inside a table cell, you MUST escape: `[[Target\|Display]]`. Obsidian renders this correctly, but naive regex audits may flag `Target\` as a broken target - ignore these as false positives.
 
-3. **Mermaid double-bracket conflict.** Mermaid node syntax `A[User]` is fine, but `A[[User]]` is a Mermaid **subroutine node**, not a wikilink - it won't link to anything. Use single brackets for Mermaid labels and put wikilinks in a separate line or in the caption below.
+3. **Mermaid double-bracket conflict.** Mermaid node syntax `A[User]` is fine, but `A[[User]]` is a Mermaid **subroutine node**, not a wikilink - it won't point to anything. Use single brackets for Mermaid labels and put wikilinks in a separate line or in the caption below.
 
 4. **Frontmatter array with special chars.** `aliases: [Log-Odds, P(y|x)]` needs quotes on entries with pipes or colons: `aliases: ["P(y|x)", Log-Odds]`. Unquoted values with `:` break YAML.
 
@@ -56,7 +55,7 @@ These are edge cases that burned prior runs - be aware:
 
 6. **File rename breaks wikilinks if `alwaysUpdateLinks` is off.** Always set `alwaysUpdateLinks: true` in `app.json` (already in Phase 2.5 config). If renaming outside Obsidian, run a find-replace across the vault for the old name.
 
-7. **Graph filter syntax.** `-file:"Name"` excludes, `path:Concepts/` includes by folder, `file:"Name"` selects one. Combine with spaces. No wildcards - full filename (without `.md`) required for `file:` queries.
+7. **Graph filter syntax.** a term is the word `file` or `path`, a colon, then a quoted file name or a folder name with a trailing slash; a leading minus sign excludes. Combine terms with spaces. No wildcards - a file term needs the full filename (without `.md`).
 
 8. **`.base` and `.canvas` files don't appear in graph** (non-markdown). Don't try to exclude them - they're already invisible.
 
@@ -64,12 +63,12 @@ These are edge cases that burned prior runs - be aware:
 
 10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
 
-## Research Best Practices (for Web Supplements)
+## Research Best Practices (for Outside Supplements)
 
-When supplementing with web research:
+When supplementing with outside research:
 
-- Prefer in order: official course/uni materials → Wikipedia → reputable university lecture notes (MIT OCW, Stanford CS, CMU, etc.) → textbook excerpts → well-ranked Stack Overflow / blog answers.
-- For Python libraries: consult official docs (via Context7/`docs` skill if available, else `WebFetch`).
+- Prefer in order: official course/uni materials → encyclopedias → reputable university lecture notes (MIT OCW, Stanford CS, CMU, etc.) → textbook excerpts → well-ranked Stack Overflow / blog answers.
+- For Python libraries: consult official docs (via the `docs` skill if available, else your host's search tool).
 - Cite every external source in the note's "Sources" section.
 - Synthesize into the atomic-note format - do not dump walls of copy-pasted text.
 
@@ -90,12 +89,12 @@ When supplementing with web research:
 7. **Phase 5** - lecture notes in chosen format/depth: L01 first as the exemplar, then the rest in the same format.
 8. **Phase 7** - minimal Canvas only if budget allows.
 9. **Phase 8** - MOC + `Tables.md` (mandatory) + optional Base.
-10. **Phase 9** - quality pass: depth check, orphan check, broken-link audit (strip code blocks!).
+10. **Phase 9** - quality pass: depth check, orphan check, broken-reference audit (strip code blocks!).
 11. Report metrics + final resume instructions in `.vault-progress.md`.
 
 ### Example 2 - Adding a new lab to existing vault (incremental mode)
 
-**User:** *"I just did lab 10 today. Here's the notebook: `/Users/me/Downloads/Lab_10.ipynb`. Add it to my vault at `~/Documents/ObsidianVaults/NLP-2026/`."*
+**User:** *"I just did lab 10 today. Here's the notebook: `~/Documents/Lab_10.ipynb`. Add it to my vault at `~/Documents/ObsidianVaults/NLP-2026/`."*
 
 **You:**
 
@@ -106,7 +105,7 @@ When supplementing with web research:
 5. **Phase 4 (partial)** - create stubs for new concepts referenced.
 6. **Phase 5 (partial)** - write `Labs/Lab10 - <Title>.md` with wikilinks to existing concepts + new stubs.
 7. **Phase 8 (partial)** - append Lab10 to MOC `## Labs` section.
-8. **Phase 9** - broken-link audit on the new note only (not full vault).
-9. Report: "Added Lab10. Created 2 new concept stubs: [[X]], [[Y]]. No broken links. Progress file updated."
+8. **Phase 9** - broken-reference audit on the new note only (not full vault).
+9. Report: "Added Lab10. Created 2 new concept stubs: [[X]], [[Y]]. No broken references. Progress file updated."
 
 Remember: the user opens Obsidian expecting to **study**, not to **read a pile of markdown**. Every design decision optimizes for recall and oral-exam readiness, not coverage breadth.

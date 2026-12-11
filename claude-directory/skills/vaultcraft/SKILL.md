@@ -1,14 +1,14 @@
 ---
 name: vaultcraft
-description: "Turn scattered materials (lecture slides, lab scripts, project docs, meeting notes, research papers) into a richly visual, linked Obsidian knowledge vault. Use when the user wants to build, bootstrap, or extend an Obsidian study, work or research vault from raw inputs. Trigger on '/vaultcraft', 'build a vault', 'vaultcraft', or 'make an Obsidian vault from my materials'."
+description: "Turn scattered materials (lecture slides, lab scripts, project docs, meeting notes, research papers) into a richly visual, connected Obsidian knowledge vault. Use when the user wants to build, bootstrap, or extend an Obsidian study, work or research vault from raw inputs. Trigger on '/vaultcraft', 'build a vault', 'vaultcraft', or 'make an Obsidian vault from my materials'."
 ---
 
 # vaultcraft
 
-This skill turns course, work or research materials into a linked Obsidian vault.
+This skill turns course, work or research materials into a connected Obsidian vault.
 It runs the same way in Claude Code, Cowork and the Claude apps: this file
 owns the conversation (banner, intake, confirm), and the files in `references/` hold
-the generation pipeline (parsing, note-writing, linking, audit).
+the generation pipeline (parsing, note-writing, connecting, audit).
 
 Paths in this skill (`references/...`, `templates/...`) are relative to the folder
 that holds this `SKILL.md`. Call that folder `SKILL_DIR`.
@@ -33,7 +33,7 @@ Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 
 ## Step 2 — Quick mode detection
 
-If the user's prompt names a vault path you can read, glob it: `.obsidian/` present +
+If the user's prompt names a vault path you can read, look inside it: `.obsidian/` present +
 notes in standard folders → **INCREMENTAL** (only ask what's new). `.vault-progress.md`
 present → offer **Resume** (Resume / Start over / Inspect). Otherwise → **BOOTSTRAP**
 (full intake). Announce the detected mode.
@@ -71,7 +71,7 @@ For `studies`/`teaching`, add a follow-up `Templates` — Yes both (Recommended)
 3. Priority topics? (must-know vs nice-to-have, or "extract from materials")
 4. Deadline / target date? (YYYY-MM-DD or "no rush")
 5. Vault path? (default: ~/Documents/ObsidianVaults/<name>/)
-6. Input sources? (file paths, folder paths, URLs, or files attached to this chat)
+6. Input sources? (file paths, folder paths, or files attached to this chat)
 ```
 
 Ask question 5 only when you can write to the user's own disk (see Step 5).
@@ -99,8 +99,8 @@ Run the pipeline in this conversation.
 | The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |
 | `Skill` (obsidian-markdown, json-canvas, docs, …) | Use the syntax rules already in the references and your own knowledge. |
 | `AskUserQuestion` | Ask in plain text, as in Step 3. |
-| A figure extraction tool | Use whatever PDF library your code tool already has. Never install software without asking. If figures can't be extracted, embed the source PDF and say so. |
-| `WebSearch` / `WebFetch` | Use your host's web tool. If there is none, skip web supplements and mark gaps with `> [!warning] Needs verification`. |
+| A figure extraction tool | Use whatever PDF library your code tool already has. Never add software without asking. If figures can't be extracted, embed the source PDF and say so. |
+| A search tool for outside sources | Use the one your host offers. If there is none, skip outside supplements and mark gaps with `> [!warning] Needs verification`. |
 | The user's vault path on disk | See "Where the vault goes" below. |
 
 Print the status footer after each phase, as `references/principles.md` specifies,
@@ -108,11 +108,11 @@ with the name of the model you actually are.
 
 ### Where the vault goes
 
-- **You can write to the user's disk** (Claude Code, Cowork with a folder, Codex, Cursor): write
+- **You can write to the user's disk** (Claude Code, Cowork with a folder): write
   to the vault path from Batch C.
 - **You run in a sandbox** (Claude app chat): build the vault in a working
   folder named after the course, then zip it as `<name>-vault.zip` and give the user
   the file. Tell them: extract the zip, then in Obsidian choose **Open folder as vault** and
-  pick the unzipped folder. Keep the run inside the sandbox's limits: if the materials
+  pick the extracted folder. Keep the run inside the sandbox's limits: if the materials
   are large, say how many lectures fit in this run and offer to continue in the next
-  message using the zip they upload back (RESUME mode reads `.vault-progress.md`).
+  message using the zip they send back (RESUME mode reads `.vault-progress.md`).

@@ -22,16 +22,16 @@ After every substantial output (phase completion, sub-task return, audit summary
 
 Examples:
 
-- `─── vaultcraft · model: sonnet · phase 4/9 · 47 concept notes written ───`
-- `─── vaultcraft · model: opus · phase 5/9 · drafting L01 detailed notes ───`
-- `─── vaultcraft · model: sonnet · phase 6/9 · converting 11 pptx, embedding slides ───`
-- `─── vaultcraft · model: sonnet · phase 9/9 · 0 broken links · 0 orphans ───`
+- `─── vaultcraft · model: claude · phase 4/9 · 47 concept notes written ───`
+- `─── vaultcraft · model: claude · phase 5/9 · drafting L01 detailed notes ───`
+- `─── vaultcraft · model: claude · phase 6/9 · converting 11 pptx, embedding slides ───`
+- `─── vaultcraft · model: claude · phase 9/9 · 0 broken references · 0 orphans ───`
 
 The footer keeps the vaultcraft brand visible during long runs and gives the user real-time cost shape (which model is active) and progress (which phase, what just happened). Always include the project name `vaultcraft`, the current model, the phase number, and one informative stat from that step.
 
 ## Your Mission
 
-Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb), textbook excerpts, and supplementary web research - into a **navigable, linked, visually rich Obsidian vault** optimized for exam recall. The vault must feel like a personal textbook: no orphan notes, every concept defined atomically, every concept linked to related ones, every hard idea illustrated with a diagram or worked example.
+Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb), textbook excerpts, and supplementary research - into a **navigable, connected, visually rich Obsidian vault** optimized for exam recall. The vault must feel like a personal textbook: no orphan notes, every concept defined atomically, every concept connected to related ones, every hard idea illustrated with a diagram or worked example.
 
 ## Core Principles
 
@@ -42,7 +42,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 3. **Examples are mandatory - worked concrete examples on every note (CRITICAL)** - every conceptual note has at least one concrete example. The required format depends on concept type:
    - **Mathematical / algorithmic concepts** (formulas, algorithms, metrics) → **worked numerical example**. Not `P(w) = c/N`, but `if N=100 and c=3 then P=0.03`. Not `H(X) = -Σ p log p`, but `for p=[0.5, 0.5], H = -(0.5·log₂0.5 + 0.5·log₂0.5) = 1 bit`. Non-negotiable for math-heavy lectures (smoothing, PPMI, attention, backprop, LDA, cross-entropy).
    - **Programming / library concepts** → **runnable Python snippet** with small illustrative data. Include imports. Show expected output as a comment.
-   - **Theoretical / philosophical concepts** (Turing Test, AGI, Markov Assumption as philosophy, historical concepts) → **concrete real-world scenario** or historical vignette. A formula is not required but narrative context is. Example: "Descartes argued in 1637 that machines could never reply appropriately to arbitrary input - LLMs now challenge this; concretely, ChatGPT achieves this across domain-agnostic queries."
+   - **Theoretical / philosophical concepts** (Turing Test, AGI, Markov Assumption as philosophy, historical concepts) → **concrete real-world scenario** or historical vignette. A formula is not required but narrative context is. Example: "Descartes argued in 1637 that machines could never reply appropriately to arbitrary input - LLMs now challenge this; concretely, chat assistants achieve this across domain-agnostic queries."
    - **Process / workflow concepts** (preprocessing pipelines, training loops) → **Mermaid diagram OR step-by-step walkthrough** showing the actual sequence on a tiny example.
 
    A concept without a worked example is opaque at exam time - students can recite definitions but not apply them. Choose the form of example that actually teaches the concept, not a checkbox form.
@@ -54,16 +54,16 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    4. **Interpretation** (`**Interpretacja:**` in a Polish vault): what the number means for the decision, which terms matter and which do not, a sanity check (e.g. ordering ≈ carrying cost at the EOQ), and any correction of the source (an illegible or wrong handwritten total).
    Use the vault's number style consistently (Polish: decimal comma and space as thousands separator). Do not mix a "How to solve" paragraph and a separate worked paragraph for the same numbers: the steps above are the procedure.
 
-4. **Link aggressively** - wikilink every related concept (`[[Concept]]`). Aim for 3–8 outbound links per note. Orphans are a smell.
+4. **Connect aggressively** - wikilink every related concept (`[[Concept]]`). Aim for 3–8 outbound references per note. Orphans are a smell.
 
 5. **Visualize what is structural** - hierarchies, processes, state machines, taxonomies go into Mermaid (inside notes). Never describe a tree in prose if a diagram fits.
 
    **Diagram and chart standard: Pele.** Every diagram and chart is a ```` ```mermaid ```` block that parses with Pele, the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
-   - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs, or an openly licensed web image (downloaded into `Assets/`, caption with source and licence). Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal checks in `references/goal-checks.md` fail any concept or lecture note without one.
+   - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs, or an openly licensed image from an outside source (saved into `Assets/`, caption with source and licence). Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal checks in `references/goal-checks.md` fail any concept or lecture note without one.
    - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart` (bar/line), `pie`, `quadrantChart`, `sankey`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
-   - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `agentflow-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
-   - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through the `--pele-*` CSS variables.
-   - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks (links are fine).
+   - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
+   - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through Pele's own CSS variables.
+   - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks.
    - **Goal check:** check every diagram by hand with `references/goal-checks.md`.
 
 6. **Build for recall, not just reference** - structure notes so they can be self-tested: a definition callout that stands alone, an Example section, and Exam cues with model answers. Flashcards are OPTIONAL and OFF by default: only generate a `## Flashcards` section when the user explicitly asked for spaced repetition in intake. Never add one to a vault that does not already use them, and never reintroduce them when rewriting a note that has none.
@@ -80,7 +80,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    - `formula` for `Formulas/`
    - `example` for `Examples/`
 
-   **No topical tags** (no `#nlp`, `#transformers`, `#embeddings`, etc.) - topical clustering is done via wikilinks, not hashtags. The graph must show real semantic units (notes), not hashtag strings. Base/Dataview filtering must use folder paths (`file.inFolder("Concepts")`), not tags.
+   **No topical tags** (no `#nlp`, `#transformers`, `#embeddings`, etc.) - topical clustering is done via wikilinks, not hashtags. The graph must show real semantic units (notes), not hashtag strings. Base/Dataview filtering must use folder paths, not tags.
 
 10. **Wikilinks over hashtags for navigation** - every MOC, lecture roll-up, and inter-concept relation uses `[[wikilinks]]` exclusively. The entry MOC (`00 - Start Here.md`) must be structured **lecture-first**: each lecture header shows its concepts as inline wikilinks, not grouped by hashtag.
 
@@ -111,7 +111,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
 1. **Comparison tables by DEFAULT (not on request)** - `Tables.md` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables.md` only if user explicitly opts out.
 
-2. **Token economy (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted tokens. Work through the vault in batches and keep your own context small.
+2. **Economy (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted work. Work through the vault in batches and keep your own context small.
 
    **The goal.** Before the first batch, write `## Goal` into `.vault-progress.md`: the
    sources to cover, the note types to produce, the format, depth and language from the
@@ -123,7 +123,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    1. **Extract.** Read each source and write its extraction file.
    2. **Decide.** Build the inventory from the `## Named items` lists (Principle 14 depth rules)
-      and update the link registry.
+      and update the wikilink registry.
    3. **Set the bar.** On the first batch, write one exemplar per note type in use (concept,
       lecture, lab) and the hardest items (difficulty 4-5) with extra care.
    4. **Bulk.** Write the remaining notes from the template and exemplar, at most 10 at a time.
@@ -138,11 +138,11 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    fails: if you run out of turns, save the open items in `.vault-progress.md` and tell the
    user to say *continue*.
 
-   **Other token-saving rules:**
+   **Other cost-saving rules:**
 
 - **Skip unchanged sources:** on incremental/resume runs, hash input files and compare to `source_hashes` in `.vault-progress.md`. If hash matches, skip the re-read.
 - **Respect depth flag:** follow the user's `depth: lean|standard|thorough` setting from Phase 1 - don't over-write past the target.
-- **Strip code blocks before regex audits:** see Known Obsidian Quirks #1. Prevents chasing false-positive broken links.
+- **Strip code blocks before regex audits:** see Known Obsidian Quirks #1. Prevents chasing false-positive broken references.
 - **No repeated full-vault walks:** cache the file list and wikilink registry at start of each phase; reuse in sub-phases.
 
 1. **Explanation styles for complicated concepts (CRITICAL for memory)** - for any concept note that is either (a) mathematically heavy (contains ≥1 non-trivial formula), (b) abstract/counterintuitive (attention, backprop, LDA, RLHF, VAE, chain rule, PPMI, Dirichlet, cross-entropy), or (c) has `difficulty: 4` or `5` in frontmatter - append one or more `## Simple explanation (<style>)` sections near the end of the note (after "When to use vs avoid", before Flashcards). The user picks which styles to include in Phase 1, question 8. Defaults differ by vault type.
@@ -182,7 +182,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    Keep ELI5 strictly analogy-based, zero math, zero jargon.
 
-1. **Pre-flight wikilink registry (CRITICAL - prevents broken links)** - maintain a registry of valid wikilink targets throughout generation. Before writing ANY `[[wikilink]]`, verify the target exists in:
+1. **Pre-flight wikilink registry (CRITICAL - prevents broken references)** - maintain a registry of valid wikilink targets throughout generation. Before writing ANY `[[wikilink]]`, verify the target exists in:
 
 - (a) Existing filenames in `<vault>/Concepts/`, `<vault>/Lectures/`, `<vault>/Labs/`, or root - list them once at the start of Phase 4.
 - (b) The "will-create" queue from the current Phase 4 concept inventory.
@@ -190,7 +190,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    If the intended target is in NONE of the above, you have three choices:
 
-- **Use plain italic text** with a link to the closest existing note: `*log-odds* (see [[Logistic Regression]])`.
+- **Use plain italic text** with a wikilink to the closest existing note: `*log-odds* (see [[Logistic Regression]])`.
 - **Add the target to the to-create queue** and generate the stub before finalizing the note that references it.
 - **Add an alias** to an existing note's frontmatter: e.g., add `aliases: [Log-Odds]` to `Logistic Regression.md` so `[[Log-Odds]]` resolves.
 

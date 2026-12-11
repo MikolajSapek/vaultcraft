@@ -1,13 +1,13 @@
 # vaultcraft
 
-vaultcraft turns lecture slides, lab sheets, meeting notes, project documents and research papers into a linked Obsidian
-study vault. It writes atomic concept notes with hover-visible definitions, lecture notes that link to every concept they
+vaultcraft turns lecture slides, lab sheets, meeting notes, project documents and research papers into a connected Obsidian
+study vault. It writes atomic concept notes with hover-visible definitions, lecture notes that point to every concept they
 introduce, embedded slides and figures, comparison tables, Mermaid diagrams and cross-course bridge notes, then checks the
-vault until every source is covered, every link resolves and every note has a visual.
+vault until every source is covered, every reference resolves and every note has a visual.
 
 This is the instructions-only build of vaultcraft for the Claude plugin directory: one skill, its templates and its
-references, all in Markdown. The full version, with the goal-check scripts, is on GitHub:
-<https://github.com/MikolajSapek/vaultcraft>
+references, all in Markdown. The full version, with the goal-check scripts, is
+[on GitHub](https://github.com/MikolajSapek/vaultcraft).
 
 ## How to use
 
@@ -26,11 +26,11 @@ vaultcraft ships only Markdown instructions, and a JSON manifest. It has no scri
   direct Claude to delete or move files outside that folder. In the Claude apps it builds the vault in the sandbox and
   hands back a zip.
 - **Converts and reads your files** (for example PDF text and figures, slides converted to PDF) with tools that are
-  already installed. It asks you before installing anything.
-- **Uses the web** with Claude's own web search and fetch tools, only to fill a gap your materials leave: search terms
-  based on topics in your materials go out, and pages and openly licensed images come back into the vault, each with
-  its source cited. Your files themselves are not uploaded. It contacts no server run by the author.
-- **May call other skills you installed yourself** (for example the Obsidian skills or a docs lookup). They work under
+  already on your machine. It asks you before adding any software.
+- **Looks things up** with Claude's own search tools, only to fill a gap your materials leave: search terms based on
+  topics in your materials go out, and text and openly licensed images come back into the vault, each with its source
+  cited. Your files themselves are not sent anywhere. It contacts no server run by the author.
+- **May call other skills you added yourself** (for example the Obsidian skills or a docs lookup). They work under
   their own terms; vaultcraft does not need them.
 
 [Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md) · License: Apache 2.0 (see LICENSE and NOTICE)

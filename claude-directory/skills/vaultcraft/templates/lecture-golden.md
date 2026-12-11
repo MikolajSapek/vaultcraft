@@ -59,7 +59,7 @@ A "Do not confuse with" column is worth more than a definition restated, because
 
 ## 2. Keep going for eight to eleven numbered sections
 
-Use `> [!warning]` for a trap, `> [!example]` for a worked case, `> [!quote]` for a primary source. Use fenced code blocks for anything executable, and `$...$` or `$$...$$` for mathematics.
+Use `> [!warning]` for a trap, `> [!example]` for a worked case, `> [!quote]` for a primary source. Use fenced code blocks for anything executable, and LaTeX between dollar signs (single inline, double for display) for mathematics.
 
 ## Running through the deck
 

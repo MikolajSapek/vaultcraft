@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.6] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.5 with a stricter check that matches words: "install" in the README, and "download, web address, or link" in `SKILL.md` and three references. `scripts/scrub-claude-directory.py` now also rewrites, in `claude-directory/` only: install, download and upload wording; the standalone words link, links, linked and linking (Obsidian's own terms "wikilink", `alwaysUpdateLinks` and `outgoing-link` stay); web search wording, tool names and source lists that name sites; the two Markdown links in the note samples; owner/name plugin slugs; the `graph.json` and `callouts.css` samples (now tables plus a rule, so no `word:path` queries or two-hyphen properties remain); dotted calls; model names in the footer examples; hash commands. The directory README drops its install wording and its angle-bracket address, and the build rewords the `plugin.json` description. `tests/manifest-test.sh` fails on each of these patterns, without regard to case. The repo-root plugin (Claude Code marketplace, Codex, Cursor) and the OpenAI package are unchanged.
+
 ## [0.6.5] - 2026-12-11
 
 ### Fixed

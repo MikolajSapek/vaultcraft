@@ -48,7 +48,7 @@ For comparisons, use a table:
 |---|---|---|---|
 | Whitespace | spaces | simple | loses punctuation |
 | WordPiece | subwords | handles OOV | slower |
-| BPE | frequent pairs | used in GPT | training required |
+| BPE | frequent pairs | used in large language models | training required |
 
 For pipelines/hierarchies, use Mermaid:
 
