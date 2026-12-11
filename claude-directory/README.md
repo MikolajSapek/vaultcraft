@@ -11,8 +11,7 @@ references, all in Markdown. The full version, with the goal-check scripts, is
 
 ## How to use
 
-Add vaultcraft from the plugin directory, then ask Claude to build a vault, for example "use vaultcraft to make an
-Obsidian vault from these lecture slides". vaultcraft asks a few intake questions (vault type, folder, language, depth),
+Ask Claude to build a vault, for example "use vaultcraft to make an Obsidian vault from these lecture slides". vaultcraft asks a few intake questions (vault type, folder, language, depth),
 extracts the named items from your files, writes the notes in batches and runs the checks in
 `skills/vaultcraft/references/goal-checks.md` until they report nothing.
 
