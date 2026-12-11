@@ -28,7 +28,7 @@ Use only your own tools: read the files, write the notes, and check the syntax w
 
 These are edge cases that burned prior runs - be aware:
 
-1. **Wikilinks inside fenced code blocks are NOT rendered as references.** `[[Concept]]` inside ```` ```python ```` blocks is literal text. When auditing broken references, always strip code blocks first. Otherwise nested lists inside code trigger false-positive broken-reference reports.
+1. **Wikilinks inside fenced code blocks are NOT rendered as references.** `[[Concept]]` inside fenced code blocks is literal text. When auditing broken references, always strip code blocks first. Otherwise nested lists inside code trigger false-positive broken-reference reports.
 
 2. **Pipe escape in table cells.** Inside a markdown table, the `|` character separates columns. To use a wikilink alias (`[[Target|Display]]`) inside a table cell, you MUST escape: `[[Target\|Display]]`. Obsidian renders this correctly, but naive regex audits may flag `Target\` as a broken target - ignore these as false positives.
 

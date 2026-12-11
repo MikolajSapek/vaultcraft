@@ -27,9 +27,7 @@ course: COURSE_NAME
 
 ### Pattern 1 - What this pattern does
 
-```python
-# imports, then the one line that matters
-```
+<Python code block: imports, then the one line that matters>
 
 **What's happening:** 2–3 line explanation. Highlight the line that matters most.
 
@@ -37,9 +35,7 @@ course: COURSE_NAME
 
 ### Pattern 2 - Next pattern
 
-```python
-# code
-```
+<Python code block: code>
 
 **What's happening:** ...
 

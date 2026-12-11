@@ -64,11 +64,7 @@ $$
 
 ## Example
 
-```python
-# minimal runnable snippet
-import numpy as np
-...
-```
+<Python code block: minimal runnable snippet>
 
 **Output:** <what the code produces>
 

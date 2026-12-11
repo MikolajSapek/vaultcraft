@@ -395,6 +395,10 @@ FINAL = [
      "Write this file for all `work` vaults, in the Kanban board format:"),
     ("skills/vaultcraft/references/phase-2-3-extract.md", r" \(requires Dataview plugin\)", ""),
     ("skills/vaultcraft/references/goal-checks.md", r"`Plugin guide`, ", ""),
+    # 0.6.11 refusal: "Text changed in a plugin with commands" listed exactly the five files with Python code blocks
+    # (note templates). The build describes each block in words instead; the notes vaultcraft writes still get one.
+    ("skills/*", r"```python\n#\s*([^\n]*)\n.*?```", r"<Python code block: \1>"),
+    ("skills/vaultcraft/references/operations.md", r"inside ```` ```python ```` blocks is literal text", "inside fenced code blocks is literal text"),
 ]
 
 

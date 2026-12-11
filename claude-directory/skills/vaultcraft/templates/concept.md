@@ -35,9 +35,7 @@ For mathematical concepts: actual numerical computation with specific values.
 
 For programming concepts: runnable Python snippet with imports and small data.
 
-```python
-# concrete example with small data, imports first
-```
+<Python code block: concrete example with small data, imports first>
 
 For theoretical concepts: a real-world scenario.
 

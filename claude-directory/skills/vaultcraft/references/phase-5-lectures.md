@@ -82,9 +82,7 @@ Each topic section follows a compact mini-box pattern:
 **Why it matters** - <2–3 sentences on motivation and when you'd use this>.
 
 **Example**
-```python
-# runnable snippet, 2–6 lines max
-```
+<Python code block: runnable snippet, 2–6 lines max>
 
 **Gotcha** - <1–2 line pitfall>.
 
