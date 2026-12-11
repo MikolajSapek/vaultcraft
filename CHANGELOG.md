@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.4 only for the bundled `.claude-plugin/icon.png` ("Remove the images and fonts the plugin doesn't need"). `claude-directory/` now ships no images or fonts, and `tests/manifest-test.sh` refuses any image there. The repo-root plugin keeps its icon; the OpenAI package is unchanged.
+
 ## [0.6.4] - 2026-12-10
 
 ### Fixed

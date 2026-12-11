@@ -77,8 +77,8 @@ case "${desc}" in *"<"*|*">"*) fail "SKILL.md description contains angle bracket
 
 [ -z "$(git ls-files | grep -E '(^|/)(\.DS_Store|Thumbs\.db|desktop\.ini|__MACOSX)')" ] || fail "OS junk files tracked"
 # The whole repo is the plugin, and the Claude scan holds any image a file names.
-# README images live on the media branch; the only image is the Claude directory icon.
-binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' -e 'claude-directory/.claude-plugin/icon.png' || true)"
+# README images live on the media branch; the only image is the root plugin icon.
+binaries="$(git ls-files | grep -iE '\.(png|jpe?g|gif|webp|ico|pdf|zip)$' | grep -vx -e '.claude-plugin/icon.png' || true)"
 [ -z "${binaries}" ] || fail "binary files tracked (move them to the media branch): ${binaries}"
 while IFS= read -r f; do
   [ "$(wc -c < "${f}")" -le 262144 ] || fail "${f} is over 256 KiB"
@@ -109,20 +109,13 @@ diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ i
 while IFS= read -r f; do
   case "${f}" in
     */LICENSE|*/NOTICE) ;;
-    claude-directory/.claude-plugin/icon.png) continue ;;
     *.md|*.txt|*.json|*.yaml|*.yml) ;;
     *) fail "claude-directory holds a refused file type (no images or fonts: directory policy): ${f}" ;;
   esac
   [ "$(head -c2 "${f}")" = '#!' ] && fail "claude-directory file starts with #!: ${f}"
   python3 -c "import sys; b=open(sys.argv[1],'rb').read(); b.decode('utf-8'); sys.exit(b'\\0' in b)" "${f}" || fail "not UTF-8 or NUL byte in ${f}"
 done < <(find claude-directory -type f)
-python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (icon ships at the default path; \$schema is a non-link URL)"
-python3 - claude-directory/.claude-plugin/icon.png <<'PY' || fail "claude-directory icon must be a square PNG, 512 to 2048 px, under 2 MB"
-import struct, sys
-b = open(sys.argv[1], "rb").read()
-w, h = struct.unpack(">II", b[16:24])
-sys.exit(not (b[:8] == b"\x89PNG\r\n\x1a\n" and w == h and 512 <= w <= 2048 and len(b) < 2 * 1024 * 1024))
-PY
+python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (no icon in the directory build; \$schema is a non-link URL)"
 # Directory policy (0.6.3 refusal): no shell commands, install steps, package managers, $VARIABLES, character codes,
 # agent/settings/credential file names or agent steps in ANY file (README included); web addresses only in the
 # top-level README, LICENSE, NOTICE and the link fields of plugin.json.
