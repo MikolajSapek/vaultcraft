@@ -6,7 +6,7 @@ done only when every check below reports nothing. Work through the notes in batc
 until every list is empty.
 
 Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Navigation notes never count as orphans:
-`00 - Start here`, `Plugin guide`, `01 - Course map`, `Tables` (any letter case).
+`00 - Start here`, `01 - Course map`, `Tables` (any letter case).
 
 ## 1. Coverage
 

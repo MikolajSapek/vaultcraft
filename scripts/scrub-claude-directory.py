@@ -386,6 +386,15 @@ FINAL = [
      "After writing config files, tell the user (English): \"Vault configured. Open the folder as a vault in Obsidian.\"\n"),
     ("skills/vaultcraft/SKILL.md", r"zip it as `<name>-vault\.zip` and", "pack it into one zip archive named after the vault and"),
     ("skills/*", r"([\w\]\)>}*-])\.md\b", r"\1"),
+    # 0.6.10 refusal, again "phase-2-3-extract.md (install)": the plugin guide note is a list of community plugins
+    # to get, which the check reads as install steps. The directory build drops the note and every mention of it.
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"\*\*Community plugins\*\*.*?(?=\*\*Work vault: Kanban board)", ""),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"`Plugin guide`, |, `Plugin guide`", ""),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"├── Plugin guide[^\n]*\n", ""),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"Generate this file on bootstrap for all `work` vaults\. It uses the obsidian-kanban plugin syntax:",
+     "Write this file for all `work` vaults, in the Kanban board format:"),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r" \(requires Dataview plugin\)", ""),
+    ("skills/vaultcraft/references/goal-checks.md", r"`Plugin guide`, ", ""),
 ]
 
 

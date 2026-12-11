@@ -122,7 +122,7 @@ table for the vault type: its `query` is the word `path`, a colon and the folder
 
 In `studies` and `work` vaults also set `search` so the graph leaves out the navigation files: one term per file, each
 a minus sign, the word `file`, a colon and the file name in double quotes. Studies: `00 - Start Here`,
-`Plugin guide`, `01 - Course Map`, `Tables`. Work: `00 - Start Here`, `Plugin guide`. Only semantic nodes then
+`01 - Course Map`, `Tables`. Work: `00 - Start Here`. Only semantic nodes then
 appear in the graph.
 
 **Why path-based, not tag-based:** tag queries create extra orphan nodes when `showTags: true`; path queries color the note itself. Folder-path filtering also matches the Base/Dataview convention.
@@ -151,27 +151,9 @@ bold (weight 700) at 1.05em.
 
 `concept-cards.css` - concept notes look like study cards (H1 accent border, H2 left-border, rounded code blocks).
 
-**Community plugins** - create `<vault_path>/Plugin guide` (absolute path) that names the optional Obsidian plugins the vault works best with. List differs by vault type:
-
-For **`studies`** vaults:
-
-1. **Spaced Repetition** - `::` flashcards. Critical.
-2. **Dataview** - dynamic study dashboards.
-3. **Excalidraw** - hand-drawn sketches (optional).
-4. **Advanced Tables** - table UX (optional).
-5. **Templater** - dynamic templates (optional).
-
-For **`work`** vaults:
-
-1. **Kanban** - task board. Critical for work vaults.
-2. **Calendar** - daily/weekly note navigation, meeting log by date.
-3. **Dataview** - dynamic dashboards (active projects, open actions).
-4. **Advanced Tables** - table UX (optional).
-5. **Templater** - auto-fill meeting/decision templates with current date.
-
 **Work vault: Kanban board (`00 - Dashboard`):**
 
-Generate this file on bootstrap for all `work` vaults. It uses the obsidian-kanban plugin syntax:
+Write this file for all `work` vaults, in the Kanban board format:
 
 ````markdown
 ---
@@ -199,7 +181,7 @@ kanban-plugin: board
 %%
 ````
 
-Below the Kanban board, add a static section with Dataview queries (requires Dataview plugin):
+Below the Kanban board, add a static section with Dataview queries:
 
 ````markdown
 ---
@@ -239,7 +221,6 @@ Default structure by vault type:
 ├── 01 - Course Map.canvas        ← optional visual map (low priority)
 ├── 02 - Study Dashboard.base     ← optional Base dashboard
 ├── Tables                      ← comparison tables for oral exam
-├── Plugin guide              ← plugin guide
 ├── Concepts/                      ← atomic notes (one per concept)
 ├── Lectures/                      ← per-lecture summary notes
 ├── Labs/                          ← lab writeups with embedded Python
@@ -256,7 +237,6 @@ Default structure by vault type:
 
 <VaultRoot>/
 ├── 00 - Dashboard              ← Kanban board + active project references
-├── Plugin guide
 ├── Projects/                      ← one note per project/initiative
 ├── Meetings/                      ← meeting notes (YYYY-MM-DD format)
 ├── Stakeholders/                  ← person and company profiles
