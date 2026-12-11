@@ -13,6 +13,8 @@ for f in sorted(root.rglob("*")):
         continue
     link_field = re.compile(r'^\s*"(url|homepage|repository)": "https://')
     for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if rel.startswith("agents/") and re.fullmatch(r"model: (haiku|sonnet)", line):
+            continue  # the helpers' model field, not prose
         pats = [everywhere.replace("\n", "")]
         if rel == "README.md":
             pats.append(r"<https?:")

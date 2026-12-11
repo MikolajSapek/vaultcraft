@@ -10,6 +10,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.11] - 2026-12-11
+
+### Added
+
+- Claude directory build: three helper agents (extractor, writer, drafter) with file tools only and pinned cheaper models. Claude Code picks them by description; the skill does not start them, so the build keeps clear of the directory policy on steps that start another agent.
+
+### Fixed
+
+- Claude directory build: drops the plugin guide note, whose list of community plugins the directory policy read as install steps.
+
 ## [0.6.10] - 2026-12-11
 
 ### Fixed

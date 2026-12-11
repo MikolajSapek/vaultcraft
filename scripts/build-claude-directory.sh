@@ -46,4 +46,8 @@ git ls-files -- skills | grep -v -e '^skills/vaultcraft/scripts/' -e '^skills/RE
   cp "${f}" "${out}/${f}"
 done
 cp scripts/directory-readme.md "${out}/README.md"
+# Helpers for the directory build: Read/Write/Edit/Grep only, no shell or web tools, and nothing in the skill starts
+# them (0.6.3 was refused for steps that start another AI agent). Claude Code picks them by description.
+mkdir -p "${out}/agents"
+cp scripts/directory-agents/*.md "${out}/agents/"
 python3 scripts/scrub-claude-directory.py "${out}"
