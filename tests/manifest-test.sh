@@ -116,6 +116,10 @@ while IFS= read -r f; do
   python3 -c "import sys; b=open(sys.argv[1],'rb').read(); b.decode('utf-8'); sys.exit(b'\\0' in b)" "${f}" || fail "not UTF-8 or NUL byte in ${f}"
 done < <(find claude-directory -type f)
 python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (no icon in the directory build; \$schema is a non-link URL)"
+# 0.6.8 refusal: no web address anywhere in the build, no LICENSE/NOTICE copy, no link fields in plugin.json.
+! grep -rqiE 'https?://|www\.|@[a-z0-9-]+\.' claude-directory || fail "claude-directory holds a web address"
+[ ! -e claude-directory/LICENSE ] && [ ! -e claude-directory/NOTICE ] || fail "claude-directory must not ship LICENSE or NOTICE"
+! grep -qE '"(homepage|repository|url)"' claude-directory/.claude-plugin/plugin.json || fail "claude-directory plugin.json has link fields"
 # Directory policy (0.6.3 refusal): no shell commands, install steps, package managers, $VARIABLES, character codes,
 # agent/settings/credential file names or agent steps in ANY file (README included); web addresses only in the
 # top-level README, LICENSE, NOTICE and the link fields of plugin.json.

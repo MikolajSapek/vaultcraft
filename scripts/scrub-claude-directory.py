@@ -355,11 +355,6 @@ def apply_cut(text, path, start, end, new):
 # that call the `docs` skill. This build therefore names files without the extension, uses only the user's own
 # materials, and calls no other skill. Each rule must match at least once, so drift fails the build.
 FINAL = [
-    ("README.md", r"\n- \*\*Looks things up\*\*.*?\n(?=- \*\*May call)", "\n"),
-    ("README.md", r"\n- \*\*May call other skills.*?vaultcraft does not need them\.\n", "\n"),
-    ("README.md", r"with tools that are\n  already on your machine\. It asks you before adding any software\.",
-     "with Claude's own\n  tools. It uses only your own materials and contacts no server."),
-    ("README.md", r"goal-checks\.md", "goal-checks"),
     ("skills/vaultcraft/SKILL.md", r"that holds this `SKILL\.md`\. Call that folder `SKILL_DIR`\.",
      "that holds this skill. Call that folder `SKILL_DIR`. File names here leave out the Markdown extension:\n"
      "`references/principles` is the Markdown file of that name, and every note you write is a Markdown file."),
@@ -383,6 +378,8 @@ FINAL = [
      "## Tools\n\nUse only your own tools: read the files, write the notes, and check the syntax with the rules in these "
      "references. Do not call other skills.\n\n"),
     ("skills/vaultcraft/references/phase-6-9-finish.md", r"Generate via the `obsidian-bases` skill: ", "Write by hand: "),
+    ("skills/*", r"README_PLUGINS|README_plugins", "Plugin guide"),
+    ("skills/vaultcraft/SKILL.md", r"zip it as `<name>-vault\.zip` and", "pack it into one zip archive named after the vault and"),
     ("skills/*", r"([\w\]\)>}*-])\.md\b", r"\1"),
 ]
 
@@ -423,7 +420,6 @@ def main():
         while "\n\n\n" in text:  # cuts can leave double blank lines (markdown lint MD012)
             text = text.replace("\n\n\n", "\n\n")
         (root / path).write_text(text, encoding="utf-8")
-    (root / "NOTICE").write_text(NOTICE, encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -112,7 +112,7 @@ with the name of the model you actually are.
 - **You can write to the user's disk** (Claude Code, Cowork with a folder): write
   to the vault path from Batch C.
 - **You run in a sandbox** (Claude app chat): build the vault in a working
-  folder named after the course, then zip it as `<name>-vault.zip` and give the user
+  folder named after the course, then pack it into one zip archive named after the vault and give the user
   the file. Tell them: extract the zip, then in Obsidian choose **Open folder as vault** and
   pick the extracted folder. Keep the run inside the sandbox's limits: if the materials
   are large, say how many lectures fit in this run and offer to continue in the next

@@ -122,7 +122,7 @@ table for the vault type: its `query` is the word `path`, a colon and the folder
 
 In `studies` and `work` vaults also set `search` so the graph leaves out the navigation files: one term per file, each
 a minus sign, the word `file`, a colon and the file name in double quotes. Studies: `00 - Start Here`,
-`README_PLUGINS`, `01 - Course Map`, `Tables`. Work: `00 - Start Here`, `README_PLUGINS`. Only semantic nodes then
+`Plugin guide`, `01 - Course Map`, `Tables`. Work: `00 - Start Here`, `Plugin guide`. Only semantic nodes then
 appear in the graph.
 
 **Why path-based, not tag-based:** tag queries create extra orphan nodes when `showTags: true`; path queries color the note itself. Folder-path filtering also matches the Base/Dataview convention.
@@ -151,7 +151,7 @@ bold (weight 700) at 1.05em.
 
 `concept-cards.css` - concept notes look like study cards (H1 accent border, H2 left-border, rounded code blocks).
 
-**Community plugins** - create `<vault_path>/README_PLUGINS` (absolute path) that lists the plugins to turn on (do NOT add them yourself). List differs by vault type:
+**Community plugins** - create `<vault_path>/Plugin guide` (absolute path) that lists the plugins to turn on (do NOT add them yourself). List differs by vault type:
 
 For **`studies`** vaults:
 
@@ -227,7 +227,7 @@ TASK FROM "Meetings" WHERE !completed
 After generating the dashboard, tell the user: *"Dashboard created. Open Obsidian and enable the Kanban plugin (Settings → Community plugins) to activate the board view."*
 
 After writing config files, tell the user (English):
-> "Vault configured. To activate everything: open Obsidian, enable Community Plugins (Settings → Community plugins → Turn on), and add the plugins listed in `README_PLUGINS` (~2 min)."
+> "Vault configured. To activate everything: open Obsidian, enable Community Plugins (Settings → Community plugins → Turn on), and add the plugins listed in `Plugin guide` (~2 min)."
 
 ## Phase 3 - Plan the Vault Structure
 
@@ -242,7 +242,7 @@ Default structure by vault type:
 ├── 01 - Course Map.canvas        ← optional visual map (low priority)
 ├── 02 - Study Dashboard.base     ← optional Base dashboard
 ├── Tables                      ← comparison tables for oral exam
-├── README_PLUGINS              ← plugin guide
+├── Plugin guide              ← plugin guide
 ├── Concepts/                      ← atomic notes (one per concept)
 ├── Lectures/                      ← per-lecture summary notes
 ├── Labs/                          ← lab writeups with embedded Python
@@ -259,7 +259,7 @@ Default structure by vault type:
 
 <VaultRoot>/
 ├── 00 - Dashboard              ← Kanban board + active project references
-├── README_PLUGINS
+├── Plugin guide
 ├── Projects/                      ← one note per project/initiative
 ├── Meetings/                      ← meeting notes (YYYY-MM-DD format)
 ├── Stakeholders/                  ← person and company profiles

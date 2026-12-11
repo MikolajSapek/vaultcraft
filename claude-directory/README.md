@@ -5,26 +5,22 @@ study vault. It writes atomic concept notes with hover-visible definitions, lect
 introduce, embedded slides and figures, comparison tables, Mermaid diagrams and cross-course bridge notes, then checks the
 vault until every source is covered, every reference resolves and every note has a visual.
 
-This is the instructions-only build of vaultcraft for the Claude plugin directory: one skill, its templates and its
-references, all in Markdown. The full version, with the goal-check scripts, is
-[on GitHub](https://github.com/MikolajSapek/vaultcraft).
-
 ## How to use
 
-Ask Claude to build a vault, for example "use vaultcraft to make an Obsidian vault from these lecture slides". vaultcraft asks a few intake questions (vault type, folder, language, depth),
-extracts the named items from your files, writes the notes in batches and runs the checks in
-`skills/vaultcraft/references/goal-checks` until they report nothing.
+Ask Claude to build a vault, for example "use vaultcraft to make an Obsidian vault from these lecture slides". vaultcraft
+asks a few intake questions (vault type, folder, language, depth), extracts the named items from your files, writes the
+notes in batches and runs its own goal checks until they report nothing.
 
-## What the plugin does on your machine
+## What it does on your machine
 
-vaultcraft ships only Markdown instructions, and a JSON manifest. It has no scripts and no telemetry. When you ask it to build a vault, Claude uses its own tools as follows:
+vaultcraft is a set of Markdown instructions. It has no scripts, collects no data and contacts no server. When you ask it
+to build a vault, Claude uses its own tools as follows:
 
-- **Reads** the files and folders you point it at, plus the plugin's own templates.
-- **Writes** notes, `.obsidian/` configuration, copies of your sources and extracted figures only inside the vault
-  folder you choose. Scratch files go in `<vault>/.vaultcraft/tmp/` and are deleted at the end. vaultcraft does not
-  direct Claude to delete or move files outside that folder. In the Claude apps it builds the vault in the sandbox and
-  hands back a zip.
-- **Converts and reads your files** (for example PDF text and figures, slides converted to PDF) with Claude's own
-  tools. It uses only your own materials and contacts no server.
+- **Reads** the files and folders you point it at, plus the skill's own templates.
+- **Writes** notes, Obsidian settings, copies of your sources and extracted figures only inside the vault folder you
+  choose. Scratch files go in a hidden folder inside the vault and are deleted at the end. vaultcraft does not direct
+  Claude to delete or move files outside that folder.
+- **Converts and reads your files** (for example PDF text and figures) with Claude's own tools, using only your own
+  materials.
 
-[Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md) · License: Apache 2.0 (see LICENSE and NOTICE)
+License: Apache 2.0. Author: Mikołaj Sapek.

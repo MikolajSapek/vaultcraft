@@ -25,6 +25,13 @@ import json, sys
 manifest = json.load(open(sys.argv[1]))
 manifest.pop("icon", None)
 manifest.pop("$schema", None)
+# 0.6.8 was refused for web addresses in plugin.json and LICENSE: the README named LICENSE and the manifest, which
+# cancels their exemption. The build therefore holds no web address at all: no link fields, no LICENSE or NOTICE copy
+# (the owner's own work; "license" stays in the manifest).
+for key in ("homepage", "repository"):
+    manifest.pop(key, None)
+if isinstance(manifest.get("author"), dict):
+    manifest["author"] = {"name": manifest["author"]["name"]}
 # the directory check matches the word "link" (0.6.5 refusal); the root manifest keeps its own wording
 if "a linked Obsidian" not in manifest["description"]:
     sys.exit("build: plugin.json description changed, update the rewrite in build-claude-directory.sh")
@@ -38,6 +45,5 @@ git ls-files -- skills | grep -v -e '^skills/vaultcraft/scripts/' -e '^skills/RE
   mkdir -p "${out}/$(dirname "${f}")"
   cp "${f}" "${out}/${f}"
 done
-cp LICENSE NOTICE "${out}/"
 cp scripts/directory-readme.md "${out}/README.md"
 python3 scripts/scrub-claude-directory.py "${out}"

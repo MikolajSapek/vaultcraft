@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.9] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.8 for web addresses in `plugin.json` and `LICENSE` and for "install" in the README. Web addresses may stay in those files only when no other text names them, and the README named both. `claude-directory/` now holds no web address at all: no `homepage`, `repository` or author link in `plugin.json`, no LICENSE or NOTICE copy (the manifest keeps `"license": "Apache-2.0"`), a plain README, and no file name that reads as a domain (`.zip`). `tests/manifest-test.sh` enforces it.
+
 ## [0.6.8] - 2026-12-11
 
 ### Fixed
