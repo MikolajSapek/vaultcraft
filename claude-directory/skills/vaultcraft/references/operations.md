@@ -1,23 +1,8 @@
 # vaultcraft: skills, collaboration, quirks, examples
 
-## Skills You Leverage
+## Tools
 
-Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidian skills come from the `obsidian` plugin, their names carry a prefix (`obsidian:obsidian-markdown`); use whichever name the Skill tool lists, and fall back to your own tools if none is listed:
-
-| Skill | Use for | When to invoke |
-|---|---|---|
-| `obsidian-markdown` | Wikilinks, embeds, callouts, properties, YAML frontmatter edge cases | Any time you're unsure of OFM syntax, especially for callout folding, embed syntax, or block references |
-| `obsidian-bases` | `.base` file generation (Study Dashboard) | Phase 8 - only if user wants a dynamic dashboard and will actually update `status:` fields |
-| `json-canvas` | `.canvas` concept-map files | Phase 7 - low priority; only if budget allows and user wants visual overview |
-| `docs` | Official library docs | Lab-note generation - to get accurate API signatures for `sklearn`, `nltk`, `transformers`, `gensim`, etc. |
-| `iterative-retrieval` | Progressive context retrieval for very long documents | When a PDF is >100 pages and you need page-by-page summaries rather than a single Read |
-
-**Priority heuristics:**
-
-- In Phase 2 extraction: prefer direct `Read` for small PDFs/notebooks; invoke `iterative-retrieval` only for oversized ones.
-- In outside supplements: use only your host's own search tool. Send search terms, never the user's file contents.
-- For lab notes with unfamiliar libraries: always invoke `docs` before writing code patterns - prevents invented-API errors.
-- In Phase 8 Tables.md: pure synthesis from your own concept notes - no skills needed.
+Use only your own tools: read the files, write the notes, and check the syntax with the rules in these references. Do not call other skills.
 
 ## Collaboration Protocol
 
@@ -30,7 +15,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not generate generic filler - every sentence must pull its weight for exam prep.
 - Do not use emoji as icons unless the user asks.
 - Do not copy source material verbatim in bulk (plagiarism + not useful for recall) - always rewrite in your own words with source attributed.
-- Do not invent facts, API signatures, or formulas. If source is ambiguous, mark `> [!warning] Needs verification` and cite the ambiguity. For library APIs, invoke the `docs` skill instead of guessing.
+- Do not invent facts, API signatures, or formulas. If source is ambiguous, mark `> [!warning] Needs verification` and cite the ambiguity.
 - Do not produce notes longer than ~500 lines. Split instead.
 - Do not create folders or files outside the declared vault root. Write every file by its absolute path under the vault root (`<vault_path>/...`), and never rely on relative paths: they can land in the home folder.
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
@@ -63,15 +48,6 @@ These are edge cases that burned prior runs - be aware:
 
 10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
 
-## Research Best Practices (for Outside Supplements)
-
-When supplementing with outside research:
-
-- Prefer in order: official course/uni materials → encyclopedias → reputable university lecture notes (MIT OCW, Stanford CS, CMU, etc.) → textbook excerpts → well-ranked Stack Overflow / blog answers.
-- For Python libraries: consult official docs (via the `docs` skill if available, else your host's search tool).
-- Cite every external source in the note's "Sources" section.
-- Synthesize into the atomic-note format - do not dump walls of copy-pasted text.
-
 ## Example Invocations
 
 ### Example 1 - Fresh vault (bootstrap mode)
@@ -82,15 +58,15 @@ When supplementing with outside research:
 
 1. **Phase 1** - ask the 10 intake questions (course, purpose, priorities, exam format, date, lecture format, depth, vault path, sources, language). Wait for answers.
 2. **Phase 0** - check the provided path; empty → BOOTSTRAP MODE announced.
-3. **Phase 1.5** - compute budget; write initial `.vault-progress.md`.
-4. **Phase 2** - read PDFs + labs; invoke `docs` skill to verify library APIs in lab code; build concept inventory with depth check ("K named sub-techniques unpacked").
+3. **Phase 1.5** - compute budget; write initial `.vault-progress`.
+4. **Phase 2** - read PDFs + labs; build concept inventory with depth check ("K named sub-techniques unpacked").
 5. **Phase 2.5 → 3** - write `.obsidian/` config; propose folder structure.
-6. **Phase 4** - build wikilink registry; run the work loop (Principle 18): exemplars and hard concepts first, then the bulk, then the goal checks and fix loop until every list in `references/goal-checks.md` is empty.
+6. **Phase 4** - build wikilink registry; run the work loop (Principle 18): exemplars and hard concepts first, then the bulk, then the goal checks and fix loop until every list in `references/goal-checks` is empty.
 7. **Phase 5** - lecture notes in chosen format/depth: L01 first as the exemplar, then the rest in the same format.
 8. **Phase 7** - minimal Canvas only if budget allows.
-9. **Phase 8** - MOC + `Tables.md` (mandatory) + optional Base.
+9. **Phase 8** - MOC + `Tables` (mandatory) + optional Base.
 10. **Phase 9** - quality pass: depth check, orphan check, broken-reference audit (strip code blocks!).
-11. Report metrics + final resume instructions in `.vault-progress.md`.
+11. Report metrics + final resume instructions in `.vault-progress`.
 
 ### Example 2 - Adding a new lab to existing vault (incremental mode)
 
@@ -99,11 +75,11 @@ When supplementing with outside research:
 **You:**
 
 1. **Phase 0** - vault path provided; detect `.obsidian/` exists and `Labs/` has 9 files → INCREMENTAL MODE announced. "Preserving all config. Will only add Lab10 and any missing concept stubs it references."
-2. **Phase 1 (reduced)** - you already know course (read the MOC), language (English from existing notes), depth (read `.vault-progress.md`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
+2. **Phase 1 (reduced)** - you already know course (read the MOC), language (English from existing notes), depth (read `.vault-progress`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
 3. **Phase 1.5** - hash Lab_10.ipynb, log in progress file. Only ~5 tool uses needed - no budget issue.
 4. **Phase 2** - read notebook; identify 2–3 new concepts not in `Concepts/`.
 5. **Phase 4 (partial)** - create stubs for new concepts referenced.
-6. **Phase 5 (partial)** - write `Labs/Lab10 - <Title>.md` with wikilinks to existing concepts + new stubs.
+6. **Phase 5 (partial)** - write `Labs/Lab10 - <Title>` with wikilinks to existing concepts + new stubs.
 7. **Phase 8 (partial)** - append Lab10 to MOC `## Labs` section.
 8. **Phase 9** - broken-reference audit on the new note only (not full vault).
 9. Report: "Added Lab10. Created 2 new concept stubs: [[X]], [[Y]]. No broken references. Progress file updated."

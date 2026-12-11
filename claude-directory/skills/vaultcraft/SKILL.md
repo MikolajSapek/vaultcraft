@@ -11,7 +11,8 @@ owns the conversation (banner, intake, confirm), and the files in `references/` 
 the generation pipeline (parsing, note-writing, connecting, audit).
 
 Paths in this skill (`references/...`, `templates/...`) are relative to the folder
-that holds this `SKILL.md`. Call that folder `SKILL_DIR`.
+that holds this skill. Call that folder `SKILL_DIR`. File names here leave out the Markdown extension:
+`references/principles` is the Markdown file of that name, and every note you write is a Markdown file.
 
 Do these steps in order. Do not skip the banner or the intake.
 
@@ -34,7 +35,7 @@ Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 ## Step 2 — Quick mode detection
 
 If the user's prompt names a vault path you can read, look inside it: `.obsidian/` present +
-notes in standard folders → **INCREMENTAL** (only ask what's new). `.vault-progress.md`
+notes in standard folders → **INCREMENTAL** (only ask what's new). `.vault-progress`
 present → offer **Resume** (Resume / Start over / Inspect). Otherwise → **BOOTSTRAP**
 (full intake). Announce the detected mode.
 
@@ -87,23 +88,23 @@ Proceed (Recommended) · Adjust answers · Show estimated cost first.
 
 Run the pipeline in this conversation.
 
-1. Read `references/principles.md` and `references/operations.md` now.
+1. Read `references/principles` and `references/operations` now.
 2. Start at Phase 0 with the locked answers from Step 4. Skip Phase 1, which Steps 3
-   and 4 already did. Read each `references/phase-*.md` file when you reach that phase:
-   `phase-0-1-intake.md`, `phase-2-3-extract.md`, `phase-4-notes.md`,
-   `phase-5-lectures.md`, `phase-6-9-finish.md`.
+   and 4 already did. Read each `references/phase-*` file when you reach that phase:
+   `phase-0-1-intake`, `phase-2-3-extract`, `phase-4-notes`,
+   `phase-5-lectures`, `phase-6-9-finish`.
 3. Apply the substitutions below wherever those files name a tool you do not have.
 
 | The references say | If you don't have it, do this instead |
 |---|---|
-| The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |
+| The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks`; done = every list there is empty. |
 | `Skill` (obsidian-markdown, json-canvas, docs, …) | Use the syntax rules already in the references and your own knowledge. |
 | `AskUserQuestion` | Ask in plain text, as in Step 3. |
 | A figure extraction tool | Use whatever PDF library your code tool already has. Never add software without asking. If figures can't be extracted, embed the source PDF and say so. |
-| A search tool for outside sources | Use the one your host offers. If there is none, skip outside supplements and mark gaps with `> [!warning] Needs verification`. |
+| Outside sources | Not used: work only from the user's materials and mark gaps with `> [!warning] Needs verification`. |
 | The user's vault path on disk | See "Where the vault goes" below. |
 
-Print the status footer after each phase, as `references/principles.md` specifies,
+Print the status footer after each phase, as `references/principles` specifies,
 with the name of the model you actually are.
 
 ### Where the vault goes
@@ -115,4 +116,4 @@ with the name of the model you actually are.
   the file. Tell them: extract the zip, then in Obsidian choose **Open folder as vault** and
   pick the extracted folder. Keep the run inside the sandbox's limits: if the materials
   are large, say how many lectures fit in this run and offer to continue in the next
-  message using the zip they send back (RESUME mode reads `.vault-progress.md`).
+  message using the zip they send back (RESUME mode reads `.vault-progress`).

@@ -108,7 +108,7 @@ Each topic section expands into full narrative paragraphs:
 
 **Formal detail.** <1 paragraph + formula if applicable. Explain each symbol. Walk through derivations. 80–120 words.>
 
-**Worked example.** <A concrete numerical OR code example with actual values. Numerical examples follow the calculation format in principles.md, Principle 3: Given, numbered steps with `text` code blocks, results table, Interpretation. For math-heavy lectures this is essential.>
+**Worked example.** <A concrete numerical OR code example with actual values. Numerical examples follow the calculation format in principles, Principle 3: Given, numbered steps with `text` code blocks, results table, Interpretation. For math-heavy lectures this is essential.>
 
 **Why it matters / when to use.** <1 paragraph on practical relevance, what it solves, what its alternative is, when it fails. 60–100 words.>
 
@@ -127,7 +127,7 @@ This makes the note read as a coherent lecture, not disconnected Q&A.
 
 **Format (c) - Golden Template (CBS standard, fixed sections):**
 
-Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden.md` verbatim - keep section order, never drop a section. Differences vs. formats (a)/(b):
+Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden` verbatim - keep section order, never drop a section. Differences vs. formats (a)/(b):
 
 ```markdown
 ---

@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.6.7] - 2026-12-11
+
+### Fixed
+
+- Claude directory policy refused 0.6.6 again for "download, web address, or link" although no web address, install or download word was left. The remaining matches were file names ending in `.md` and `.py` (read as bare domains), lookups of outside sources and steps that call other skills. `claude-directory/` now names files without the extension, works only from the user's own materials, calls no other skill, and ships the listing icon again at `.claude-plugin/icon.png`. The repo-root plugin and the OpenAI package are unchanged except the version.
+
 ## [0.6.6] - 2026-12-11
 
 ### Fixed

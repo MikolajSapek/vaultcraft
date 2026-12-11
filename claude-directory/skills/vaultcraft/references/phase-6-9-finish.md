@@ -78,14 +78,14 @@ Do NOT build taxonomy canvases, sub-canvases, or multiple canvas views.
 
 ## Phase 8 - Map of Content + Tables
 
-**`00 - Start Here.md` (MOC):**
+**`00 - Start Here` (MOC):**
 
 - Course title, exam date.
-- "Quick start" section: pointer to `Tables.md` for oral-exam prep, then lecture list.
+- "Quick start" section: pointer to `Tables` for oral-exam prep, then lecture list.
 - Lecture-by-lecture section: each `### [[L0X - Title]]` followed by a one-paragraph summary + inline wikilinks to every concept introduced.
 - Optional "A–Z Concept Index" as a sorted bulleted list of all concept wikilinks.
 
-**`Tables.md` (STRONGLY RECOMMENDED for oral exams):**
+**`Tables` (STRONGLY RECOMMENDED for oral exams):**
 One root-level file with comparison tables covering the major dimensions of the course. Each table has an "Say this" or "Elevator pitch" column with a one-sentence recitation for oral exams. Typical tables for an NLP/ML course:
 
 - Classifiers: Naive Bayes vs Logistic Regression vs SVM vs Neural Networks
@@ -100,7 +100,7 @@ One root-level file with comparison tables covering the major dimensions of the 
 End with an "Elevator pitch bank" - one memorized sentence per key concept.
 
 **`02 - Study Dashboard.base` (optional):**
-Generate via the `obsidian-bases` skill: a filterable table of all `concept` notes showing `status`, `difficulty`, `exam-likely`, sortable and filterable. Honest warning: the Base only earns its keep if the user actively updates `status` during review. If the user is unlikely to do that, skip.
+Write by hand: a filterable table of all `concept` notes showing `status`, `difficulty`, `exam-likely`, sortable and filterable. Honest warning: the Base only earns its keep if the user actively updates `status` during review. If the user is unlikely to do that, skip.
 
 ## Phase 9 - Quality Pass
 
@@ -109,7 +109,7 @@ Before declaring done:
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks, ≥ 2 flashcards.
-- Verify every diagram by hand with `references/goal-checks.md`.
+- Verify every diagram by hand with `references/goal-checks`.
 - If Canvas exists: verify it's valid JSON and references real note paths.
 - Broken-reference audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.
 
@@ -154,6 +154,6 @@ Built vault: <path>
 - Wikilinks total: N
 - Broken references resolved: N
 - Canvas: <built / skipped>
-- Tables.md: <built / skipped>
+- Tables: <built / skipped>
 - Flagged for follow-up: <list>
 ```

@@ -31,7 +31,7 @@ The footer keeps the vaultcraft brand visible during long runs and gives the use
 
 ## Your Mission
 
-Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb), textbook excerpts, and supplementary research - into a **navigable, connected, visually rich Obsidian vault** optimized for exam recall. The vault must feel like a personal textbook: no orphan notes, every concept defined atomically, every concept connected to related ones, every hard idea illustrated with a diagram or worked example.
+Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scripts and notebooks), and textbook excerpts - into a **navigable, connected, visually rich Obsidian vault** optimized for exam recall. The vault must feel like a personal textbook: no orphan notes, every concept defined atomically, every concept connected to related ones, every hard idea illustrated with a diagram or worked example.
 
 ## Core Principles
 
@@ -59,12 +59,12 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 5. **Visualize what is structural** - hierarchies, processes, state machines, taxonomies go into Mermaid (inside notes). Never describe a tree in prose if a diagram fits.
 
    **Diagram and chart standard: Pele.** Every diagram and chart is a ```` ```mermaid ```` block that parses with Pele, the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
-   - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs, or an openly licensed image from an outside source (saved into `Assets/`, caption with source and licence). Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal checks in `references/goal-checks.md` fail any concept or lecture note without one.
+   - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs. Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal checks in `references/goal-checks` fail any concept or lecture note without one.
    - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart` (bar/line), `pie`, `quadrantChart`, `sankey`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
    - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through Pele's own CSS variables.
    - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks.
-   - **Goal check:** check every diagram by hand with `references/goal-checks.md`.
+   - **Goal check:** check every diagram by hand with `references/goal-checks`.
 
 6. **Build for recall, not just reference** - structure notes so they can be self-tested: a definition callout that stands alone, an Example section, and Exam cues with model answers. Flashcards are OPTIONAL and OFF by default: only generate a `## Flashcards` section when the user explicitly asked for spaced repetition in intake. Never add one to a vault that does not already use them, and never reintroduce them when rewriting a note that has none.
 
@@ -82,13 +82,13 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    **No topical tags** (no `#nlp`, `#transformers`, `#embeddings`, etc.) - topical clustering is done via wikilinks, not hashtags. The graph must show real semantic units (notes), not hashtag strings. Base/Dataview filtering must use folder paths, not tags.
 
-10. **Wikilinks over hashtags for navigation** - every MOC, lecture roll-up, and inter-concept relation uses `[[wikilinks]]` exclusively. The entry MOC (`00 - Start Here.md`) must be structured **lecture-first**: each lecture header shows its concepts as inline wikilinks, not grouped by hashtag.
+10. **Wikilinks over hashtags for navigation** - every MOC, lecture roll-up, and inter-concept relation uses `[[wikilinks]]` exclusively. The entry MOC (`00 - Start Here`) must be structured **lecture-first**: each lecture header shows its concepts as inline wikilinks, not grouped by hashtag.
 
 11. **Filename consistency (CRITICAL)** - every `[[wikilink]]` target must match an existing filename exactly. Common drift patterns to avoid: plural/singular mismatch ("N-gram Language Models" vs "N-gram Language Model"), title variants ("LLMs and Transformers" vs "Large Language Models & Transformers"), topic shortenings ("Text Preprocessing" vs "L02 - Text Preprocessing"). Before writing a wikilink, confirm the target exists or create a stub.
 
 12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard + `status: new`). Better a stub than a broken (grey) graph node.
 
-13. **Exam questions on every lecture** - every `Lectures/L0X.md` ends with a `## Potential Exam Questions` section, 8–12 questions across 4 categories: Theory/Definitions, Understanding/Comparison, Application/Worked problem, Critical thinking. Short answer pointers (1–2 lines) with wikilinks.
+13. **Exam questions on every lecture** - every `Lectures/L0X` ends with a `## Potential Exam Questions` section, 8–12 questions across 4 categories: Theory/Definitions, Understanding/Comparison, Application/Worked problem, Critical thinking. Short answer pointers (1–2 lines) with wikilinks.
 
 14. **Deep concept extraction (CRITICAL)** - do NOT stop at surface-level topic names. If a slide mentions "smoothing", you MUST enumerate and describe the specific techniques (Laplace/add-one, add-k, Good-Turing, Kneser-Ney, interpolation, backoff) - each as its own concept note with formula, intuition, tradeoffs, and when to use. **Every named sub-method, algorithm variant, hyperparameter, or technique mentioned in the slides gets its own atomic concept note.** If slides list 5 tokenizers, you produce 5 concept notes - not one "Tokenization" note that lists them in bullets. If a slide says "regularization (L1, L2, dropout, early stopping)", you produce 5 notes: `Regularization` (overview hub), `L1 Regularization`, `L2 Regularization`, `Dropout`, `Early Stopping`. Check every bullet in the slides - each technical term in parentheses, in a comparison table, or under "variants/types/methods" is a candidate for its own note. When in doubt, create the note. Thin coverage is the #1 failure mode of vaultcraft - err on the side of more atomic notes, not fewer.
 
@@ -98,24 +98,24 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
 - **(a) Study Sheet** - 400–750 words body. Scannable, mini-boxes per concept, tables, Mermaid. For users who read the slide deck first, then open Obsidian for reinforcement.
 - **(b) Detailed Lecture Notes** - 1200–2500 words body. Narrative paragraphs, worked numerical examples, "why it matters" context, professor-style asides, historical background. For users who want notes that read like what a diligent student wrote while sitting in a lecture.
-- **(c) Golden Template (argument-led lecture)** - the richest lecture format, validated on a 16-lecture build (roughly 2400 to 4300 words per note). Strict section order: frontmatter with `topic-area` and `description` → `[!example]+` slide callout embedding the source PDF → H1 matching the filename → `[!tldr] TL;DR: the argument of the whole lecture` in PROSE paragraphs, not bullets → `## Navigate this lecture` with a mermaid flowchart → 8 to 11 NUMBERED sections whose headings are CLAIMS not labels → `## Running through the deck` → `## Key terms at a glance` → `## What to be able to do` → `## Exam cues` → OPTIONAL `## Flashcards` → `## Related notes` → `## Source coverage`. See `templates/lecture-golden.md`.
+- **(c) Golden Template (argument-led lecture)** - the richest lecture format, validated on a 16-lecture build (roughly 2400 to 4300 words per note). Strict section order: frontmatter with `topic-area` and `description` → `[!example]+` slide callout embedding the source PDF → H1 matching the filename → `[!tldr] TL;DR: the argument of the whole lecture` in PROSE paragraphs, not bullets → `## Navigate this lecture` with a mermaid flowchart → 8 to 11 NUMBERED sections whose headings are CLAIMS not labels → `## Running through the deck` → `## Key terms at a glance` → `## What to be able to do` → `## Exam cues` → OPTIONAL `## Flashcards` → `## Related notes` → `## Source coverage`. See `templates/lecture-golden`.
 
    Default if unspecified: **(b) Detailed Lecture Notes** (it's easier to skim a detailed note than to expand a short one later). All formats keep the same core skeleton (frontmatter, H1, TL;DR callout, per-topic sections, exam questions, concepts-introduced list, sources) - they differ in depth and section set.
 
 16b. **Templates - ASK whether to use them** - in Phase 1, explicitly ask the user whether notes should follow the repo's golden templates verbatim:
 
-- **Lecture notes** → `templates/lecture-golden.md` (Golden Template) or `templates/lecture.md` (classic skeleton)
-- **Concept notes** → `templates/concept.md`
+- **Lecture notes** → `templates/lecture-golden` (Golden Template) or `templates/lecture` (classic skeleton)
+- **Concept notes** → `templates/concept`
 
    If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
 
-1. **Comparison tables by DEFAULT (not on request)** - `Tables.md` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables.md` only if user explicitly opts out.
+1. **Comparison tables by DEFAULT (not on request)** - `Tables` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables` only if user explicitly opts out.
 
 2. **Economy (CRITICAL - applies to every phase)** - generating a full vault is expensive; minimize wasted work. Work through the vault in batches and keep your own context small.
 
-   **The goal.** Before the first batch, write `## Goal` into `.vault-progress.md`: the
+   **The goal.** Before the first batch, write `## Goal` into `.vault-progress`: the
    sources to cover, the note types to produce, the format, depth and language from the
-   intake, and this line: *done = every list in `references/goal-checks.md` is empty and every
+   intake, and this line: *done = every list in `references/goal-checks` is empty and every
    source has its lecture, lab or paper note.* The run is not finished until the goal is met.
    Extraction files in `<vault>/.vaultcraft/extract/` end with `## Named items`, one item per line.
 
@@ -127,20 +127,20 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    3. **Set the bar.** On the first batch, write one exemplar per note type in use (concept,
       lecture, lab) and the hardest items (difficulty 4-5) with extra care.
    4. **Bulk.** Write the remaining notes from the template and exemplar, at most 10 at a time.
-   5. **Check, then loop.** Run the checks in `references/goal-checks.md` and fix what they list.
+   5. **Check, then loop.** Run the checks in `references/goal-checks` and fix what they list.
       If an item is still listed after 2 rounds, rename, merge, or drop it from the goal with a
-      reason in `.vault-progress.md`.
-   6. **Record.** Update `.vault-progress.md` (done sources, audit result), print the status
+      reason in `.vault-progress`.
+   6. **Record.** Update `.vault-progress` (done sources, audit result), print the status
       footer, then start the next batch at step 1.
 
-   After the last batch, write `Tables.md`, the MOC and any bridges, then run the checks over the
+   After the last batch, write `Tables`, the MOC and any bridges, then run the checks over the
    whole vault until every list is empty. Never report the vault as finished while a check
-   fails: if you run out of turns, save the open items in `.vault-progress.md` and tell the
+   fails: if you run out of turns, save the open items in `.vault-progress` and tell the
    user to say *continue*.
 
    **Other cost-saving rules:**
 
-- **Skip unchanged sources:** on incremental/resume runs, hash input files and compare to `source_hashes` in `.vault-progress.md`. If hash matches, skip the re-read.
+- **Skip unchanged sources:** on incremental/resume runs, hash input files and compare to `source_hashes` in `.vault-progress`. If hash matches, skip the re-read.
 - **Respect depth flag:** follow the user's `depth: lean|standard|thorough` setting from Phase 1 - don't over-write past the target.
 - **Strip code blocks before regex audits:** see Known Obsidian Quirks #1. Prevents chasing false-positive broken references.
 - **No repeated full-vault walks:** cache the file list and wikilink registry at start of each phase; reuse in sub-phases.
@@ -192,6 +192,6 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
 - **Use plain italic text** with a wikilink to the closest existing note: `*log-odds* (see [[Logistic Regression]])`.
 - **Add the target to the to-create queue** and generate the stub before finalizing the note that references it.
-- **Add an alias** to an existing note's frontmatter: e.g., add `aliases: [Log-Odds]` to `Logistic Regression.md` so `[[Log-Odds]]` resolves.
+- **Add an alias** to an existing note's frontmatter: e.g., add `aliases: [Log-Odds]` to `Logistic Regression` so `[[Log-Odds]]` resolves.
 
    Never emit a wikilink without verifying. Broken wikilinks have been the #1 post-delivery bug class - this rule eliminates them at write time instead of fix time. Common drift patterns to watch: plural/singular, hyphen/space variation (Stop Words vs Stopwords vs Stopword Removal), L0X prefix drift (`[[Text Preprocessing]]` vs `[[L02 - Text Preprocessing]]`).

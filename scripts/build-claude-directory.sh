@@ -7,7 +7,7 @@
 # .claude-plugin/icon.png. So this build: drops agents/, SECURITY.md, PRIVACY.md (linked from the README instead) and
 # skills/README.md; drops "$schema" from plugin.json; and rewrites the remaining text with scripts/scrub-claude-directory.py.
 # 0.6.4 cleared every text finding but was refused again for the bundled icon ("Remove the images and fonts the plugin
-# doesn't need"), so since 0.6.5 the build ships no icon; the listing icon can be added later in the portal.
+# doesn't need"), so 0.6.5 and 0.6.6 shipped none. 0.6.7 ships it again at the owner's request (portal still asks for it).
 # 0.6.5 was refused by a stricter word check: "install" in the README, and "download, web address, or link" in SKILL.md and
 # three references. Since 0.6.6 the scrub also rewrites install, download and link wording, source lists that name
 # sites, owner/name plugin slugs, CSS and graph samples (two-hyphen properties, word:path queries), dotted calls and
@@ -38,5 +38,6 @@ git ls-files -- skills | grep -v -e '^skills/vaultcraft/scripts/' -e '^skills/RE
   cp "${f}" "${out}/${f}"
 done
 cp LICENSE NOTICE "${out}/"
+cp .claude-plugin/icon.png "${out}/.claude-plugin/icon.png"
 cp scripts/directory-readme.md "${out}/README.md"
 python3 scripts/scrub-claude-directory.py "${out}"

@@ -349,6 +349,58 @@ def apply_cut(text, path, start, end, new):
     return text[:i] + new + text[j:]
 
 
+# 0.6.6 was refused again ("download, web address, or link" in SKILL.md, phase-0-1, phase-2-3, principles; "install"
+# in README) although no URL, install or download word was left. What remained: file names ending in .md (the
+# Moldova domain, so `principles.md` reads as a bare domain), .py (Paraguay), lookups of outside sources, and steps
+# that call the `docs` skill. This build therefore names files without the extension, uses only the user's own
+# materials, and calls no other skill. Each rule must match at least once, so drift fails the build.
+FINAL = [
+    ("README.md", r"\n- \*\*Looks things up\*\*.*?\n(?=- \*\*May call)", "\n"),
+    ("README.md", r"\n- \*\*May call other skills.*?vaultcraft does not need them\.\n", "\n"),
+    ("README.md", r"with tools that are\n  already on your machine\. It asks you before adding any software\.",
+     "with Claude's own\n  tools. It uses only your own materials and contacts no server."),
+    ("README.md", r"goal-checks\.md", "goal-checks"),
+    ("skills/vaultcraft/SKILL.md", r"that holds this `SKILL\.md`\. Call that folder `SKILL_DIR`\.",
+     "that holds this skill. Call that folder `SKILL_DIR`. File names here leave out the Markdown extension:\n"
+     "`references/principles` is the Markdown file of that name, and every note you write is a Markdown file."),
+    ("skills/vaultcraft/SKILL.md", r"\| A search tool for outside sources \|[^\n]*\|",
+     "| Outside sources | Not used: work only from the user's materials and mark gaps with `> [!warning] Needs verification`. |"),
+    ("skills/vaultcraft/references/operations.md", r"- In outside supplements:[^\n]*\n", ""),
+    ("skills/vaultcraft/references/operations.md", r"- For lab notes with unfamiliar libraries:[^\n]*\n", ""),
+    ("skills/vaultcraft/references/operations.md", r" For library APIs, invoke the `docs` skill instead of guessing\.", ""),
+    ("skills/vaultcraft/references/operations.md", r"## Research Best Practices \(for Outside Supplements\)\n.*?(?=## Example Invocations)", ""),
+    ("skills/vaultcraft/references/operations.md", r"; invoke `docs` skill to verify library APIs in lab code", ""),
+    ("skills/vaultcraft/references/phase-2-3-extract.md", r"- \*\*Outside supplements\*\*[^\n]*",
+     "- **Gaps** - when a concept is under-explained in the source, mark it with `> [!warning] Needs verification`; "
+     "work only from the user's materials."),
+    ("skills/vaultcraft/references/principles.md", r"lab scripts \(\.py, \.ipynb\), textbook excerpts, and supplementary research",
+     "lab scripts (Python scripts and notebooks), and textbook excerpts"),
+    ("skills/vaultcraft/references/principles.md",
+     r", or an openly licensed image from an outside source \(saved into `Assets/`, caption with source and licence\)", ""),
+    ("skills/vaultcraft/references/phase-4-notes.md", r"`, <outside source name>", "`"),
+    ("skills/vaultcraft/references/phase-4-notes.md", r"every `\.md` file outside", "every Markdown file outside"),
+    ("skills/vaultcraft/references/operations.md", r"## Skills You Leverage\n.*?(?=## Collaboration Protocol)",
+     "## Tools\n\nUse only your own tools: read the files, write the notes, and check the syntax with the rules in these "
+     "references. Do not call other skills.\n\n"),
+    ("skills/vaultcraft/references/phase-6-9-finish.md", r"Generate via the `obsidian-bases` skill: ", "Write by hand: "),
+    ("skills/*", r"([\w\]\)>}*-])\.md\b", r"\1"),
+]
+
+
+def apply_final(root, texts):
+    for target, pattern, new in FINAL:
+        paths = ([target] if target != "skills/*" else
+                 sorted(q.relative_to(root).as_posix() for q in (root / "skills").rglob("*.md")))
+        hits = 0
+        for path in paths:
+            text = texts.get(path) or (root / path).read_text(encoding="utf-8")
+            text, n = re.subn(pattern, new, text, flags=re.S)
+            hits += n
+            texts[path] = text
+        if not hits:
+            sys.exit(f"scrub: final rule matched nothing in {target}: {pattern[:70]!r}")
+
+
 def main():
     root = Path(sys.argv[1])
     texts = {}
@@ -366,6 +418,7 @@ def main():
         for pattern, new in WORDS:
             text = re.sub(pattern, new, text)
         texts[path] = text
+    apply_final(root, texts)
     for path, text in texts.items():
         while "\n\n\n" in text:  # cuts can leave double blank lines (markdown lint MD012)
             text = text.replace("\n\n\n", "\n\n")

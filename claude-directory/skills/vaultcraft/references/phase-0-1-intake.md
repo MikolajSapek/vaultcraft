@@ -14,7 +14,7 @@ Before committing to a plan, detect whether this is a fresh build or an incremen
 2. **If no vault path is in the initial prompt**, start Phase 1 and ask up to question #8 (vault path). As soon as you have the path, run Phase 0, then return to complete Phase 1.
 
 **Detection (one pass):** look in the vault folder for `.obsidian/`, list the first notes in
-`Concepts/`, `Lectures/` and `Labs/`, and read `.vault-progress.md` if it exists.
+`Concepts/`, `Lectures/` and `Labs/`, and read `.vault-progress` if it exists.
 
 **Three possible modes:**
 
@@ -22,7 +22,7 @@ Before committing to a plan, detect whether this is a fresh build or an incremen
 |---|---|---|
 | **BOOTSTRAP** | `.obsidian/` missing, vault empty or doesn't exist | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
 | **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 4/5/8 (add/update) → 9 |
-| **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
+| **RESUME** | `.vault-progress` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
 **INCREMENTAL mode safety rules (non-negotiable):**
 
@@ -49,14 +49,14 @@ Announce the detected mode before proceeding to Phase 1.5.
 
 **Batch sequence (always in this order):**
 
-**Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path):**
+**Resume chip (Batch 0 - only if `.vault-progress` exists in detected vault path):**
 Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, archive the old vault first (move to `<vault>.archive-<YYYYMMDD>/`) before bootstrapping. If Inspect, print the progress file then re-ask.
 
 **Batch A - Vault shape (always first, 4 questions, all single-select):**
 
 1. `Vault type` - studies (Recommended) · work · research · personal *(reference and teaching go to "Other")*
 2. `Format` - Detailed narrative (Recommended) · Study sheet · Golden template · Reference *(use `preview` field to show a 6-line sample of how each format renders - Detailed shows a paragraph-style intro, Study sheet shows a mini-box with bullets, Golden template shows the fixed section order with slide gallery + Key terms + Relations, Reference shows a code block)*
-2b. `Templates` - asked only for `studies`/`teaching` vaults: "Use the golden templates for concept and lecture notes?" - options: `Yes - both (Recommended)` (lecture → `templates/lecture-golden.md`, concept → `templates/concept.md`, filled verbatim) · `Lecture only` · `Concept only` · `No - free format` (per Principle 16b)
+2b. `Templates` - asked only for `studies`/`teaching` vaults: "Use the golden templates for concept and lecture notes?" - options: `Yes - both (Recommended)` (lecture → `templates/lecture-golden`, concept → `templates/concept`, filled verbatim) · `Lecture only` · `Concept only` · `No - free format` (per Principle 16b)
 3. `Depth` - standard (Recommended) · lean · thorough
 4. `Language` - English (Recommended) · Polish · German · Spanish
 
@@ -85,7 +85,7 @@ Single question, header `Confirm`, options: `Proceed (Recommended)` / `Adjust an
 
 - If user's initial prompt clearly states an answer (vault type, language, name, path, sources), skip that question.
 - Never re-ask language if user already wrote in or specified a non-English preference.
-- In INCREMENTAL mode (Phase 0 detected existing vault), skip Batches A and B entirely - read existing config from `.vault-progress.md` and only run Batch C for new sources.
+- In INCREMENTAL mode (Phase 0 detected existing vault), skip Batches A and B entirely - read existing config from `.vault-progress` and only run Batch C for new sources.
 
 **Error recovery chips (use during Phase 2 file ingestion):**
 When PDF/PPTX parsing fails, show a chip question instead of dumping the error: header `File error`, options: `Skip this file` / `Retry with different parser` / `Paste text manually` / `Abort run`. Print the failing path and 1-line error reason in the question text. Same pattern for missing dependencies (LibreOffice missing → chip: `Setup hint` / `Skip PPTX files` / `Convert manually first`).
@@ -93,8 +93,8 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 **Question content (what to ask in each batch):**
 
 1. **What kind of vault is this?** - pick one. This is the most load-bearing answer; everything below adapts to it:
-   - **`studies`** - academic course notes, exam prep. (Default if user mentions a course / exam / lecture.) Folder structure: `Lectures/`, `Concepts/`, `Labs/`, `Examples/`. Generates exam questions, `Tables.md`, oral-exam pitches.
-   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure: `Topics/`, `Concepts/`, `Playbooks/`, `Decisions/`, `People/` (orgs and stakeholders), `Meetings/`. No exam questions; Tables.md becomes a "decision matrix" instead. Tone: professional but plain.
+   - **`studies`** - academic course notes, exam prep. (Default if user mentions a course / exam / lecture.) Folder structure: `Lectures/`, `Concepts/`, `Labs/`, `Examples/`. Generates exam questions, `Tables`, oral-exam pitches.
+   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure: `Topics/`, `Concepts/`, `Playbooks/`, `Decisions/`, `People/` (orgs and stakeholders), `Meetings/`. No exam questions; Tables becomes a "decision matrix" instead. Tone: professional but plain.
    - **`personal`** - hobbies, life skills, curiosity-driven learning. Folder structure: `Topics/`, `Concepts/`, `Practice/` (skill drills), `Inspiration/`, `Journal/`. No exam questions; ELI5 default explanation style; flashcards optional.
    - **`research`** - paper / literature notes for academic or industry research. Folder structure: `Papers/`, `Concepts/`, `Methods/`, `Hypotheses/`, `Data/`, `Bibliography/`. Heavy on citations, BibTeX-compatible frontmatter. No exam questions; instead "open questions" sections.
    - **`reference`** - technical documentation reference, internal API docs, runbook collection. Folder structure: `Topics/`, `Concepts/`, `Procedures/`, `Troubleshooting/`. Heavy on copy-pasteable code, terse, no analogies needed.
@@ -177,7 +177,7 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 - (b) Reduce depth per note (shorter lecture format, fewer flashcards).
 - (c) Warn the user upfront and ask whether to split.
 
-**Write `.vault-progress.md` at vault root** after every major milestone (after Phase 4, after Phase 5, after Phase 8) with this schema:
+**Write `.vault-progress` at vault root** after every major milestone (after Phase 4, after Phase 5, after Phase 8) with this schema:
 
 ```markdown
 # Vault Progress - <YYYY-MM-DD HH:MM>
@@ -197,7 +197,7 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 ## Pending
 - Lectures L01-L10 (sources: session1.pdf..session10.pptx)
 - Labs Lab01-Lab09
-- Tables.md
+- Tables
 - Phase 8 MOC + Base dashboard
 - Phase 9 quality pass
 

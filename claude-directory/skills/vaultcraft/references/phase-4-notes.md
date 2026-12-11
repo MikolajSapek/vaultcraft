@@ -16,7 +16,7 @@ Spend the most care on decisions: inventory deduplication, the depth-check, writ
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
 
-Create the scratch folder first if it does not exist. List the names of all existing notes (every `.md` file outside
+Create the scratch folder first if it does not exist. List the names of all existing notes (every Markdown file outside
 `.obsidian/`, without the extension) into `<vault>/.vaultcraft/tmp/registry.txt`.
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
@@ -106,7 +106,7 @@ What is the formula for <X>?::<formula>
 When to AVOID <Name>?::<condition>
 
 ---
-**Sources:** `<slide-or-pdf-filename>`, <outside source name>
+**Sources:** `<slide-or-pdf-filename>`
 
 ````
 

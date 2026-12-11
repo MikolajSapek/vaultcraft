@@ -8,7 +8,7 @@ For each input:
 - **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already on the machine, then Read the resulting PDF.
 - **Python files** - read in full; extract imports (library inventory), function signatures, class definitions, key logic blocks.
 - **Jupyter notebooks** - `Read` handles `.ipynb` natively; treat markdown cells as lecture notes, code cells as examples, outputs as verification.
-- **Outside supplements** - when a concept is under-explained in the source, look it up with your host's own search tool (prefer encyclopedias, official docs, university lecture notes). Always cite in the note.
+- **Gaps** - when a concept is under-explained in the source, mark it with `> [!warning] Needs verification`; work only from the user's materials.
 
 **Figure extraction from PDFs (CRITICAL for visual notes):**
 
@@ -151,7 +151,7 @@ bold (weight 700) at 1.05em.
 
 `concept-cards.css` - concept notes look like study cards (H1 accent border, H2 left-border, rounded code blocks).
 
-**Community plugins** - create `<vault_path>/README_PLUGINS.md` (absolute path) that lists the plugins to turn on (do NOT add them yourself). List differs by vault type:
+**Community plugins** - create `<vault_path>/README_PLUGINS` (absolute path) that lists the plugins to turn on (do NOT add them yourself). List differs by vault type:
 
 For **`studies`** vaults:
 
@@ -169,7 +169,7 @@ For **`work`** vaults:
 4. **Advanced Tables** - table UX (optional).
 5. **Templater** - auto-fill meeting/decision templates with current date.
 
-**Work vault: Kanban board (`00 - Dashboard.md`):**
+**Work vault: Kanban board (`00 - Dashboard`):**
 
 Generate this file on bootstrap for all `work` vaults. It uses the obsidian-kanban plugin syntax:
 
@@ -227,7 +227,7 @@ TASK FROM "Meetings" WHERE !completed
 After generating the dashboard, tell the user: *"Dashboard created. Open Obsidian and enable the Kanban plugin (Settings → Community plugins) to activate the board view."*
 
 After writing config files, tell the user (English):
-> "Vault configured. To activate everything: open Obsidian, enable Community Plugins (Settings → Community plugins → Turn on), and add the plugins listed in `README_PLUGINS.md` (~2 min)."
+> "Vault configured. To activate everything: open Obsidian, enable Community Plugins (Settings → Community plugins → Turn on), and add the plugins listed in `README_PLUGINS` (~2 min)."
 
 ## Phase 3 - Plan the Vault Structure
 
@@ -238,11 +238,11 @@ Default structure by vault type:
 ```text
 
 <VaultRoot>/
-├── 00 - Start Here.md            ← entry MOC
+├── 00 - Start Here            ← entry MOC
 ├── 01 - Course Map.canvas        ← optional visual map (low priority)
 ├── 02 - Study Dashboard.base     ← optional Base dashboard
-├── Tables.md                      ← comparison tables for oral exam
-├── README_PLUGINS.md              ← plugin guide
+├── Tables                      ← comparison tables for oral exam
+├── README_PLUGINS              ← plugin guide
 ├── Concepts/                      ← atomic notes (one per concept)
 ├── Lectures/                      ← per-lecture summary notes
 ├── Labs/                          ← lab writeups with embedded Python
@@ -258,8 +258,8 @@ Default structure by vault type:
 ```text
 
 <VaultRoot>/
-├── 00 - Dashboard.md              ← Kanban board + active project references
-├── README_PLUGINS.md
+├── 00 - Dashboard              ← Kanban board + active project references
+├── README_PLUGINS
 ├── Projects/                      ← one note per project/initiative
 ├── Meetings/                      ← meeting notes (YYYY-MM-DD format)
 ├── Stakeholders/                  ← person and company profiles

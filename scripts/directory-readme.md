@@ -17,7 +17,7 @@ extracts the named items from your files, writes the notes in batches and runs t
 
 ## What the plugin does on your machine
 
-vaultcraft ships only Markdown instructions, and a JSON manifest. It has no scripts and no telemetry. When you ask it to build a vault, Claude uses its own tools as follows:
+vaultcraft ships only Markdown instructions, a JSON manifest and its listing icon. It has no scripts and no telemetry. When you ask it to build a vault, Claude uses its own tools as follows:
 
 - **Reads** the files and folders you point it at, plus the plugin's own templates.
 - **Writes** notes, `.obsidian/` configuration, copies of your sources and extracted figures only inside the vault

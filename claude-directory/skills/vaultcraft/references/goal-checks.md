@@ -2,7 +2,7 @@
 
 This version of vaultcraft ships instructions only, so run these checks yourself. The rules are the same as the scripts: the vault is
 done only when every check below reports nothing. Work through the notes in batches, write the findings to
-`.vaultcraft/goal-check.md` in the vault (one heading per check, one line per finding), fix them, and run the checks again
+`.vaultcraft/goal-check` in the vault (one heading per check, one line per finding), fix them, and run the checks again
 until every list is empty.
 
 Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Navigation notes never count as orphans:
@@ -10,7 +10,7 @@ Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Nav
 
 ## 1. Coverage
 
-Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs a note whose file name or one of its
+Every item under `## Named items` in each `.vaultcraft/extract/*` file needs a note whose file name or one of its
 `aliases` matches the item (letter case and punctuation ignored). Report each missing item with the extract file it came from.
 
 ## 2. References
@@ -44,10 +44,10 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
   Obsidian and are not allowed: `swimlane-beta`, any `railroad...-beta`, `treeView-beta`, `cynefin-beta`,
   `wardley-beta`, `eventmodeling`, `usecase-beta`.
 - No `themeVariables` in the block: Pele ignores them.
-- The block must be valid Mermaid syntax: check it against the rules in `references/principles.md` (Principle on visuals)
+- The block must be valid Mermaid syntax: check it against the rules in `references/principles` (Principle on visuals)
   line by line. Where the host has a Mermaid renderer, render it; a block that does not render counts as a finding.
 
 ## Report
 
-When every list is empty, write `Goal check: <n> notes - DONE` at the top of `.vaultcraft/goal-check.md` and give the user the
+When every list is empty, write `Goal check: <n> notes - DONE` at the top of `.vaultcraft/goal-check` and give the user the
 final report. Otherwise write `NOT DONE`, the count per check, and keep fixing.
