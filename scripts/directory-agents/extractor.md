@@ -10,7 +10,8 @@ the vault path and an output path. Do only this:
 
 1. Read the source in full, page by page or slide by slide. For a long PDF read it in
    parts with the pages option of Read.
-2. Write the full text into the output file, one heading per page, slide or cell.
+2. Write the full text into the output file, one heading per page, slide or cell. When the
+   prompt names the source note, put `note: [[<that name>]]` on the line under the title.
 3. Where a page or slide carries a figure with content (diagram, chart, formula), write
    one line under its heading: what the figure shows. Skip logos and decoration.
 4. At the end add `## Named items`: every named technique, algorithm, metric, model,

@@ -12,6 +12,9 @@ the goal written at the start of a run:
   lectures  each lecture lists the concepts that name it as their source
   visuals   every concept and lecture note has a visual: a ```mermaid block (Pele) or an
             embedded image (extracted slide/figure)
+  sources   each lecture, lab or paper note is linked from a note that is not navigation;
+            each extract file names its source note (`note: [[...]]`), and every note for
+            one of its named items links back to that note (reconciled on later runs)
 
 Usage:  python3 check_vault.py <vault> [--json]
 Exit code 0 when the goal is met, 1 when something is left to do.
@@ -88,6 +91,21 @@ def read_vault(root):
     return notes, files
 
 
+def source_notes(root):
+    """Extract file name -> the note it declares with a 'note: [[...]]' line."""
+    out = {}
+    folder = os.path.join(root, ".vaultcraft", "extract")
+    if not os.path.isdir(folder):
+        return out
+    for f in sorted(os.listdir(folder)):
+        if f.endswith(".md"):
+            with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
+                m = re.search(r"^note:\s*\[\[([^\]|#]+)", fh.read(), re.M)
+            if m:
+                out[f] = m.group(1).strip()
+    return out
+
+
 def named_items(root):
     """Items listed under '## Named items' in the extraction files."""
     items = []
@@ -100,7 +118,10 @@ def named_items(root):
         with open(os.path.join(folder, f), encoding="utf-8", errors="replace") as fh:
             section = re.search(r"^## Named items\s*\n(.*?)(?=^## |\Z)", fh.read(), re.M | re.S)
         for line in (section.group(1).splitlines() if section else []):
-            m = re.match(r"\s*[-*]\s+(.+?)(?:\s+[(—-]\s*(?:slide|page|p\.|cell).*)?$", line, re.I)
+            # Bulleted or bare lines both count; headings and blank lines do not.
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            m = re.match(r"\s*(?:[-*]\s+)?(.+?)(?:\s+[(—-]\s*(?:slide|page|p\.|cell).*)?$", line, re.I)
             if m:
                 items.append((m.group(1).strip().strip("*`"), f))
     return items
@@ -118,6 +139,7 @@ def check(root):
             alias_keys.setdefault(key(a), p)
 
     inbound = {p: 0 for p in paths}
+    inbound_from = {p: set() for p in paths}
     outbound = {}
     broken = []
     for path in paths:
@@ -134,6 +156,7 @@ def check(root):
         outbound[path] = linked
         for t in linked:
             inbound[t] += 1
+            inbound_from[t].add(path)
 
     orphans = [base_name(p) for p, c in inbound.items() if c == 0 and key(base_name(p)) not in NAV_NOTES]
     gaps = {"missing_definition": [], "long_definition": [], "missing_example": [], "under_2_links": [], "lecture_misses_concept": [], "missing_visual": []}
@@ -165,12 +188,35 @@ def check(root):
     uncovered = [f"{item} ({src})" for item, src in named_items(root)
                  if key(item) not in known and norm(item) not in known_norm]
 
+    # Sources: a lecture/lab/paper note needs a real (non-navigation) inbound link, and
+    # every note an extract names must link back to that extract's source note.
+    declared = source_notes(root)
+    source_paths = {by_key.get(key(n)) for n in declared.values()} - {None}
+    # A folder note ("Lectures/Lectures.md") is an index, not a source note.
+    source_paths |= {p for p in paths if is_lecture(p, frontmatter(notes[p]))
+                     and key(base_name(p)) != key(os.path.basename(os.path.dirname(p)))}
+    is_nav = lambda p: key(base_name(p)) in NAV_NOTES
+    source_unlinked = [base_name(p) for p in sorted(source_paths)
+                       if not any(not is_nav(q) for q in inbound_from[p])]
+    extract_files = sorted({src for _, src in named_items(root)})
+    without_note = [f for f in extract_files if f not in declared]
+    stale = set()
+    for item, src in named_items(root):
+        target = declared.get(src)
+        s_path = by_key.get(key(target)) if target else None
+        n_path = by_key.get(key(item)) or alias_keys.get(key(item))
+        if s_path and n_path and n_path != s_path and s_path not in outbound[n_path]:
+            stale.add(f"{base_name(n_path)} -> {base_name(s_path)}")
+
     result = {
         "notes": len(notes),
         "coverage_missing": uncovered,
         "broken_links": broken,
         "orphan_notes": orphans,
         **gaps,
+        "source_unlinked": source_unlinked,
+        "extract_without_note": without_note,
+        "stale_note": sorted(stale),
     }
     result["done"] = not any(v for k, v in result.items() if isinstance(v, list))
     return result

@@ -47,6 +47,16 @@ For every mermaid block block (also inside callouts, where each line starts with
 - The block must be valid Mermaid syntax: check it against the rules in `references/principles` (Principle on visuals)
   line by line. Where the host has a Mermaid renderer, render it; a block that does not render counts as a finding.
 
+## 6. Sources
+
+- **Source unlinked:** every lecture, lab or paper note (in a `Lectures` folder, tagged `lecture`, or named by an extract
+  file's `note: [[...]]` line) needs a reference from at least one note that is not a navigation note.
+- **Extract without note:** every extract file with `## Named items` needs a `note: [[<source note>]]` line under its
+  title. Report each file without one.
+- **Stale notes:** for each extract file with a `note: [[<source note>]]` line, every note that matches one of its
+  `## Named items` (file name or alias) must point to that source note, for example through its `## Update from` section.
+  Report `<note> -> <source note>`.
+
 ## Report
 
 When every list is empty, write `Goal check: <n> notes - DONE` at the top of `.vaultcraft/goal-check` and give the user the

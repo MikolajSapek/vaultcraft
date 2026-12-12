@@ -1,5 +1,28 @@
 # vaultcraft: phase 4 (concept and work notes)
 
+## Phase 3.5 - Reconcile with existing notes (INCREMENTAL, and any repeat source in BOOTSTRAP)
+
+Vaults grow over a semester: new slides arrive after the first build. New material must update the notes that already exist, not sit beside them. Run this after extraction and before writing new notes:
+
+1. **Name the source note.** Each extract file in `.vaultcraft/extract/` gets a line `note: [[<lecture, lab or paper note name>]]` directly under its `#` title (the extractor writes it when the prompt names the note; add it yourself otherwise, also to older extract files that lack it). The goal check uses it:
+
+   ```markdown
+   # L07 slides
+   note: [[L07 - Regularisation]]
+   ```
+
+2. **Match every named item against the vault.** Compare it with existing file names, `aliases` and the `> [!definition]` callouts (read definitions, not whole notes). Synonyms and spelling variants are the same concept: add the new name to the old note's `aliases` instead of creating a second note. Only items with no match become new notes in Phase 4.
+3. **Update each matched note.** Append one section per source, keyed by its heading so a re-run never duplicates it:
+
+   ```markdown
+   ## Update from [[L07 - Regularisation]]
+   What the new source adds: extra detail, a new example, a different notation or a new use.
+   ```
+
+   If the new source contradicts the note, add `> [!warning] Conflict with [[<source note>]]` stating both versions and which one the newer source uses. Never delete or rewrite the old text, and keep every existing wikilink (Operations rule on rewrites).
+4. **Link both ways.** The new source note links to every concept it covers; every matched old note now links back through its update section. Add new rows to `Tables.md` comparison tables and the new source to the MOC.
+5. **Check the whole vault.** Run the goal check on the full vault, never only the new notes. `extract_without_note` lists extract files missing their `note:` line; `stale_note` lists old notes that still miss a link to a source that names them; `source_unlinked` lists source notes that only navigation notes link to.
+
 ## Phase 4 - Generate Concept Notes
 
 **Token economy - model routing (enforces Principle 18):**

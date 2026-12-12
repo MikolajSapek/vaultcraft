@@ -12,6 +12,7 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 mkdir -p "${V}/Concepts" "${V}/Lectures" "${V}/.vaultcraft/extract" "${V}/Assets"
 cat > "${V}/.vaultcraft/extract/L01.md" <<'MD'
 # L01
+note: [[L01 - Intro]]
 ## Named items
 - TF-IDF (slide 4)
 - Bag of Words (slide 2)
@@ -50,15 +51,46 @@ get() { python3 -c "import json,sys; print(json.dumps(json.loads(sys.argv[1])[sy
 [ "$(get coverage_missing)" = '["Zipf'"'"'s law (L01.md)"]' ] || fail "coverage: $(get coverage_missing)"
 [ "$(get missing_example)" = '["TF-IDF"]' ] || fail "missing example: $(get missing_example)"
 [ "$(get lecture_misses_concept)" = '["L01 - Intro -> TF-IDF"]' ] || fail "lecture backlinks: $(get lecture_misses_concept)"
+[ "$(get extract_without_note)" = '[]' ] || fail "extract without note: $(get extract_without_note)"
 [ "$(get missing_visual)" = '["Bag of Words", "TF-IDF", "L01 - Intro"]' ] || fail "missing visual: $(get missing_visual)"
 python3 "${CHECK}" "${V}" >/dev/null && fail "exit code 0 for an unfinished vault"
 
 # Fix everything; the goal must now be met.
 printf -- '---\ntags: [concept]\nsource: "[[L01 - Intro]]"\n---\n> [!definition] TF-IDF\n> Weights a word by how rare it is.\n\n> [!example] Example\n> rare words\n\n```mermaid\npie\n  "rare" : 1\n  "common" : 9\n```\n\nBuilds on [[Bag of Words]] and [[Zipf'"'"'s law]].\n' > "${V}/Concepts/TF-IDF.md"
-printf -- '---\ntags: [concept]\n---\n> [!definition] Zipf'"'"'s law\n> Word frequency falls with rank.\n\n> [!example] Example\n> the, of\n\n![[zipf.svg]]\n\n[[TF-IDF]] [[BoW]]\n' > "${V}/Concepts/Zipf's law.md"
-printf 'First lecture. [[BoW]] [[TF-IDF]]\n\n![[l01-p04.png|560]]\n' > "${V}/Lectures/L01 - Intro.md"
+printf -- '---\ntags: [concept]\nsource: "[[L01 - Intro]]"\n---\n> [!definition] Zipf'"'"'s law\n> Word frequency falls with rank.\n\n> [!example] Example\n> the, of\n\n![[zipf.svg]]\n\n[[TF-IDF]] [[BoW]]\n' > "${V}/Concepts/Zipf's law.md"
+printf 'First lecture. [[BoW]] [[TF-IDF]] [[Zipf'"'"'s law]]\n\n![[l01-p04.png|560]]\n' > "${V}/Lectures/L01 - Intro.md"
 touch "${V}/Assets/l01-p04.png" "${V}/Assets/zipf.svg"
 printf '\n```mermaid\nflowchart LR\n  A[Words] --> B[Counts]\n```\n' >> "${V}/Concepts/Bag of Words.md"
 python3 "${CHECK}" "${V}" >/dev/null || { python3 "${CHECK}" "${V}"; fail "fixed vault not reported done"; }
+
+# Incremental run: a second source names an item that already has a note.
+# Rule A: a source note needs an inbound link from a non-navigation note.
+# Rule B: each existing note named by a source's extract must link to that source's note.
+cat > "${V}/.vaultcraft/extract/L02.md" <<'MD'
+# L02
+note: [[L02 - Ngrams]]
+## Named items
+- TF-IDF (slide 3)
+- N-gram (slide 5)
+MD
+printf 'Second lecture. [[TF-IDF]] [[N-gram]]\n\n![[l02-p05.png]]\n' > "${V}/Lectures/L02 - Ngrams.md"
+touch "${V}/Assets/l02-p05.png"
+printf -- '---\ntags: [concept]\n---\n> [!definition] N-gram\n> A run of n words.\n\n> [!example] Example\n> "of the"\n\n```mermaid\nflowchart LR\n  A[of] --> B[the]\n```\n\n[[TF-IDF]] [[BoW]]\n' > "${V}/Concepts/N-gram.md"
+printf '[[L01 - Intro]] [[L02 - Ngrams]]\n' > "${V}/00 - Start here.md"
+out="$(python3 "${CHECK}" "${V}" --json || true)"
+[ "$(get done)" = false ] || fail "unreconciled vault reported done"
+[ "$(get source_unlinked)" = '["L02 - Ngrams"]' ] || fail "source unlinked: $(get source_unlinked)"
+[ "$(get stale_note)" = '["N-gram -> L02 - Ngrams", "TF-IDF -> L02 - Ngrams"]' ] || fail "stale notes: $(get stale_note)"
+
+# Reconcile: update section in the old note, source link in the new one.
+printf '\n## Update from [[L02 - Ngrams]]\nUsed as a feature weight for n-grams.\n' >> "${V}/Concepts/TF-IDF.md"
+perl -0pi -e 's/^tags: \[concept\]\n/tags: [concept]\nsource: "[[L02 - Ngrams]]"\n/m' "${V}/Concepts/N-gram.md"
+python3 "${CHECK}" "${V}" >/dev/null || { python3 "${CHECK}" "${V}"; fail "reconciled vault not reported done"; }
+
+# An extract file without its note: line is a finding.
+printf '# L03\n## Named items\nTF-IDF (slide 1)\n\nGlove (slide 2)\n' > "${V}/.vaultcraft/extract/L03.md"
+out="$(python3 "${CHECK}" "${V}" --json || true)"
+[ "$(get extract_without_note)" = '["L03.md"]' ] || fail "extract without note: $(get extract_without_note)"
+[ "$(get coverage_missing)" = '["Glove (L03.md)"]' ] || fail "bare named items: $(get coverage_missing)"
 
 echo "check_vault.py: all checks passed"

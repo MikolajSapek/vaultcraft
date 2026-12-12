@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.17] - 2026-12-13
+
+### Added
+
+- Phase 3.5 Reconcile: when new material arrives for an existing vault, every note it covers gets a `## Update from [[<source>]]` section, synonyms become aliases instead of duplicate notes, and conflicts get a warning callout. Old text is never rewritten.
+- Goal check (`check_vault.py`, `goal-checks.md`): `stale_note`, `source_unlinked` and `extract_without_note`. Extract files name their source note with a `note: [[...]]` line.
+
+### Fixed
+
+- Goal check: bare lines under `## Named items` (no bullet) were ignored, so coverage passed without checking them.
+- Incremental mode: the goal check always runs on the whole vault, not only the new notes.
+
 ## [0.6.16] - 2026-12-12
 
 ### Fixed

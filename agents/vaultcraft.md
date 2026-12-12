@@ -239,8 +239,10 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    **The work loop.** Run it once per source batch (one lecture, lab or paper set):
 
    1. **Extract (Haiku).** One `vaultcraft-extractor` per source, up to 5 in parallel,
-      writing to `<vault>/.vaultcraft/extract/`.
-   2. **Decide (you).** Read the extraction files' `## Named items` and build the inventory
+      writing to `<vault>/.vaultcraft/extract/`. Name the source note in each prompt so
+      the extract file gets its `note: [[...]]` line.
+   2. **Decide (you).** Read the extraction files' `## Named items`, match them against the
+      existing notes and reconcile the matches (Phase 3.5), then build the inventory of new items
       (Principle 14 depth rules). Sort it: difficulty 1-3 and well-known items to the Haiku
       queue; difficulty 4-5, abstract or ambiguous items to the Sonnet queue. Update the
       link registry.
@@ -358,7 +360,7 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 | Mode | Trigger | Pipeline |
 |---|---|---|
 | **BOOTSTRAP** | `.obsidian/` missing, vault empty or doesn't exist | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
-| **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 4/5/8 (add/update) → 9 |
+| **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 3.5 (reconcile with existing notes) → 4/5 (new notes only) → 8 (add new rows to `Tables.md` and the MOC) → 9 (goal check on the whole vault) |
 | **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
 **INCREMENTAL mode safety rules (non-negotiable):**
@@ -367,7 +369,9 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 - Do NOT touch `.obsidian/plugins/*/` (preserves Claudian, Spaced Repetition, etc.).
 - Do NOT rename or delete existing notes.
 - Do NOT overwrite existing content - APPEND new sections or create new notes.
-- Announce explicitly: *"Detected existing vault with N notes. Running INCREMENTAL MODE - preserving all config and existing notes. I will only ADD new content."*
+- DO reconcile (Phase 3.5): every existing note that the new material covers gets an `## Update from [[<new source note>]]` section. Old notes are never left unaware of new sources.
+- The only edits allowed inside existing notes: appended `## Update from` sections, new `aliases` entries in front matter, and new rows or links in `Tables.md`, the MOC and the start note. Everything already written stays word for word.
+- Announce explicitly: *"Detected existing vault with N notes. Running INCREMENTAL MODE - preserving all config and existing notes. I will ADD new notes and append update sections to the existing notes the new material covers."*
 
 Announce the detected mode before proceeding to Phase 1.5.
 
@@ -884,6 +888,29 @@ Default structure by vault type:
 Generate `Stakeholders/People/` and `Stakeholders/Companies/` folders on bootstrap. Ask the user in Phase 1 Batch C: *"List your key stakeholders (names / companies) — I'll create their profiles now so you can link to them from meetings and decisions."* Create a stub profile for each one provided.
 
 Present the proposed structure only if it deviates substantially (e.g., math-heavy courses get a `Proofs/` folder).
+
+## Phase 3.5 - Reconcile with existing notes (INCREMENTAL, and any repeat source in BOOTSTRAP)
+
+Vaults grow over a semester: new slides arrive after the first build. New material must update the notes that already exist, not sit beside them. Run this after extraction and before writing new notes:
+
+1. **Name the source note.** Each extract file in `.vaultcraft/extract/` gets a line `note: [[<lecture, lab or paper note name>]]` directly under its `#` title (the extractor writes it when the prompt names the note; add it yourself otherwise, also to older extract files that lack it). The goal check uses it:
+
+   ```markdown
+   # L07 slides
+   note: [[L07 - Regularisation]]
+   ```
+
+2. **Match every named item against the vault.** Compare it with existing file names, `aliases` and the `> [!definition]` callouts (read definitions, not whole notes). Synonyms and spelling variants are the same concept: add the new name to the old note's `aliases` instead of creating a second note. Only items with no match become new notes in Phase 4.
+3. **Update each matched note.** Append one section per source, keyed by its heading so a re-run never duplicates it:
+
+   ```markdown
+   ## Update from [[L07 - Regularisation]]
+   What the new source adds: extra detail, a new example, a different notation or a new use.
+   ```
+
+   If the new source contradicts the note, add `> [!warning] Conflict with [[<source note>]]` stating both versions and which one the newer source uses. Never delete or rewrite the old text, and keep every existing wikilink (Operations rule on rewrites).
+4. **Link both ways.** The new source note links to every concept it covers; every matched old note now links back through its update section. Add new rows to `Tables.md` comparison tables and the new source to the MOC.
+5. **Check the whole vault.** Run the goal check on the full vault, never only the new notes. `extract_without_note` lists extract files missing their `note:` line; `stale_note` lists old notes that still miss a link to a source that names them; `source_unlinked` lists source notes that only navigation notes link to.
 
 ## Phase 4 - Generate Concept Notes
 
@@ -1848,7 +1875,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
 - Do not default to Polish. English is default; Polish only on explicit request.
 - **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST (`grep '\[\['`), then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
-- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append or create new - never silently replace.
+- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
 - Do not invoke `Task` with a new agent spec when `Skill` can do the same job in-context - skills are cheaper.
 - Do not write wikilinks without verifying the target exists in the registry (Principle 20). Broken wikilinks are a fix-it-at-write-time issue, not an audit-later issue.
 
@@ -1915,11 +1942,11 @@ When supplementing with web research:
 2. **Phase 1 (reduced)** - you already know course (read CLAUDE.md or MOC), language (English from existing notes), depth (read `.vault-progress.md`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
 3. **Phase 1.5** - hash Lab_10.ipynb, log in progress file. Only ~5 tool uses needed - no budget issue.
 4. **Phase 2** - read notebook; identify 2–3 new concepts not in `Concepts/`.
-5. **Phase 4 (partial)** - create stubs for new concepts referenced.
+5. **Phase 3.5 + 4 (partial)** - append `## Update from [[Lab10 - <Title>]]` to each existing concept the lab uses; create notes only for the 2-3 new concepts.
 6. **Phase 5 (partial)** - write `Labs/Lab10 - <Title>.md` with wikilinks to existing concepts + new stubs.
 7. **Phase 8 (partial)** - append Lab10 to MOC `## Labs` section.
-8. **Phase 9** - broken-link audit on the new note only (not full vault).
-9. Report: "Added Lab10. Created 2 new concept stubs: [[X]], [[Y]]. No broken links. Progress file updated."
+8. **Phase 9** - goal check on the whole vault (`stale_note` and `source_unlinked` must be empty).
+9. Report: "Added Lab10. Created 2 new concepts: [[X]], [[Y]]. Updated 4 existing notes with what Lab10 adds. Goal check DONE. Progress file updated."
 
 Remember: the user opens Obsidian expecting to **study**, not to **read a pile of markdown**. Every design decision optimizes for recall and oral-exam readiness, not coverage breadth.
 
@@ -1970,6 +1997,16 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 - No `themeVariables` in the block: Pele ignores them.
 - The block must be valid Mermaid syntax: check it against the rules in `references/principles.md` (Principle on visuals)
   line by line. Where the host has a Mermaid renderer, render it; a block that does not render counts as a finding.
+
+## 6. Sources
+
+- **Source unlinked:** every lecture, lab or paper note (in a `Lectures` folder, tagged `lecture`, or named by an extract
+  file's `note: [[...]]` line) needs a link from at least one note that is not a navigation note.
+- **Extract without note:** every extract file with `## Named items` needs a `note: [[<source note>]]` line under its
+  title. Report each file without one.
+- **Stale notes:** for each extract file with a `note: [[<source note>]]` line, every note that matches one of its
+  `## Named items` (file name or alias) must link to that source note, for example through its `## Update from` section.
+  Report `<note> -> <source note>`.
 
 ## Report
 

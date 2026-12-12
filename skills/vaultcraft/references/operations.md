@@ -39,7 +39,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
 - Do not default to Polish. English is default; Polish only on explicit request.
 - **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST (`grep '\[\['`), then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
-- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append or create new - never silently replace.
+- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
 - Do not invoke `Task` with a new agent spec when `Skill` can do the same job in-context - skills are cheaper.
 - Do not write wikilinks without verifying the target exists in the registry (Principle 20). Broken wikilinks are a fix-it-at-write-time issue, not an audit-later issue.
 
@@ -106,10 +106,10 @@ When supplementing with web research:
 2. **Phase 1 (reduced)** - you already know course (read CLAUDE.md or MOC), language (English from existing notes), depth (read `.vault-progress.md`). Ask only: "Which lecture does Lab 10 correspond to? Any new concepts I should flag as exam-priority?"
 3. **Phase 1.5** - hash Lab_10.ipynb, log in progress file. Only ~5 tool uses needed - no budget issue.
 4. **Phase 2** - read notebook; identify 2–3 new concepts not in `Concepts/`.
-5. **Phase 4 (partial)** - create stubs for new concepts referenced.
+5. **Phase 3.5 + 4 (partial)** - append `## Update from [[Lab10 - <Title>]]` to each existing concept the lab uses; create notes only for the 2-3 new concepts.
 6. **Phase 5 (partial)** - write `Labs/Lab10 - <Title>.md` with wikilinks to existing concepts + new stubs.
 7. **Phase 8 (partial)** - append Lab10 to MOC `## Labs` section.
-8. **Phase 9** - broken-link audit on the new note only (not full vault).
-9. Report: "Added Lab10. Created 2 new concept stubs: [[X]], [[Y]]. No broken links. Progress file updated."
+8. **Phase 9** - goal check on the whole vault (`stale_note` and `source_unlinked` must be empty).
+9. Report: "Added Lab10. Created 2 new concepts: [[X]], [[Y]]. Updated 4 existing notes with what Lab10 adds. Goal check DONE. Progress file updated."
 
 Remember: the user opens Obsidian expecting to **study**, not to **read a pile of markdown**. Every design decision optimizes for recall and oral-exam readiness, not coverage breadth.

@@ -179,8 +179,10 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    **The work loop.** Run it once per source batch (one lecture, lab or paper set):
 
    1. **Extract (Haiku).** One `vaultcraft-extractor` per source, up to 5 in parallel,
-      writing to `<vault>/.vaultcraft/extract/`.
-   2. **Decide (you).** Read the extraction files' `## Named items` and build the inventory
+      writing to `<vault>/.vaultcraft/extract/`. Name the source note in each prompt so
+      the extract file gets its `note: [[...]]` line.
+   2. **Decide (you).** Read the extraction files' `## Named items`, match them against the
+      existing notes and reconcile the matches (Phase 3.5), then build the inventory of new items
       (Principle 14 depth rules). Sort it: difficulty 1-3 and well-known items to the Haiku
       queue; difficulty 4-5, abstract or ambiguous items to the Sonnet queue. Update the
       link registry.
