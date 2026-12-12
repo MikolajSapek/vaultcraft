@@ -6,24 +6,16 @@
 
 **study · work · research**
 
-[![Get it in ChatGPT](https://img.shields.io/badge/Get%20it%20in%20ChatGPT-official%20plugin%20directory-7C5CB8?style=for-the-badge)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
+[![Get it in ChatGPT](https://img.shields.io/badge/Get%20it%20in-ChatGPT%20%26%20Codex-7C5CB8?style=for-the-badge)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
+[![Get it in Claude](https://img.shields.io/badge/Get%20it%20in-Claude-D97757?style=for-the-badge)](https://github.com/MikolajSapek/vaultcraft-plugin)
+[![Get it in Obsidian](https://img.shields.io/badge/Get%20it%20in-Obsidian-7C5CB8?style=for-the-badge)](https://community.obsidian.md/plugins/vaultcraft)
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-violet.svg)](LICENSE)
-[![Claude plugin](https://img.shields.io/badge/Claude-plugin-D97757)](https://github.com/MikolajSapek/vaultcraft-plugin)
-[![ChatGPT and Codex](https://img.shields.io/badge/ChatGPT%20%26%20Codex-plugin-7C5CB8)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
-[![Obsidian](https://img.shields.io/badge/Obsidian-compatible-7C5CB8)](https://obsidian.md)
-[![Obsidian plugin](https://img.shields.io/badge/Obsidian-desktop%20plugin-7C5CB8)](https://github.com/MikolajSapek/obsidian-vaultcraft)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-A plugin for Claude, ChatGPT and Codex that turns any scattered materials (lecture slides, meeting notes, project docs, research papers) into a navigable, richly visual [Obsidian](https://obsidian.md) knowledge vault. Hover-visible definitions, embedded PDFs, extracted figures, ELI5 analogies, comparison tables, Kanban boards, stakeholder profiles, and optional spaced-repetition flashcards.
+Turns lecture slides, meeting notes, project docs and papers into a linked, visual [Obsidian](https://obsidian.md) vault: hover definitions, embedded slides, comparison tables, and optional flashcards.
 
-**Now in the official ChatGPT plugin directory.** vaultcraft passed OpenAI's review, so you can [add it from ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b) without touching GitHub. The same listing covers Codex.
-
-**Now a Claude plugin.** vaultcraft is listed in the Claude plugin directory, so it works in Claude Code, Cowork and the Claude apps without touching GitHub. The Markdown-only build lives in [vaultcraft-plugin](https://github.com/MikolajSapek/vaultcraft-plugin).
-
-**New: vaultcraft as an Obsidian plugin.** Build a vault without leaving Obsidian: pick your files, choose a style, and watch the vault grow in the sidebar. It runs on Claude Code, Codex or your own API key. Desktop only. Get it in Obsidian under Settings, Community plugins, Browse, search "vaultcraft", or see the [plugin page](https://community.obsidian.md/plugins/vaultcraft) and [source](https://github.com/MikolajSapek/obsidian-vaultcraft).
-
-![vaultcraft Obsidian plugin building a study vault on the desktop; the finished vault opens on a phone too](https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/obsidian-plugin-hero.gif)
+Listed in the ChatGPT and Claude plugin directories, and available as an [Obsidian desktop plugin](https://github.com/MikolajSapek/obsidian-vaultcraft) that runs on Claude Code, Codex or your own API key.
 
 [Quick start](#installation) · [How to use](#how-to-use) · [Vault types](#vault-types) · [Examples](docs/examples.md) · [Conventions](docs/conventions.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Project page](https://mikolajpawelsapek.eu/Projects/vaultcraft.html) · [AI note taking guide](https://mikolajpawelsapek.eu/articles/ai-note-taking-tool.html)
 
