@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.13] - 2026-12-12
+
+### Fixed
+
+- Claude directory build: no fenced code blocks at all. Each block becomes a `[begin X block]` ... `[end block]` pair (scripts/unfence-claude-directory.py) and SKILL.md tells the model to write real fenced blocks in the notes. 0.6.12 was refused again because any update of a published plugin with code blocks is not accepted automatically.
+
 ## [0.6.12] - 2026-12-11
 
 ### Fixed

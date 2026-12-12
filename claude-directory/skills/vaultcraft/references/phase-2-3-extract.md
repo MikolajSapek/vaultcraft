@@ -62,7 +62,7 @@ Before generating notes, configure `.obsidian/` so the vault looks polished from
 
 **`.obsidian/app.json`:**
 
-```json
+[begin json block]
 {
   "alwaysUpdateLinks": true,
   "newLinkFormat": "shortest",
@@ -75,25 +75,25 @@ Before generating notes, configure `.obsidian/` so the vault looks polished from
   "spellcheck": true,
   "spellcheckLanguages": ["en-US"]
 }
-```
+[end block]
 
 **`.obsidian/appearance.json`:**
 
-```json
+[begin json block]
 {
   "baseFontSize": 16,
   "theme": "obsidian",
   "enabledCssSnippets": ["callouts", "concept-cards"]
 }
-```
+[end block]
 
 **`.obsidian/core-plugins.json`** - enable: `file-explorer`, `global-search`, `switcher`, `graph`, `backlink`, `outgoing-link`, `tag-pane`, `properties`, `page-preview` *(critical - powers hover previews)*, `templates`, `note-composer`, `command-palette`, `editor-status`, `starred`, `outline`, `word-count`, `random-note`, `bookmarks`, `canvas`, `bases`.
 
 **`.obsidian/page-preview.json`:**
 
-```json
+[begin json block]
 {"internalLinkOverride": true, "pageLinkOverride": true, "imageIndicator": true}
-```
+[end block]
 
 **`.obsidian/graph.json`** - colour groups by folder; tag nodes and unresolved targets stay hidden. Set
 `collapse-filter` false, `showTags` false, `showAttachments` false, `hideUnresolved` true, `showOrphans` true,
@@ -155,7 +155,7 @@ bold (weight 700) at 1.05em.
 
 Write this file for all `work` vaults, in the Kanban board format:
 
-````markdown
+[begin markdown block]
 ---
 kanban-plugin: board
 ---
@@ -173,38 +173,38 @@ kanban-plugin: board
 - [ ] [[<Completed item>]]
 
 %% kanban:settings
-```
+[begin plain block]
 
 {"kanban-plugin":"board","list-collapse":[false,false,false]}
 
-```
+[end block]
 %%
-````
+[end block]
 
 Below the Kanban board, add a static section with Dataview queries:
 
-````markdown
+[begin markdown block]
 ---
 
 ## Active projects
 
-```dataview
+[begin dataview block]
 TABLE status, deadline, owner FROM "Projects" WHERE status = "active" SORT deadline ASC
-```
+[end block]
 
 ## Meetings this week
 
-```dataview
+[begin dataview block]
 LIST FROM "Meetings" WHERE date >= date(today) - dur(7d) SORT date DESC LIMIT 10
-```
+[end block]
 
 ## Open actions
 
-```dataview
+[begin dataview block]
 TASK FROM "Meetings" WHERE !completed
-```
+[end block]
 
-````
+[end block]
 
 After writing config files, tell the user (English): "Vault configured. Open the folder as a vault in Obsidian."
 
@@ -214,7 +214,7 @@ Default structure by vault type:
 
 **`studies` vault:**
 
-```text
+[begin text block]
 
 <VaultRoot>/
 ├── 00 - Start Here            ← entry MOC
@@ -229,11 +229,11 @@ Default structure by vault type:
 ├── Assets/                        ← images, diagrams, embedded PDFs
 └──_Templates/                    ← note templates
 
-```
+[end block]
 
 **`work` vault:**
 
-```text
+[begin text block]
 
 <VaultRoot>/
 ├── 00 - Dashboard              ← Kanban board + active project references
@@ -248,7 +248,7 @@ Default structure by vault type:
 │   └── <person-or-project>/       ← subfolder per stakeholder or project
 └── Assets/                        ← extracted figures, logos, diagrams
 
-```
+[end block]
 
 Generate `Stakeholders/People/` and `Stakeholders/Companies/` folders on bootstrap. Ask the user in Phase 1 Batch C: *"List your key stakeholders (names / companies) — I'll create their profiles now so you can reference them from meetings and decisions."* Create a stub profile for each one provided.
 

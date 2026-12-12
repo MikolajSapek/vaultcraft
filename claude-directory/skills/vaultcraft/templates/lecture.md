@@ -52,12 +52,12 @@ For comparisons, use a table:
 
 For pipelines/hierarchies, use Mermaid:
 
-```mermaid
+[begin mermaid block]
 flowchart LR
     A[Raw text] --> B[Tokenize]
     B --> C[Normalize]
     C --> D[Feature extraction]
-```
+[end block]
 
 ---
 

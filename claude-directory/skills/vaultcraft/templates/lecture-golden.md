@@ -26,13 +26,13 @@ description: "One sentence naming what this lecture establishes and why it matte
 
 ## Navigate this lecture
 
-```mermaid
+[begin mermaid block]
 flowchart LR
   A[Opening problem] --> B[First mechanism]
   B --> C[Core technique]
   C --> D[Extension or limit]
   D --> E[Where the next lecture picks up]
-```
+[end block]
 
 ## 1. Section headings are claims, not labels
 

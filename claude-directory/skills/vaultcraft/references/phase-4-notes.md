@@ -30,7 +30,7 @@ Fix every hit before moving to Phase 5. This catches filename drift (plural/sing
 
 For every concept in the inventory, produce one atomic note. Template:
 
-````markdown
+[begin markdown block]
 ---
 tags: [concept]
 aliases: [<synonyms>]
@@ -72,11 +72,11 @@ Or, for math: a worked numerical calculation with real numbers.
 
 ## Visualization (required)
 
-```mermaid
+[begin mermaid block]
 flowchart LR
     A[Input] --> B[Process]
     B --> C[Output]
-```
+[end block]
 
 ## When to use / When NOT
 
@@ -104,7 +104,7 @@ When to AVOID <Name>?::<condition>
 ---
 **Sources:** `<slide-or-pdf-filename>`
 
-````
+[end block]
 
 **Rules:**
 
@@ -123,7 +123,7 @@ These replace the study concept-note template. Same hover-definition rule applie
 
 **Meeting note:**
 
-```markdown
+[begin markdown block]
 ---
 tags: [meeting]
 date: <YYYY-MM-DD>
@@ -176,11 +176,11 @@ created: <YYYY-MM-DD>
 
 - Previous: [[Meeting — <Topic> (<prev-date>)]]
 - Project: [[<Project>]]
-```
+[end block]
 
 **Company / organisation note:**
 
-```markdown
+[begin markdown block]
 ---
 tags: [company]
 aliases: [<short name>, <acronym>]
@@ -224,11 +224,11 @@ created: <YYYY-MM-DD>
 - Competitor of: [[<Other Company>]]
 - Partner with: [[<Partner>]]
 - Covered in: [[Lead Radar — scan #<N>]]
-```
+[end block]
 
 **Decision log note:**
 
-```markdown
+[begin markdown block]
 ---
 tags: [decision]
 date: <YYYY-MM-DD>
@@ -273,11 +273,11 @@ created: <YYYY-MM-DD>
 
 - [[Meeting — <where this was discussed>]]
 - [[<Project>]]
-```
+[end block]
 
 **Person / stakeholder note (`Stakeholders/People/`):**
 
-```markdown
+[begin markdown block]
 ---
 tags: [person]
 aliases: [<first name>, <nickname>]
@@ -324,11 +324,11 @@ created: <YYYY-MM-DD>
 - Works at: [[<Company>]]
 - Involved in: [[<Project>]]
 - Knows: [[<Other Person>]]
-```
+[end block]
 
 **Project / topic note (work hub):**
 
-````markdown
+[begin markdown block]
 ---
 tags: [project]
 aliases: [<short name>]
@@ -347,12 +347,12 @@ created: <YYYY-MM-DD>
 
 <Context: why this project exists, who cares, what success looks like.>
 
-```mermaid
+[begin mermaid block]
 flowchart LR
     A[Trigger] --> B[Phase 1]
     B --> C[Phase 2]
     C --> D[Outcome]
-```
+[end block]
 
 ## Key documents
 
@@ -386,4 +386,4 @@ flowchart LR
 
 - <Question>
 
-````
+[end block]

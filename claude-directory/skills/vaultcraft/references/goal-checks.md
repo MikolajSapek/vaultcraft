@@ -34,11 +34,11 @@ A concept note has `concept` in its `tags`. For each one:
 ## 4. Visuals
 
 Every concept note and every lecture note (in a `Lectures` folder, or tagged `lecture`) needs at least one visual: a
-` ```mermaid ` block or an embedded image (`![[file.png]]`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, or a Markdown image).
+mermaid block block or an embedded image (`![[file.png]]`, `.jpg`, `.jpeg`, `.gif`, `.svg`, `.webp`, or a Markdown image).
 
 ## 5. Diagrams
 
-For every ` ```mermaid ` block (also inside callouts, where each line starts with `>`):
+For every mermaid block block (also inside callouts, where each line starts with `>`):
 
 - The first keyword must be a type that Obsidian's bundled Mermaid 11.13 draws. These Pele-only types show a blank box in
   Obsidian and are not allowed: `swimlane-beta`, any `railroad...-beta`, `treeView-beta`, `cynefin-beta`,

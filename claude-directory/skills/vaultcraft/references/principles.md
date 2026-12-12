@@ -16,9 +16,9 @@ This rule applies even when the user types instructions in Polish but is silent 
 
 After every substantial output (phase completion, sub-task return, audit summary, error report), append a one-line status footer in this exact format:
 
-```text
+[begin text block]
 ─── vaultcraft · model: <current-model> · phase <N>/<total> · <key-stat> ───
-```
+[end block]
 
 Examples:
 
@@ -58,7 +58,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scri
 
 5. **Visualize what is structural** - hierarchies, processes, state machines, taxonomies go into Mermaid (inside notes). Never describe a tree in prose if a diagram fits.
 
-   **Diagram and chart standard: Pele.** Every diagram and chart is a ```` ```mermaid ```` block that parses with Pele, the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
+   **Diagram and chart standard: Pele.** Every diagram and chart is a mermaid block block that parses with Pele, the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
    - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs. Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal checks in `references/goal-checks` fail any concept or lecture note without one.
    - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart` (bar/line), `pie`, `quadrantChart`, `sankey`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
@@ -160,12 +160,12 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scri
 
    Format:
 
-   ```markdown
+   [begin markdown block]
    ## Simple explanation (ELI5)
 
    > [!tip] Explain like I'm five
    > <A 3–5 sentence analogy using everyday objects/situations - toys, cooking, sports, school, restaurant kitchens - that captures the essence without any jargon. The goal: after reading this, a smart 10-year-old could repeat the core idea back to you.>
-   ```
+   [end block]
 
    **Why:** complex concepts have a formal/mathematical layer and an intuitive/childlike layer. The formal layer is what's tested; the intuitive layer is what's REMEMBERED. Under exam stress, students recall the ELI5 first and reconstruct the formalism from it. Without ELI5, notes are technically complete but cognitively brittle.
 

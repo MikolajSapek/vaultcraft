@@ -12,7 +12,8 @@ the generation pipeline (parsing, note-writing, connecting, audit).
 
 Paths in this skill (`references/...`, `templates/...`) are relative to the folder
 that holds this skill. Call that folder `SKILL_DIR`. File names here leave out the Markdown extension:
-`references/principles` is the Markdown file of that name, and every note you write is a Markdown file.
+`references/principles` is the Markdown file of that name, and every note you write is a Markdown file. A `[begin X block]` ... `[end block]` pair stands for a fenced code
+block in language X (three backticks, then X): write it as a real fenced block in the notes.
 
 Do these steps in order. Do not skip the banner or the intake.
 
@@ -20,7 +21,7 @@ Do these steps in order. Do not skip the banner or the intake.
 
 Print this exactly, inside a fenced code block, before anything else:
 
-```text
+[begin text block]
 ██╗   ██╗ █████╗ ██╗   ██╗██╗  ████████╗ ██████╗██████╗  █████╗ ███████╗████████╗
 ██║   ██║██╔══██╗██║   ██║██║  ╚══██╔══╝██╔════╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝
 ██║   ██║███████║██║   ██║██║     ██║   ██║     ██████╔╝███████║█████╗     ██║
@@ -28,7 +29,7 @@ Print this exactly, inside a fenced code block, before anything else:
  ╚████╔╝ ██║  ██║╚██████╔╝███████╗██║   ╚██████╗██║  ██║██║  ██║██║        ██║
   ╚═══╝  ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝    ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝        ╚═╝
            ⛏  an obsidian vault builder — study · work · research  ⛏
-```
+[end block]
 
 Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 
@@ -66,14 +67,14 @@ For `studies`/`teaching`, add a follow-up `Templates` — Yes both (Recommended)
 
 **Batch C — Free-text** (plain markdown block, never option chips):
 
-```text
+[begin text block]
 1. Course / project name?
 2. Specific goal? (e.g. "exam 28 June", "onboarding doc by Q3")
 3. Priority topics? (must-know vs nice-to-have, or "extract from materials")
 4. Deadline / target date? (YYYY-MM-DD or "no rush")
 5. Vault path? (default: ~/Documents/ObsidianVaults/<name>/)
 6. Input sources? (file paths, folder paths, or files attached to this chat)
-```
+[end block]
 
 Ask question 5 only when you can write to the user's own disk (see Step 5).
 INCREMENTAL mode: skip Batches A and B, run only Batch C for new sources.

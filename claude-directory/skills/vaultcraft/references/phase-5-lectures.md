@@ -8,7 +8,7 @@
 
 Formats (a) and (b) share this skeleton (Format (c) has its own fixed skeleton further below):
 
-```markdown
+[begin markdown block]
 ---
 tags: [lecture]
 session: <n>
@@ -67,7 +67,7 @@ source-file: <original filename>
 ## Sources
 - Slides: `<original filename>`
 - Lab: [[Lab0X - Title]]
-```
+[end block]
 
 ---
 
@@ -75,7 +75,7 @@ source-file: <original filename>
 
 Each topic section follows a compact mini-box pattern:
 
-````markdown
+[begin markdown block]
 > [!definition] In one line
 > **<Concept>** - <one-sentence definition>.
 
@@ -88,7 +88,7 @@ Each topic section follows a compact mini-box pattern:
 
 → See [[Concept Note]] for full derivation.
 
-````
+[end block]
 
 Scan-ability first. Max 3 sentences of prose between boxes. Tables for any comparison. Mermaid for any pipeline/hierarchy. Code snippets ≤ 6 lines. One formula per section max.
 
@@ -98,7 +98,7 @@ Scan-ability first. Max 3 sentences of prose between boxes. Tables for any compa
 
 Each topic section expands into full narrative paragraphs:
 
-```markdown
+[begin markdown block]
 > [!definition] <Concept name>
 > **<Concept>** is <one-sentence definition>.
 
@@ -113,7 +113,7 @@ Each topic section expands into full narrative paragraphs:
 **Gotcha.** <1–3 bullets of pitfalls and common mistakes.>
 
 → See [[Concept Note]] for derivation depth.
-```
+[end block]
 
 For lectures with many slides on a single theme, add a "Running through the slide deck" narrative section that ties topics together as they flow in the lecture arc, e.g.:
 
@@ -127,7 +127,7 @@ This makes the note read as a coherent lecture, not disconnected Q&A.
 
 Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden` verbatim - keep section order, never drop a section. Differences vs. formats (a)/(b):
 
-```markdown
+[begin markdown block]
 ---
 tags:
   - lecture
@@ -230,7 +230,7 @@ All NN PDF pages are incorporated by topic cluster: opening and definitions (pp.
 
 **Sources:** `COURSE-L0X_slides.pdf`; textbook reference with chapter; course, institution, term.
 
-```
+[end block]
 
 Quality checklist for Format (c) - verify before marking a note done:
 

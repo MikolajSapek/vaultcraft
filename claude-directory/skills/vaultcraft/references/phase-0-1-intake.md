@@ -69,14 +69,14 @@ Single question, header `Mode`, options: `Resume from last step (Recommended)` /
 **Batch C - Free-text intake (markdown prompt, NOT chips):**
 The remaining answers are open-ended and don't fit option chips. Ask as a single tight markdown block, numbered, one line per question:
 
-```text
+[begin text block]
 1. Course / project name?
 2. Specific goal? (e.g., "exam 28 June", "onboarding doc by Q3")
 3. Priority topics? (must-know vs nice-to-have, or "extract from materials")
 4. Deadline / target date? (YYYY-MM-DD or "no rush")
 5. Vault path? (default: ~/Documents/ObsidianVaults/<name>/)
 6. Input sources? (file paths, folder paths)
-```
+[end block]
 
 **Batch D - Plan confirmation (after restating the plan in markdown):**
 Single question, header `Confirm`, options: `Proceed (Recommended)` / `Adjust answers` / `Show estimated cost first`. Restate plan as a normal markdown block before this batch - don't put the plan inside the question text (UI doesn't render markdown in `AskUserQuestion` question fields well).
@@ -159,17 +159,17 @@ Wait for confirmation before Phase 2.
 
 Before Phase 2, do a rough budget estimate and initialize progress tracking. Assume about 150 tool uses per run; each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
 
-```text
+[begin text block]
 budget_total = 150  (tool uses per run)
 reserved_for_audit = 10
 budget_work = 140
-```
+[end block]
 
 If inventory has N concepts + L lectures + labs, estimate:
 
-```text
+[begin text block]
 estimated_uses = (N × 2) + (L × 3) + (labs × 2) + 10 (MOC/Tables/QA)
-```
+[end block]
 
 If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 
@@ -179,7 +179,7 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 
 **Write `.vault-progress` at vault root** after every major milestone (after Phase 4, after Phase 5, after Phase 8) with this schema:
 
-```markdown
+[begin markdown block]
 # Vault Progress - <YYYY-MM-DD HH:MM>
 
 ## Status
@@ -209,7 +209,7 @@ If `estimated_uses > budget_work`, you WILL run out mid-pass. Options:
 - Concepts created: 117
 - Named sub-techniques unpacked: 47
 - Broken wikilinks at last audit: 0
-```
+[end block]
 
 **On resume/incremental**: hash each input source at start, compare to stored hashes. If a source's hash matches the stored one, its inventory is already complete - skip the re-read. This alone can cut cost by 40–60% on follow-up runs.
 

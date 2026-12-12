@@ -19,10 +19,10 @@ ask the user before adding one.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. Delete the source pptx/docx from the vault after a successful conversion (the PDF carries identical content; keeping both wastes 100–500 MB across a course).
 6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
 
-   ```markdown
+   [begin markdown block]
    > [!example]+ 🎞️ Course slides (auto-embedded)
    > ![[L01_slides.pdf]]
-   ```
+   [end block]
 
    - The `+` after `[!example]` means expanded by default. Use `-` (collapsed) if the user prefers slides hidden until clicked.
    - Add bonus material as a nested entry: `> \n> **Bonus**: ![[L04_bonus.pdf]]`.
@@ -35,17 +35,17 @@ there is none), followed by one `**Bonus**` line per bonus file.
 
 **Same pattern for Examples / Problem Sets** (PS01 ↔ L01, PS02 ↔ L02, etc.):
 
-```markdown
+[begin markdown block]
 > [!example]+ 📄 Solution PDF
 > ![[PS01_solutions.pdf]]
-```
+[end block]
 
 **Same pattern for Readings** — embed full paper PDF in the reading summary note:
 
-```markdown
+[begin markdown block]
 > [!example]+ 📄 Full paper (PDF)
 > ![[BrynjolfssonMcAfee_AI_For_Real.pdf]]
-```
+[end block]
 
 **File naming hygiene after the import:**
 
@@ -124,7 +124,7 @@ For every gap found: add `[[ConceptName]]` to the lecture's `## Concepts introdu
 **Quality report (all vault types):**
 After the broken-reference check, run a note quality sweep and print a structured report:
 
-```text
+[begin text block]
 Quality report — <vault name>
 ─────────────────────────────────────────
 Total notes:          N
@@ -139,13 +139,13 @@ Action items:
   • N notes need a definition callout
   • N notes need at least one example
   • N notes have no outbound wikilinks (orphan risk)
-```
+[end block]
 
 Print this after the broken-reference count in the final report. Do not skip even if all numbers are zero — the user needs confirmation the vault is clean.
 
 Final report (English):
 
-```text
+[begin text block]
 Built vault: <path>
 - Concept notes: N
 - Lectures: N
@@ -156,4 +156,4 @@ Built vault: <path>
 - Canvas: <built / skipped>
 - Tables: <built / skipped>
 - Flagged for follow-up: <list>
-```
+[end block]
