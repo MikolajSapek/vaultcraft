@@ -1,7 +1,7 @@
 {
   "name": "vaultcraft",
   "displayName": "vaultcraft",
-  "version": "0.6.15",
+  "version": "0.6.16",
   "description": "Turns lecture slides, labs, meeting notes and papers into a connected Obsidian study vault: atomic notes with hover definitions, embedded slides, comparison tables and cross-course bridges.",
   "author": {
     "name": "Mikołaj Sapek"
@@ -14,5 +14,9 @@
     "knowledge-vault",
     "education"
   ],
-  "homepage": "https://mikolajpawelsapek.eu/Projects/vaultcraft.html"
+  "homepage": "https://mikolajpawelsapek.eu/Projects/vaultcraft.html",
+  "documentationUrl": "https://github.com/MikolajSapek/vaultcraft#readme",
+  "supportUrl": "https://github.com/MikolajSapek/vaultcraft/issues",
+  "privacyPolicyUrl": "https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/MikolajSapek/vaultcraft/blob/main/LICENSE"
 }

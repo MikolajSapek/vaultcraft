@@ -10,11 +10,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
-## [0.6.15] - 2026-12-12
+## [0.6.16] - 2026-12-12
 
 ### Fixed
 
-- Claude directory build: keeps only the homepage link field; the directory does not recognize documentationUrl, supportUrl, privacyPolicyUrl or termsOfServiceUrl.
+- Claude directory build: restores the documentationUrl, supportUrl, privacyPolicyUrl and termsOfServiceUrl link fields (dropped in 0.6.15). They are the documented listing fields; 0.6.14 was refused only for the uploaded listing icon, so its links never went live.
 
 ## [0.6.14] - 2026-12-12
 
