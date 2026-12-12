@@ -117,9 +117,8 @@ while IFS= read -r f; do
 done < <(find claude-directory -type f)
 python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (no icon in the directory build; \$schema is a non-link URL)"
 # 0.6.8 refusal: no web address anywhere in the build, no LICENSE/NOTICE copy, no link fields in plugin.json.
-# 0.6.14: web addresses only in the plugin.json link fields (listing Links and policies); no other text may name them.
-link_line='^claude-directory/\.claude-plugin/plugin\.json: *"(homepage|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl)": "https://[^" ]+",?$'
-! grep -rHiE 'https?://|www\.|@[a-z0-9-]+\.' claude-directory | grep -vE "${link_line}" | grep -q . || fail "claude-directory holds a web address outside the plugin.json link fields"
+# No web address anywhere, link fields included (0.6.8 refusal; 0.6.14 and 0.6.15: any web address blocks updates).
+! grep -rqiE 'https?://|www\.|@[a-z0-9-]+\.' claude-directory || fail "claude-directory holds a web address"
 [ ! -e claude-directory/LICENSE ] && [ ! -e claude-directory/NOTICE ] || fail "claude-directory must not ship LICENSE or NOTICE"
 ! grep -rqiE 'plugin\.json|manifest|homepage|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl' claude-directory --include='*.md' || fail "claude-directory text names the manifest or its link fields"
 # Directory policy (0.6.3 refusal): no shell commands, install steps, package managers, $VARIABLES, character codes,

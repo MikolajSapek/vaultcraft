@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ### Fixed
 
-- Claude directory build: restores the documentationUrl, supportUrl, privacyPolicyUrl and termsOfServiceUrl link fields (dropped in 0.6.15). They are the documented listing fields; 0.6.14 was refused only for the uploaded listing icon, so its links never went live.
+- Claude directory build: no link fields in plugin.json again. 0.6.14 and 0.6.15 carried them and were refused with "Text changed in a plugin with commands" (plugin.json: web address): once published, any web address in the plugin blocks automatic updates.
 
 ## [0.6.14] - 2026-12-12
 
