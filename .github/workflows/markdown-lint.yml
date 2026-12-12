@@ -27,3 +27,4 @@ jobs:
             **/*.md
             !node_modules
             !**/templates/**
+            !claude-directory/**
