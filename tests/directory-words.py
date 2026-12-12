@@ -11,7 +11,7 @@ for f in sorted(root.rglob("*")):
     rel = f.relative_to(root).as_posix()
     if not f.is_file() or rel in ("LICENSE", ".claude-plugin/icon.png"):
         continue
-    link_field = re.compile(r'^\s*"(url|homepage|repository)": "https://')
+    link_field = re.compile(r'^\s*"(url|homepage|repository|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl)": "https://')
     for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if rel.startswith("agents/") and re.fullmatch(r"model: (haiku|sonnet)", line):
             continue  # the helpers' model field, not prose

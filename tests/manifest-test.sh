@@ -117,9 +117,11 @@ while IFS= read -r f; do
 done < <(find claude-directory -type f)
 python3 -c "import json,sys; m=json.load(open('claude-directory/.claude-plugin/plugin.json')); sys.exit('icon' in m or '\$schema' in m)" || fail "claude-directory plugin.json declares icon or \$schema (no icon in the directory build; \$schema is a non-link URL)"
 # 0.6.8 refusal: no web address anywhere in the build, no LICENSE/NOTICE copy, no link fields in plugin.json.
-! grep -rqiE 'https?://|www\.|@[a-z0-9-]+\.' claude-directory || fail "claude-directory holds a web address"
+# 0.6.14: web addresses only in the plugin.json link fields (listing Links and policies); no other text may name them.
+link_line='^claude-directory/\.claude-plugin/plugin\.json: *"(homepage|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl)": "https://[^" ]+",?$'
+! grep -rHiE 'https?://|www\.|@[a-z0-9-]+\.' claude-directory | grep -vE "${link_line}" | grep -q . || fail "claude-directory holds a web address outside the plugin.json link fields"
 [ ! -e claude-directory/LICENSE ] && [ ! -e claude-directory/NOTICE ] || fail "claude-directory must not ship LICENSE or NOTICE"
-! grep -qE '"(homepage|repository|url)"' claude-directory/.claude-plugin/plugin.json || fail "claude-directory plugin.json has link fields"
+! grep -rqiE 'plugin\.json|manifest|homepage|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl' claude-directory --include='*.md' || fail "claude-directory text names the manifest or its link fields"
 # Directory policy (0.6.3 refusal): no shell commands, install steps, package managers, $VARIABLES, character codes,
 # agent/settings/credential file names or agent steps in ANY file (README included); web addresses only in the
 # top-level README, LICENSE, NOTICE and the link fields of plugin.json.
@@ -128,7 +130,7 @@ url_re='https?://|www\.|\b[a-z0-9-]+\.(com|org|io|eu|net|run|ai|pl|dev|app)\b'
 policy_hits="$(grep -rnE "${policy_re}" claude-directory --include='*.md' --include='*.json' --include=LICENSE --include=NOTICE | grep -v '^claude-directory/LICENSE:' || true)"
 url_hits="$(grep -rnE "${url_re}" claude-directory --include='*.md' --include='*.json' \
   | grep -vE '^claude-directory/(README\.md|LICENSE|NOTICE):' \
-  | grep -vE '^claude-directory/\.claude-plugin/plugin\.json:[0-9]+: *"(url|homepage|repository)": "https://' || true)"
+  | grep -vE '^claude-directory/\.claude-plugin/plugin\.json:[0-9]+: *"(url|homepage|repository|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl)": "https://' || true)"
 # 0.6.5 refusal (the check matches words): install, download and link wording, web words, link syntax, look-alike
 # addresses (owner/name slugs, word:path queries), two-hyphen options, dotted calls, model and tool names. These are
 # matched without regard to case, in every file but LICENSE; the README may keep web addresses and its Privacy link,

@@ -30,6 +30,15 @@ manifest.pop("$schema", None)
 # (the owner's own work; "license" stays in the manifest).
 for key in ("homepage", "repository"):
     manifest.pop(key, None)
+# 0.6.14: the listing's Links and policies come from these plugin.json link fields, which the policy allows as long as
+# no other text names the manifest or the fields (the README does not). Web addresses stay out of every other file.
+manifest.update({
+    "homepage": "https://mikolajpawelsapek.eu/Projects/vaultcraft.html",
+    "documentationUrl": "https://github.com/MikolajSapek/vaultcraft#readme",
+    "supportUrl": "https://github.com/MikolajSapek/vaultcraft/issues",
+    "privacyPolicyUrl": "https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md",
+    "termsOfServiceUrl": "https://github.com/MikolajSapek/vaultcraft/blob/main/LICENSE",
+})
 if isinstance(manifest.get("author"), dict):
     manifest["author"] = {"name": manifest["author"]["name"]}
 # the directory check matches the word "link" (0.6.5 refusal); the root manifest keeps its own wording
