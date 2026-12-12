@@ -277,7 +277,7 @@ First public release of vaultcraft.
 - **README** with banner, badges, quick navigation, concrete output stats, screenshot of real 4-course vault graph view, screenshot of `Tables.md`
 - **CONTRIBUTING.md** with style guide and privacy rules
 - **CODE_OF_CONDUCT.md** adapted from Contributor Covenant
-- **MIT License**
+- **MIT License** (relicensed to Apache-2.0 on 2026-11-30)
 
 ### Known limitations
 
