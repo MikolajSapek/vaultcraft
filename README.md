@@ -17,7 +17,7 @@
 
 Turns slides, notes and papers into a linked, visual [Obsidian](https://obsidian.md) vault: hover definitions, embedded source slides, Mermaid diagrams and comparison tables.
 
-[How it works](#how-it-works) · [Get it](#get-it) · [Vault types](#vault-types) · [Examples](docs/examples.md) · [Conventions](docs/conventions.md) · [Roadmap](ROADMAP.md) · [Project page](https://mikolajpawelsapek.eu/Projects/vaultcraft.html)
+[How it works](#how-it-works) · [How it looks](#how-it-looks) · [Get it](#get-it) · [Vault types](#vault-types) · [Examples](docs/examples.md) · [Conventions](docs/conventions.md) · [Roadmap](ROADMAP.md) · [Project page](https://mikolajpawelsapek.eu/Projects/vaultcraft.html)
 
 ![vaultcraft building a vault in Obsidian](https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/hero.gif)
 
@@ -42,16 +42,37 @@ Turns slides, notes and papers into a linked, visual [Obsidian](https://obsidian
 
 Existing notes are never rewritten: new material lands in `## Update from [[source]]` sections.
 
-## What you get
+## How it looks
+
+**Claude Code and Codex CLI.** Type `/vaultcraft` (Codex: `$vaultcraft`): the VAULTCRAFT banner, a short intake, then a background build.
+
+<img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/use-terminal.png" alt="vaultcraft in the Claude Code terminal, with its VAULTCRAFT banner" width="100%">
 
 <table>
 <tr>
-<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/graph-view-example.png" alt="Graph view of a vault" width="100%"></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/source-slide-embedded.png" alt="Lecture note with embedded slides" width="100%"></td>
-<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/listing-notes.png" alt="Linked concept notes" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/use-chatgpt.png" alt="vaultcraft in ChatGPT returning a finished, audited vault" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/use-obsidian-progress.png" alt="Obsidian plugin building a vault while the graph grows" width="100%"></td>
 </tr>
 <tr>
-<td align="center">One colour per course, bridge notes across them</td>
+<td><b>ChatGPT.</b> Pick vaultcraft in the chat and paste or upload your material. You get the vault as a zip, already audited.</td>
+<td><b>Obsidian plugin.</b> Drop slides, notes or papers into the Build vault wizard and watch the notes appear in your vault.</td>
+</tr>
+</table>
+
+Claude (claude.ai and the desktop app) runs the same skill, installed from the plugin directory.
+
+## What you get
+
+<img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/graph-real-vault.png" alt="Graph view of a real study vault built with vaultcraft: one colour per course" width="100%">
+
+*A real study vault built with vaultcraft: one colour per course, bridge notes link them.*
+
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/source-slide-embedded.png" alt="Lecture note with embedded slides" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/listing-notes.png" alt="Linked concept notes" width="100%"></td>
+</tr>
+<tr>
 <td align="center">Source slides embedded inside each lecture note</td>
 <td align="center">Atomic notes, each opened by a hover definition</td>
 </tr>
