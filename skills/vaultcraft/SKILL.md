@@ -81,10 +81,15 @@ INCREMENTAL mode: skip Batches A and B, run only Batch C for new sources.
 ## Step 4 — Restate the plan, then confirm
 
 Restate the locked answers as a short markdown block (type, format, depth, language,
-styles, flashcards, name, path, sources, mode). Then ask one confirm question:
+styles, flashcards, name, path, sources, mode) and an **Estimated time** line. Estimate
+from the number of source files N: about (2 + 2N) to (3 + 4N) minutes, e.g. 1 file → 4-7 min,
+12 lectures → 26-51 min. Then ask one confirm question:
 Proceed (Recommended) · Adjust answers · Show estimated cost first.
 
 ## Step 5 — Generate
+
+Start with one status line that repeats the estimate, e.g.
+`→ Building. Estimated time: about 6-11 min for 2 sources. Progress after each phase.`
 
 ### 5a. Claude Code or Cowork with the vaultcraft agent: delegate
 

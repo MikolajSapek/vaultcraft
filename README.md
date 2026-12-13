@@ -276,7 +276,7 @@ Optional helpers: **poppler** (`brew install poppler`) extracts PDF figures; **L
 <details>
 <summary>Long runs and run time</summary>
 
-A single run stops after 150 turns. Claude Code then returns a partial result: say *continue*. Progress is kept in `.vault-progress.md` at the vault root.
+vaultcraft prints an estimate before it builds: about (2 + 2N) to (3 + 4N) minutes for N source files. A single run stops after 150 turns. Claude Code then returns a partial result: say *continue*. Progress is kept in `.vault-progress.md` at the vault root.
 
 | Vault | Time on Sonnet |
 |---|---|
