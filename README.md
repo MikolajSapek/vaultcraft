@@ -59,7 +59,16 @@ Existing notes are never rewritten: new material lands in `## Update from [[sour
 </tr>
 </table>
 
-Claude (claude.ai and the desktop app) runs the same skill, installed from the plugin directory.
+<table>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/use-claude-ai.png" alt="vaultcraft in claude.ai: VAULTCRAFT banner and intake" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/use-claude-ai-result.png" alt="vaultcraft in claude.ai: audited vault delivered as a zip" width="100%"></td>
+</tr>
+<tr>
+<td><b>Claude (claude.ai and desktop).</b> Install it from the plugin directory and type <code>/vaultcraft</code>: banner, a short intake, then the build.</td>
+<td>The vault arrives as a zip, with 0 broken links and 0 orphan notes. Unzip it and open the folder as a vault.</td>
+</tr>
+</table>
 
 ## What you get
 
