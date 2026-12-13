@@ -4,6 +4,8 @@
 
 # vaultcraft
 
+[![HOL Guard](https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dmiko-aj-sapek%252Fvaultcraft%26metric%3Drelease)](https://hol.org/registry/plugins/miko-aj-sapek%2Fvaultcraft?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=miko-aj-sapek%2Fvaultcraft&ref=plugin-author-8f6e7a35)
+
 **study · work · research**
 
 [![Get it in ChatGPT](https://img.shields.io/badge/Get%20it%20in-ChatGPT%20%26%20Codex-7C5CB8?style=for-the-badge)](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b)
