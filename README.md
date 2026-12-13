@@ -69,6 +69,22 @@ Claude (claude.ai and the desktop app) runs the same skill, installed from the p
 
 <table>
 <tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/vault-concept.png" alt="Concept note: definition, intuition, Mermaid pipeline and formula" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/vault-hover.png" alt="Hover preview of a linked concept inside a lecture note" width="100%"></td>
+</tr>
+<tr>
+<td align="center">Every concept gets its own note: definition, intuition, diagram, formula</td>
+<td align="center">Hover any link to read the definition without leaving the lecture</td>
+</tr>
+<tr>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/vault-diagram.png" alt="Lecture section with a Mermaid diagram" width="100%"></td>
+<td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/vault-exam.png" alt="Potential exam questions with model answers" width="100%"></td>
+</tr>
+<tr>
+<td align="center">Lectures explain the argument, with diagrams drawn as Mermaid</td>
+<td align="center">Each lecture ends with exam questions and model answers</td>
+</tr>
+<tr>
 <td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/source-slide-embedded.png" alt="Lecture note with embedded slides" width="100%"></td>
 <td width="50%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/listing-notes.png" alt="Linked concept notes" width="100%"></td>
 </tr>
