@@ -15,215 +15,56 @@
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-violet.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Turns lecture slides, meeting notes, project docs and papers into a linked, visual [Obsidian](https://obsidian.md) vault: hover definitions, embedded slides, comparison tables, and optional flashcards.
+Turns slides, notes and papers into a linked, visual [Obsidian](https://obsidian.md) vault: hover definitions, embedded source slides, Mermaid diagrams and comparison tables.
 
-Listed in the ChatGPT and Claude plugin directories, and available as an [Obsidian desktop plugin](https://github.com/MikolajSapek/obsidian-vaultcraft) that runs on Claude Code, Codex or your own API key.
+[How it works](#how-it-works) · [Get it](#get-it) · [Vault types](#vault-types) · [Examples](docs/examples.md) · [Conventions](docs/conventions.md) · [Roadmap](ROADMAP.md) · [Project page](https://mikolajpawelsapek.eu/Projects/vaultcraft.html)
 
-[Quick start](#installation) · [How to use](#how-to-use) · [Vault types](#vault-types) · [Examples](docs/examples.md) · [Conventions](docs/conventions.md) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Project page](https://mikolajpawelsapek.eu/Projects/vaultcraft.html) · [AI note taking guide](https://mikolajpawelsapek.eu/articles/ai-note-taking-tool.html)
+![vaultcraft building a vault in Obsidian](https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/hero.gif)
 
 </div>
 
----
+## How it works
 
-## Why this exists
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/diagram-pipeline-dark.svg">
+  <img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/diagram-pipeline-light.svg" alt="Pipeline: extract, plan, write, goal check loop, linked vault" width="100%">
+</picture>
 
-Most people take notes as they go. By the time you need them — before an exam, in a client meeting, writing a report — those notes are scattered across PDFs, Notion pages, Google Docs, and handwritten pages. The information is *there*; it just isn't retrievable under pressure.
+- Extraction runs on Haiku, exemplar notes on Sonnet, bulk writing on Haiku; your session's model plans and decides.
+- `scripts/check_vault.py` runs on your machine and loops until coverage, links, definitions, examples and visuals pass.
 
-This agent inverts the workflow: take the same source material you already have and produce a linked knowledge graph optimised for how you actually use it.
+### Adding material later
 
-- **Students:** hover over any wikilink → see the definition. Open `Tables.md` → recite the elevator pitch for every concept comparison the night before an oral exam.
-- **Professionals:** open the Kanban board → see active projects and open actions. Click a stakeholder → see their profile, meeting history, and stored documents in one note.
-- **Researchers:** browse `Papers/` → every paper linked to the concepts it introduces, every concept linked back to the papers that define it.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/diagram-reconcile-dark.svg">
+  <img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/diagram-reconcile-light.svg" alt="New material: update, alias, conflict or new note, then a goal check on the whole vault" width="100%">
+</picture>
 
-The agent is subject-agnostic. Point it at law cases, anatomy, NLP slides, client briefings, or company research — the structure adapts to your vault type.
+Existing notes are never rewritten: new material lands in `## Update from [[source]]` sections.
 
----
+## What you get
 
-## What it does
+<table>
+<tr>
+<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/graph-view-example.png" alt="Graph view of a vault" width="100%"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/source-slide-embedded.png" alt="Lecture note with embedded slides" width="100%"></td>
+<td width="33%"><img src="https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/listing-notes.png" alt="Linked concept notes" width="100%"></td>
+</tr>
+<tr>
+<td align="center">One colour per course, bridge notes across them</td>
+<td align="center">Source slides embedded inside each lecture note</td>
+<td align="center">Atomic notes, each opened by a hover definition</td>
+</tr>
+</table>
 
-Point vaultcraft at a folder of materials. It asks a few intake questions, then runs a ten-phase pipeline:
+## Get it
 
-1. **Intake.** Chip-style questions for vault type, format, depth, language, deadline, sources, and output path. Nothing touches disk yet.
-2. **Read and extract figures.** Opens every PDF, PPTX, notebook, and markdown file. Extracts concept names, formulas, code patterns, and section headings. For PDFs containing diagrams or charts, runs `pdfimages` to extract embedded figures, names them descriptively, and copies them to `Assets/` for inline use in notes.
-3. **Plan.** Proposes the folder layout and the full list of notes to write. Waits for confirmation.
-4. **Write atomic notes.** One concept per file, each opened by a `> [!definition]` callout so Obsidian shows the answer in hover preview without a click. Work vaults get Meeting, Company, Person, Decision, and Project templates instead.
-5. **Write lecture / topic sheets.** Per session or topic: TL;DR callout, narrative, eight to twelve potential exam questions (studies) or action items and decisions (work).
-6. **Embed source PDFs.** Automatically copies source materials into the vault, converts `.pptx` / `.docx` to PDF via LibreOffice, and inserts an inline callout in each note. Obsidian renders the original deck or document inline above your typed summary. Extracted figures embed at the relevant section of each note.
-7. **Cartography** *(low priority).* Optional JSON Canvas concept map.
-8. **Hub and dashboard.** Studies vaults: entry MOC + `Tables.md` for oral exams. Work vaults: Kanban board (`00 - Dashboard.md`) with active projects, open actions, and recent meetings via Dataview.
-9. **Quality pass.** Broken links, bidirectional link audit (concept ↔ lecture), depth check, orphans, quality report (notes missing definition / example / flashcards).
-
-Typical run on a twelve-lecture course: about thirty minutes, ~150 atomic notes, ~3,000 wikilinks. A work vault with 10 stakeholders and 20 meetings: ~45 minutes. Output is a working Obsidian vault you open the same day.
-
----
-
-## Vault types
-
-The first intake question — *what kind of vault is this?* — determines folder structure, note templates, plugins, graph colours, and dashboard style.
-
-| Type | Built for | Key outputs |
-|---|---|---|
-| **`studies`** | Exam prep, course notes | Concept notes, lecture sheets, `Tables.md`, exam questions, optional flashcards |
-| **`work`** | Professional knowledge base | Kanban board, meeting notes, stakeholder profiles, decision log, project hubs, `Documents/` per person |
-| **`research`** | Literature review, paper notes | Paper notes, concept notes, hypotheses, bibliography-compatible frontmatter |
-| **`personal`** | Hobbies, life skills, curiosity | Topic notes, practice logs, ELI5 analogies, optional flashcards |
-| **`reference`** | Technical docs, runbooks, API docs | Terse procedure notes, code-heavy, no analogies |
-| **`teaching`** | Course prep | Lesson plans, concept notes with "How to introduce this" and "Common misconceptions" sections |
-
----
-
-## Work vault
-
-When you select `work`, the agent builds a professional knowledge base around people, projects, and decisions — not courses and lectures.
-
-### Folder structure
-
-```text
-<VaultRoot>/
-├── 00 - Dashboard.md          ← Kanban board + Dataview queries
-├── Projects/                  ← one hub note per initiative
-├── Meetings/                  ← YYYY-MM-DD meeting notes
-├── Stakeholders/
-│   ├── People/                ← contact profiles with interaction history
-│   └── Companies/             ← organisation profiles
-├── Decisions/                 ← decision log with options, rationale, review dates
-├── Concepts/                  ← domain knowledge notes
-├── Documents/
-│   └── <person-or-project>/   ← PDFs embedded in the relevant profile
-└── Assets/                    ← extracted figures, logos, diagrams
-```
-
-### Kanban dashboard
-
-`00 - Dashboard.md` uses the obsidian-kanban plugin:
-
-```text
-🔴 Blocked  |  🟡 In progress  |  🟢 Done
-```
-
-Below the board, Dataview queries surface:
-
-- Open action items across all meetings
-- Active projects with their last update date
-- Meetings from the past 14 days
-
-### Stakeholder profiles
-
-During intake, the agent asks for your key stakeholders by name and creates profile stubs for each one — so meetings and decisions can link to real people from day one.
-
-Each person note:
-
-```markdown
----
-tags: [person]
-company: [[Acme Corp]]
-role: Head of Sustainability
-status: active
----
-# Jane Smith
-
-> [!stakeholder] Role
-> Jane is Head of Sustainability at [[Acme Corp]] — primary contact for the
-> Q3 ESG reporting engagement.
-
-## Documents
-> [!example]+ 📄 Stored documents
-> ![[Documents/jane-smith/contract-2026.pdf]]
-
-## Interaction history
-- [[Meeting — ESG scope kickoff (2026-05-14)]]
-- [[Meeting — Data gap review (2026-06-03)]]
-```
-
-Source PDFs (contracts, reports, briefings) drop into `Documents/<person>/` and embed inline in the profile note.
-
-### Work vault callout colours
-
-| Callout | Colour | Use |
-|---|---|---|
-| `decision` | Blue | Recorded decisions with rationale |
-| `action` | Orange | Open action items |
-| `risk` | Red | Flagged risks or blockers |
-| `meeting` | Teal | Meeting TL;DR in topic notes |
-| `stakeholder` | Purple | Stakeholder role summary |
-
----
-
-## Studies vault
-
-The original vaultcraft context. Point it at lecture slides, lab notebooks, textbook chapters, or recorded transcripts and get an exam-ready knowledge graph.
-
-### Folder structure
-
-```text
-<VaultRoot>/
-├── Tables.md                  ← oral-exam comparison cheatsheet
-├── MOC — <Course>.md          ← entry map of content
-├── Lectures/                  ← one note per lecture/session
-├── Labs/                      ← one note per lab
-├── Concepts/                  ← atomic concept notes
-├── Papers/                    ← paper notes (if research-heavy course)
-├── _Shared/                   ← bridge notes across courses
-└── Assets/                    ← extracted figures, diagrams
-```
-
-### Tables.md — the oral-exam cheatsheet
-
-Every studies vault gets a `Tables.md` at root with comparison tables. Each row has a **"Say this"** column — a one-sentence elevator pitch you can recite verbatim.
-
-### Studies callout colours
-
-| Callout | Colour | Use |
-|---|---|---|
-| `definition` | Purple | Concept definition (shows in hover preview) |
-| `example` | Blue | Worked example |
-| `question` | Orange | Exam question |
-| `important` | Red | Key caveat or gotcha |
-| `exam` | Green | Examiner-facing summary |
-
----
-
-## Example output
-
-The screenshots below show the author's own vault — built from four CS courses (NLP, machine learning, predictive analytics, digital platforms) — purely to illustrate what the agent produces. Your vault will look structurally similar but populated with whatever subject you feed it.
-
-The Obsidian graph view of the four-course vault:
-
-![Graph view of a 4-course vault built by vaultcraft](https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/graph-view-example.png)
-
-**What you're looking at:**
-
-- Each colour cluster is one course (path-based colouring — no tag pollution)
-- ~640 atomic notes across 4 courses, ~4,700 wikilinks holding them together
-- Red dots: cross-course bridge notes in `_Shared/` connecting concepts across courses
-- White dots: lecture / lab study sheets at the centre of each cluster
-- Larger dots: hub concepts referenced from many other notes
-
-### Source slides and figures embedded inline
-
-Phase 6 runs automatically. The agent copies source materials into the vault, converts `.pptx` / `.docx` to PDF, drops an inline callout in each lecture note, and embeds extracted figures at the relevant section:
-
-![Lecture note with the source slides embedded inline](https://raw.githubusercontent.com/MikolajSapek/vaultcraft/media/source-slide-embedded.png)
-
-**What you're looking at** (built from the bundled demo materials):
-
-- The lecture note's properties: course, session, source file, exam-likely flag
-- The `> [!example]+ 🎞️ Course slides` callout rendering the slide PDF in Obsidian's native viewer, opened at the relevant page
-- Extracted figures (e.g. `![[Assets/ML-L08-fig12-relu-vs-sigmoid.png|600]]`) are embedded the same way at the matching section, so notes and the original deck sit in one scroll
-
----
-
-## Installation
-
-### Install
-
-**From the plugin directory (no GitHub needed).**
-
-- **ChatGPT and Codex**: [open vaultcraft in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b) and select **+**, or search for **vaultcraft** in the **Plugins** tab of ChatGPT or the ChatGPT desktop app. In the Codex CLI, run `/plugins`.
-
-Then ask: *"Build an Obsidian study vault from these lecture slides"*, or type `/vaultcraft`.
-
-**Straight from this repository** (works without a directory listing):
+| Where | How |
+|---|---|
+| ChatGPT and Codex | [Open vaultcraft in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b), or search **vaultcraft** in the **Plugins** tab. Codex CLI: `/plugins` |
+| Claude (directory) | [Claude plugin directory](https://claude.ai/customize/plugins/id/1b21e2c1-5e6b-4133-84c1-3a3f1b9ff551%40anthropic-plugin-directory?via=directory) |
+| Claude Code, Codex CLI | Commands below, straight from this repository |
+| Obsidian desktop plugin | **Settings > Community plugins > Browse**, search **vaultcraft** ([plugin page](https://community.obsidian.md/plugins/vaultcraft), [source](https://github.com/MikolajSapek/obsidian-vaultcraft)). Runs on Claude Code, Codex or your own API key |
 
 ```text
 # Claude Code
@@ -234,9 +75,145 @@ codex plugin marketplace add MikolajSapek/vaultcraft
 codex plugin add vaultcraft@vaultcraft
 ```
 
-On claude.ai you can also download the release zip and use **Customize > Plugins > Add > Upload plugin**.
+Then ask *"Build an Obsidian study vault from these lecture slides"*, or type `/vaultcraft`.
 
-**Install script** (macOS and Linux, Claude Code only):
+## Vault types
+
+| Type | For |
+|---|---|
+| `studies` | Exam prep: concept notes, lecture sheets, `Tables.md`, exam questions |
+| `work` | Professional knowledge base: Kanban board, meetings, stakeholders, decisions |
+| `research` | Literature review: paper notes, concept notes, hypotheses |
+| `personal` | Hobbies and life skills: topic notes, practice logs, ELI5 analogies |
+| `reference` | Technical docs and runbooks: terse, code-heavy procedure notes |
+| `teaching` | Course prep: lesson plans, "How to introduce this", common misconceptions |
+
+<details>
+<summary>Work vault: folders, dashboard, callouts</summary>
+
+```text
+<VaultRoot>/
+├── 00 - Dashboard.md          ← Kanban board + Dataview queries
+├── Projects/                  ← one hub note per initiative
+├── Meetings/                  ← YYYY-MM-DD meeting notes
+├── Stakeholders/People/       ← contact profiles with interaction history
+├── Stakeholders/Companies/    ← organisation profiles
+├── Decisions/                 ← options, rationale, review dates
+├── Concepts/                  ← domain knowledge notes
+├── Documents/<person-or-project>/  ← PDFs embedded in the profile
+└── Assets/                    ← extracted figures, logos, diagrams
+```
+
+The dashboard uses the obsidian-kanban plugin (Blocked, In progress, Done). Dataview queries list open actions, active projects with last update, and meetings from the past 14 days. Intake asks for key stakeholders by name and creates a profile stub for each.
+
+| Callout | Colour | Use |
+|---|---|---|
+| `decision` | Blue | Recorded decisions with rationale |
+| `action` | Orange | Open action items |
+| `risk` | Red | Flagged risks or blockers |
+| `meeting` | Teal | Meeting TL;DR |
+| `stakeholder` | Purple | Stakeholder role summary |
+
+</details>
+
+<details>
+<summary>Studies vault: folders, Tables.md, callouts</summary>
+
+```text
+<VaultRoot>/
+├── Tables.md                  ← oral-exam comparison cheatsheet
+├── MOC - <Course>.md          ← entry map of content
+├── Lectures/                  ← one note per lecture/session
+├── Labs/                      ← one note per lab
+├── Concepts/                  ← atomic concept notes
+├── Papers/                    ← paper notes (research-heavy courses)
+├── _Shared/                   ← bridge notes across courses
+└── Assets/                    ← extracted figures, diagrams
+```
+
+`Tables.md` holds comparison tables; each row has a **Say this** column with a one-sentence pitch you can recite.
+
+| Callout | Colour | Use |
+|---|---|---|
+| `definition` | Purple | Concept definition (shown in hover preview) |
+| `example` | Blue | Worked example |
+| `question` | Orange | Exam question |
+| `important` | Red | Key caveat |
+| `exam` | Green | Examiner-facing summary |
+
+</details>
+
+<details>
+<summary>Intake form</summary>
+
+The skill always asks before touching files. Vault type comes first; everything else adapts to it.
+
+| # | Field | Answer |
+|---|---|---|
+| 1 | Vault type | `studies` · `work` · `research` · `personal` · `reference` · `teaching` |
+| 2 | Format | Detailed narrative (default) · Study sheet · Reference |
+| 3 | Depth | lean · **standard** · thorough |
+| 4 | Language | **English** · Polish · German · Spanish |
+| 5 | Explanation styles | `eli5` · `technical-analogy` · `historical` · `counter-example` · `real-world-application` · `devils-advocate` · `worked-example` |
+| 6 | Flashcards | None (default) · Key concepts only · Every concept |
+| 7 | Urgency | Studies: exam date. Work: weekly, monthly or quarterly cadence |
+
+Free text: course or project name, goal, priority topics, deadline, vault path, input sources. Work vaults also ask for key stakeholders.
+
+</details>
+
+<details>
+<summary>The crafting pipeline</summary>
+
+| Phase | Name | What it does |
+|---|---|---|
+| 0 | Site survey | New vault, incremental update, or resume an unfinished build |
+| 1 | Recipe selection | Intake questions |
+| 1.5 | Budget and blueprint | Estimate tool budget, write `.vault-progress.md` for resumable runs |
+| 2 | Mining | Read every PDF, PPTX and notebook; `pdfimages` pulls figures into `Assets/` |
+| 2.5 | Foundation | Bootstrap `.obsidian/`: graph colours, CSS callouts, plugin list |
+| 3 | Layout | Propose the folder structure |
+| 3.5 | Reconcile | Existing notes covered by new material get `## Update from [[source]]` |
+| 4 | Forging notes | Atomic concept notes (work: Meeting, Company, Person, Decision, Project) |
+| 5 | Crafting sheets | Per-lecture notes with exam questions (work: topic and meeting summaries) |
+| 6 | Window into source | Embed source PDFs and extracted figures inline |
+| 7 | Cartography | Optional JSON Canvas concept map (low priority) |
+| 8 | Hub and beacon | MOC and `Tables.md` (work: Kanban and Dataview dashboard) |
+| 9 | Inspection | Broken links, bidirectional link audit, orphans, quality report |
+
+In Claude Code and Cowork the work is split across agents:
+
+| Agent | Model | Does |
+|---|---|---|
+| `vaultcraft` | Your session's model (Opus recommended) | Plans, builds the concept inventory, writes briefs, judges the audit |
+| `vaultcraft-drafter` | Sonnet | Exemplar notes, hard concepts, lecture walkthroughs, comparison tables |
+| `vaultcraft-extractor` | Haiku | Reads each source: text, slides, figures, named items |
+| `vaultcraft-writer` | Haiku | Writes the bulk of the notes from briefs, applies audit fixes |
+
+Per batch of sources: extract, decide, write, goal check, fix until clean, record progress. The goal is measurable: every named technique has a note, no broken links or orphans, every concept has a definition and an example, every concept and lecture note has a visual. See [Principle 18](skills/vaultcraft/references/principles.md).
+
+</details>
+
+<details>
+<summary>What the plugin does on your machine (privacy)</summary>
+
+vaultcraft is instructions plus one small check script: no telemetry, no code that runs on install.
+
+- Reads the files and folders you point it at.
+- Writes notes, `.obsidian/` settings, copies of sources and figures only inside the vault folder you chose (or the zip in a sandbox). Scratch files live in `<vault>/.vaultcraft/tmp/` and are deleted at the end.
+- Runs local commands such as `pdfimages` and `soffice --convert-to pdf`. It asks before installing anything, including the `pele` diagram checker.
+- Searches the web (the assistant's own `WebSearch`/`WebFetch`) only to fill gaps in a concept, may save openly licensed images into `Assets/`, and cites every source. Search terms leave your machine; your files are not uploaded.
+- Runs `python3 skills/vaultcraft/scripts/check_vault.py <vault>` (standard library only, read-only).
+- In Claude Code and Cowork, starts its own worker agents (`vaultcraft-extractor`, `vaultcraft-writer`, `vaultcraft-drafter`) with the same file access.
+
+Only the ChatGPT and Codex directory version adds an optional server (`https://vaultcraft.sapcorp.eu/mcp`) that returns vault settings, note templates and a link check; it keeps nothing. The Claude and Cursor versions never contact it. Details: [Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md).
+
+</details>
+
+<details>
+<summary>Install script, demo and where it runs</summary>
+
+Install script (macOS and Linux, Claude Code only):
 
 ```bash
 git clone https://github.com/MikolajSapek/vaultcraft.git
@@ -247,217 +224,90 @@ cd vaultcraft
 ./install.sh --uninstall              # remove only what the installer added
 ```
 
-The script copies the agent and the `skills/vaultcraft/` folder, records every file in `~/.claude/.vaultcraft-installed`, and never overwrites or deletes any other skill or agent. Templates are copied only when you ask, and existing templates are kept.
+It records every file in `~/.claude/.vaultcraft-installed` and never overwrites or deletes other skills or agents. The demo builds a small NLP vault from three bundled lecture stubs into `~/Documents/ObsidianVaults/vaultcraft-demo/`. On claude.ai you can also upload the release zip via **Customize > Plugins > Add > Upload plugin**.
 
-**Inside Obsidian** (desktop plugin): open **Settings > Community plugins > Browse**, search for **vaultcraft**, then Install and Enable ([plugin page](https://community.obsidian.md/plugins/vaultcraft), [source](https://github.com/MikolajSapek/obsidian-vaultcraft)). Run **Build vault** from the ribbon or the command palette.
-
-### Where it runs, and what you get
-
-| Where | How it works | Where the vault ends up |
+| Where | How it works | Result |
 |---|---|---|
-| Claude Code, Cowork | The skill runs the intake, then the vaultcraft agent (on your session's model) runs the work loop with Haiku and Sonnet workers | Written straight to your vault folder |
-| Codex, Cursor | The skill runs the whole pipeline itself | Written straight to your vault folder |
-| claude.ai chat, ChatGPT | The skill runs the whole pipeline in the chat's sandbox | A `.zip` you unzip and open in Obsidian with **Open folder as vault** |
+| Claude Code, Cowork | Skill runs intake, then the vaultcraft agent runs the work loop with Haiku and Sonnet workers | Written to your vault folder |
+| Codex, Cursor | The skill runs the whole pipeline itself | Written to your vault folder |
+| claude.ai chat, ChatGPT | The skill runs the pipeline in the chat's sandbox | A `.zip`; unzip and **Open folder as vault** |
 
-Optional helpers on your own machine: **poppler** (`brew install poppler`) extracts figures from PDFs, and **LibreOffice** (`brew install --cask libreoffice`) converts `.pptx`/`.docx` so they embed inline. Without them, figures stay inside the PDFs and slides are linked instead of embedded. Companion skills: the official Obsidian skills by Steph Ango ([kepano/obsidian-skills](https://github.com/kepano/obsidian-skills), MIT) are used for Obsidian syntax, Bases and Canvas when installed.
+Optional helpers: **poppler** (`brew install poppler`) extracts PDF figures; **LibreOffice** (`brew install --cask libreoffice`) converts `.pptx`/`.docx` for inline embedding. Without them, figures stay in the PDFs and slides are linked. [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) (MIT) is used for Obsidian syntax, Bases and Canvas when installed.
 
-### What the plugin does on your machine
+</details>
 
-vaultcraft is instructions plus one small check script: no telemetry, no code that runs on install. When you run it, the assistant:
+<details>
+<summary>Long runs and run time</summary>
 
-- reads the files and folders you point it at;
-- writes notes, `.obsidian/` settings, copies of your sources and extracted figures only inside the vault folder you chose (or into the zip in a sandbox); scratch files go in `<vault>/.vaultcraft/tmp/` and are deleted at the end;
-- runs local commands such as `pdfimages` and `soffice --convert-to pdf` to extract figures and convert slides. It asks before installing anything, including the `pele` diagram checker;
-- searches and fetches web pages (your assistant's own `WebSearch`/`WebFetch`) only to fill gaps in a concept, may save openly licensed images into `Assets/`, and cites every source in the note. Search terms based on topics in your materials leave your machine; your files themselves are not uploaded.
-- runs `python3 skills/vaultcraft/scripts/check_vault.py <vault>` (standard library only, reads the vault, writes nothing) to check the goal: coverage, links, definitions, examples, visuals (every concept and lecture note needs a Pele diagram or a slide image);
-- in Claude Code and Cowork, starts its own worker agents (`vaultcraft-extractor`, `vaultcraft-writer`, `vaultcraft-drafter`) on your account, with the same file access.
-
-Only the ChatGPT and Codex directory version adds an optional server (`https://vaultcraft.sapcorp.eu/mcp`) that returns vault settings, note templates and a link check; it keeps nothing. The Claude and Cursor versions never contact it.
-
-Full details: [Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md).
-
-### Try the demo (60 seconds)
-
-```bash
-./install.sh --demo
-```
-
-This installs vaultcraft and shows you exactly what to paste into Claude Code to build a small NLP vault from three bundled lecture stubs. Output lands at `~/Documents/ObsidianVaults/vaultcraft-demo/`.
-
-### Long runs
-
-A single run stops after 150 turns. For a big course, Claude Code then returns a partial result: just say *continue*. The agent keeps its place in `.vault-progress.md` at the vault root and picks up where it stopped.
-
----
-
-## How to use
-
-The agent always runs **Phase 1 - Intake** first, asking questions before touching any files. The first one — *what kind of vault is this?* — is the most load-bearing; everything else adapts to the answer.
-
-### Intake form
-
-**Batch A — vault shape**
-
-| # | Field | Expected answer |
-|---|---|---|
-| 1 | Vault type | `studies` · `work` · `research` · `personal` · `reference` · `teaching` |
-| 2 | Format | Detailed narrative (default) · Study sheet · Reference |
-| 3 | Depth | lean · **standard** · thorough |
-| 4 | Language | **English** · Polish · German · Spanish |
-
-**Batch B — style preferences**
-
-| # | Field | Expected answer |
-|---|---|---|
-| 5 | Explanation styles | `eli5` · `technical-analogy` · `historical` · `counter-example` · `real-world-application` · `devils-advocate` · `worked-example` |
-| 6 | Flashcards | None (default) · Key concepts only · Every concept |
-| 7 | Urgency | Studies: exam date. Work: weekly / monthly / quarterly cadence. |
-
-**Batch C — free text**
-
-```text
-1. Course / project / team name?
-2. Specific goal? (e.g. "exam 28 June", "client onboarding by Q3")
-3. Priority topics?
-4. Deadline / target date?
-5. Vault path?
-6. Input sources? (file paths, URLs, pasted text)
-```
-
-For work vaults, Batch C also asks: *"List your key stakeholders (names / companies) — I'll create their profiles now."*
-
-### Typical run time
+A single run stops after 150 turns. Claude Code then returns a partial result: say *continue*. Progress is kept in `.vault-progress.md` at the vault root.
 
 | Vault | Time on Sonnet |
 |---|---|
-| Studies — 12 lectures + labs | 30–60 min |
-| Work — 10 stakeholders, 20 meetings | ~45 min |
-| Research — 20 papers | ~40 min |
+| Studies: 12 lectures + labs | 30-60 min |
+| Work: 10 stakeholders, 20 meetings | ~45 min |
+| Research: 20 papers | ~40 min |
 
-In Claude Code and Cowork the work is split across agents, each pinned to its model, so your own model only decides:
+</details>
 
-| Agent | Model | Does |
-|---|---|---|
-| `vaultcraft` | Your session's model (Opus recommended) | Plans, builds the concept inventory, sorts the work, writes briefs, judges the audit |
-| `vaultcraft-drafter` | Sonnet | Exemplar notes, hard concepts, lecture walkthroughs, comparison tables |
-| `vaultcraft-extractor` | Haiku | Reads each source: text, slides, figures, named items |
-| `vaultcraft-writer` | Haiku | Writes the bulk of the notes from briefs, and applies audit fixes |
-
-It works in a loop, one batch of sources at a time: extract, decide, write, then run the goal check and fix until the batch is clean, and record progress before the next batch. At the start the agent writes a measurable goal (every named technique in your sources has a note, no broken links or orphans, every concept has a definition and an example, every concept and lecture note has a visual), and the run is not finished until `skills/vaultcraft/scripts/check_vault.py` says the goal is met. The check runs on your own machine, free. Full rules in [Principle 18](skills/vaultcraft/references/principles.md).
-
----
-
-## The crafting pipeline
-
-| Phase | Themed name | What it does |
-|---|---|---|
-| 0 | 🗺 **Site survey** | Detect: new vault / incremental update / resume unfinished build |
-| 1 | 📜 **Recipe selection** | Intake questions: vault type, format, depth, stakeholders, sources |
-| 1.5 | ⚖️ **Budget and blueprint** | Estimate tool budget, write `.vault-progress.md` for resumable runs |
-| 2 | ⛏ **Mining** | Read every PDF/PPTX/notebook. Extract concepts. Run `pdfimages` to pull figures from PDFs, name them descriptively, copy to `Assets/` |
-| 2.5 | 🏗 **Foundation** | Bootstrap `.obsidian/` config — vault-type-specific graph colours, CSS callouts, plugin list |
-| 3 | 🧱 **Layout** | Plan and propose the folder structure |
-| 4 | 💎 **Forging notes** | Studies: atomic concept notes. Work: Meeting / Company / Person / Decision / Project templates |
-| 5 | 📚 **Crafting sheets** | Studies: per-lecture notes with exam questions. Work: topic and meeting summaries |
-| 6 | 🪟 **Window into source** | Automatically embeds PDFs and extracted figures inline in every note |
-| 7 | 🗺 **Cartography** *(low priority)* | Optional JSON Canvas concept map |
-| 8 | 🧭 **Hub and beacon** | Studies: MOC + `Tables.md`. Work: Kanban board + Dataview dashboard |
-| 9 | 🔎 **Inspection** | Broken links · bidirectional link audit · orphan check · quality report |
-
----
-
-## What's in this repo
+<details>
+<summary>What's in this repo</summary>
 
 ```text
 vaultcraft/
-├── .claude-plugin/
-│   ├── plugin.json              ← Claude plugin manifest (claude.ai, Cowork, Claude Code)
-│   └── marketplace.json         ← Lets this repo act as its own Claude marketplace
-├── .codex-plugin/plugin.json    ← ChatGPT and Codex plugin manifest
-├── .agents/plugins/marketplace.json ← Lets this repo act as its own Codex marketplace
-├── .cursor-plugin/plugin.json   ← Cursor plugin manifest
-├── assets/                      ← Plugin logo and icon
-├── agents/
-│   ├── vaultcraft.md            ← Orchestrator (your session's model) for Claude Code and Cowork, generated from the skill
-│   └── vaultcraft-*.md          ← Workers: extractor and writer (Haiku), drafter (Sonnet)
-├── skills/
-│   ├── vaultcraft/
-│   │   ├── SKILL.md             ← Entry point: banner, intake, then generation
-│   │   ├── references/          ← The generation pipeline, one file per phase group
-│   │   └── templates/           ← Note templates (concept, lecture, golden, lab, bridge)
-│   └── README.md                ← Recommended companion skills (kepano/obsidian-skills)
-├── scripts/
-│   ├── build-agent.sh           ← Regenerates the agent from the skill's references
-│   └── package.sh               ← Builds the upload zip for both directories
-├── tests/
-│   ├── install-test.sh          ← Installer regression test (runs in CI)
-│   └── manifest-test.sh         ← Manifest, version and directory-rule checks (runs in CI)
-├── docs/
-│   ├── installation.md
-│   ├── usage.md
-│   ├── vault-types.md
-│   ├── conventions.md
-│   ├── examples.md
-│   └── codex-maintenance.md
+├── .claude-plugin/              ← Claude manifest + marketplace.json
+├── .codex-plugin/plugin.json    ← ChatGPT and Codex manifest
+├── .agents/plugins/marketplace.json ← Codex marketplace
+├── .cursor-plugin/plugin.json   ← Cursor manifest
+├── agents/                      ← vaultcraft.md (generated) + vaultcraft-* workers
+├── skills/vaultcraft/           ← SKILL.md, references/ (one file per phase group), templates/
+├── scripts/                     ← build-agent.sh, package.sh
+├── tests/                       ← install-test.sh, manifest-test.sh (run in CI)
+├── docs/                        ← installation, usage, vault-types, conventions, examples, codex-maintenance
 ├── examples/demo-materials/
-├── .github/
-├── README.md
-├── ROADMAP.md
-├── SECURITY.md
-├── CONTRIBUTING.md
-└── LICENSE
+└── README.md, ROADMAP.md, SECURITY.md, CONTRIBUTING.md, LICENSE
 ```
 
----
+</details>
 
-## Conventions baked into the agent
+<details>
+<summary>Conventions</summary>
 
-- **Atomic notes** — one concept (or one meeting, or one person) per file.
-- **Hover-visible definitions** — definition callout is the FIRST content after H1; Obsidian's hover preview shows it without clicking.
-- **Worked examples mandatory** — every formula gets actual numbers; every theoretical concept gets a concrete scenario.
-- **ELI5 for hard concepts** — math-heavy and abstract concepts get a *"Simple explanation (ELI5)"* section.
-- **Wikilinks not hashtags** — topical clustering via `[[wikilinks]]`; tags are folder-level classifiers only.
-- **Path-based graph colours** — different palettes for studies / work / research vaults; no tag pollution.
-- **Figure extraction** — `pdfimages` pulls figures from source PDFs, names them descriptively, embeds them inline.
-- **PDF embedding** — source slides and documents embed inline in every lecture or topic note automatically.
-- **Bidirectional link audit** — Phase 9 verifies that concept → source lecture and lecture → concept list are mutually consistent.
-- **Quality report** — after every run: count of notes missing definition / example / flashcards, status breakdown, difficulty distribution.
-- **Token economy** — bulk writing on Haiku workers, exemplars and hard concepts on a Sonnet worker, decisions on your session's model.
+- Atomic notes: one concept, meeting or person per file.
+- The definition callout is the first content after H1, so hover preview shows it.
+- Every formula gets real numbers; every theoretical concept gets a concrete scenario.
+- Hard concepts get an ELI5 section.
+- Wikilinks for clustering; tags are folder-level classifiers only.
+- Path-based graph colours per vault type.
+- Figures extracted with `pdfimages`; source slides and documents embedded inline.
+- Phase 9 audits concept and lecture links in both directions and writes a quality report.
+- Bulk writing on Haiku workers, hard concepts on Sonnet, decisions on your session's model.
 
-See [`docs/conventions.md`](docs/conventions.md) for the full spec.
+Full spec: [`docs/conventions.md`](docs/conventions.md).
 
----
+</details>
 
-## Maintainer workflow
+<details>
+<summary>Maintainer workflow</summary>
 
-vaultcraft is maintained with a Codex-assisted workflow for reviewing agent prompt changes, checking installer safety, improving documentation, generating synthetic test fixtures, and validating generated Obsidian vault quality.
+vaultcraft is maintained with a Codex-assisted workflow for reviewing prompt changes, checking installer safety, improving docs, generating synthetic fixtures and validating vault quality. Codex reviews; it never commits on its own. Every AI-assisted change is reviewed manually, and private vault contents, source materials, API keys and local usernames are never committed.
 
-Codex is used as a review and maintenance tool, not an automatic committer. Every AI-assisted change is manually reviewed before merge, and private vault contents, source materials, API keys, and local usernames must never be committed.
+[Roadmap](ROADMAP.md) · [Security policy](SECURITY.md) · [Codex maintenance notes](docs/codex-maintenance.md)
 
-- Roadmap: [`ROADMAP.md`](ROADMAP.md)
-- Security policy: [`SECURITY.md`](SECURITY.md)
-- Codex-assisted maintenance notes: [`docs/codex-maintenance.md`](docs/codex-maintenance.md)
+</details>
 
----
+<details>
+<summary>Limitations</summary>
 
-## Limitations
+- Pure bullet-point slides produce thinner vaults than detailed decks.
+- `.pptx` conversion needs LibreOffice; figure extraction needs poppler.
+- OCR on scanned slides loses LaTeX; native PDF/PPTX works best.
 
-- **Source quality matters.** Pure bullet-point slides produce thinner vaults than detailed lecture decks.
-- **PPTX requires LibreOffice** for conversion — `brew install --cask libreoffice`.
-- **Figure extraction requires poppler** — `brew install poppler`. Without it, figures stay inside PDFs.
-- **Claude Code only.** The agent is built for Claude Code's agent system.
-- **Math notation in scanned PDFs.** OCR on scanned slides loses LaTeX. Works best on natively-digital PDFs/PPTX.
-
----
+</details>
 
 ## License
 
 Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
----
-
 ## Contributing
 
-Pull requests welcome — especially if you've used the agent on your own course or project and have improvements to suggest. Open an issue first to discuss large changes.
-
-Built for students, professionals, and researchers who want their knowledge to be retrievable when it matters.
+Pull requests welcome, especially from real course or project use. Open an issue first for large changes. See [CONTRIBUTING.md](CONTRIBUTING.md).
