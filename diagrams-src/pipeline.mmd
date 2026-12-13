@@ -1,0 +1,14 @@
+flowchart LR
+  IN[Slides, docs, papers] --> X["`**Extract**
+  every named item
+  *Haiku*`"]
+  X --> PL["`**Plan**
+  notes and links
+  *your model*`"]
+  PL --> W["`**Write**
+  atomic notes
+  *Sonnet + Haiku*`"]
+  W --> G{"`**Goal check**
+  *check_vault.py*`"}
+  G -- fix --> W
+  G -- 0 problems --> V[(Linked vault)]

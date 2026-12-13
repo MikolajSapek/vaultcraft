@@ -1,0 +1,12 @@
+flowchart LR
+  N[New slides later] --> M{Already in a note?}
+  M -- yes --> U["`Append
+  **Update from source**`"]
+  M -- synonym --> AL[Add an alias]
+  M -- contradicts --> CF[Flag a conflict]
+  M -- no --> NW[Write a new note]
+  U --> GC{"`**Goal check**
+  whole vault`"}
+  AL --> GC
+  CF --> GC
+  NW --> GC
