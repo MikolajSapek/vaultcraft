@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.19] - 2026-12-14
+
+### Changed
+
+- ChatGPT and Codex listing logo: the same pixel crystal in blue. The skill is unchanged.
+
 ## [0.6.18] - 2026-12-14
 
 ### Added
