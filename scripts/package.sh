@@ -20,6 +20,7 @@ echo "${out} ($(unzip -l "${out}" | tail -1 | awk '{print $2}') files)"
 stage="$(mktemp -d)"; trap 'rm -rf "${stage}"' EXIT
 git ls-files "${files[@]}" | grep -v -E '^(\.claude-plugin|agents)/' | rsync -a --files-from=- . "${stage}/"
 cp openai/mcp.json "${stage}/.mcp.json"
+cp openai/logo.svg "${stage}/assets/logo.svg"   # blue crystal for the ChatGPT/Codex listing
 python3 - "${stage}/.codex-plugin/plugin.json" openai/codex-overlay.json <<'PY'
 import json, sys
 manifest_path, overlay_path = sys.argv[1:]
