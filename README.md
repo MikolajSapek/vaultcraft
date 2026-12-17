@@ -247,9 +247,9 @@ vaultcraft is instructions plus one small check script: no telemetry, no code th
 
 - Reads the files and folders you point it at.
 - Writes notes, `.obsidian/` settings, copies of sources and figures only inside the vault folder you chose (or the zip in a sandbox). Scratch files live in `<vault>/.vaultcraft/tmp/` and are deleted at the end.
-- Runs local commands such as `pdfimages` and `soffice --convert-to pdf`. It asks before installing anything, including the `pele` diagram checker.
+- Runs local commands such as `pdfimages` and `soffice --convert-to pdf`. It never installs anything without asking: if the `pele` diagram checker is missing, the script stops and prints the `npm install` command, and the assistant runs it only after you say yes.
 - Searches the web (the assistant's own `WebSearch`/`WebFetch`) only to fill gaps in a concept, may save openly licensed images into `Assets/`, and cites every source. Search terms leave your machine; your files are not uploaded.
-- Runs `python3 skills/vaultcraft/scripts/check_vault.py <vault>` (standard library only, read-only).
+- Runs `python3 skills/vaultcraft/scripts/check_vault.py <vault>` (standard library only, read-only) and `node skills/vaultcraft/scripts/check_diagrams.mjs <vault>`. These automated checks need Python 3, Node.js and npm. Without them the assistant does the same checks by hand from `references/goal-checks.md`.
 - In Claude Code and Cowork, starts its own worker agents (`vaultcraft-extractor`, `vaultcraft-writer`, `vaultcraft-drafter`) with the same file access.
 
 Only the ChatGPT and Codex directory version adds an optional server (`https://vaultcraft.sapcorp.eu/mcp`) that returns vault settings, note templates and a link check; it keeps nothing. The Claude and Cursor versions never contact it. Details: [Privacy](https://github.com/MikolajSapek/vaultcraft/blob/main/PRIVACY.md).

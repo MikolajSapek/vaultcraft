@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.21] - 2026-12-17
+
+### Changed
+
+- The diagram check never installs anything itself. If the `pele` package is missing, `check_diagrams.mjs` stops with exit code 3 and prints the `npm install` command; the assistant asks before running it, or checks the diagrams by hand.
+- README lists Python 3, Node.js and npm as the needs of the automated checks, with the manual alternative.
+
 ## [0.6.20] - 2026-12-17
 
 ### Changed

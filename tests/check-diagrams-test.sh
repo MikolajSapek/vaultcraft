@@ -41,4 +41,13 @@ xychart
 ```
 MD
 node "${CHECK}" "${V}" | grep -q 'DONE: 1 diagram' || fail "valid chart rejected"
+# Pele missing: the script must not install anything; it stops and prints the manual steps.
+EMPTY="$(mktemp -d)"
+set +e
+miss="$(VAULTCRAFT_PELE_DIR="${EMPTY}" node "${CHECK}" "${V}" 2>&1)"; code=$?
+set -e
+[[ ${code} -eq 3 ]] || fail "missing Pele should exit 3, got ${code}: ${miss}"
+grep -q 'npm install --prefix' <<<"${miss}" || fail "manual install steps not printed: ${miss}"
+[[ -z "$(ls -A "${EMPTY}")" ]] || fail "script installed something into ${EMPTY}"
+rm -rf "${EMPTY}"
 echo "check-diagrams-test: OK"

@@ -2,10 +2,10 @@
 // Diagram goal check: every ```mermaid block in the vault must parse with Pele
 // (https://pele.run, the Mermaid renderer built for Obsidian) and use only
 // diagram types today's Obsidian (Mermaid 11.13) also draws.
-// Usage: node check_diagrams.mjs <vault>   exit 0 = DONE, 1 = problems listed.
+// Usage: node check_diagrams.mjs <vault>   exit 0 = DONE, 1 = problems listed,
+// 3 = pele not installed (prints the install command; the script never installs it).
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const PELE_VERSION = '1.6.0';
@@ -13,19 +13,25 @@ const PELE_VERSION = '1.6.0';
 const PELE_ONLY = /^(swimlane-beta|agentflow-beta|railroad(-\w+)?-beta|treeView-beta|cynefin-beta|wardley-beta|eventmodeling|usecase-beta)\b/;
 
 async function loadPele() {
-  try {
-    return await import('pele');
-  } catch {
-    // ponytail: private install next to the script, so the skill needs no package.json
-    const prefix = join(dirname(fileURLToPath(import.meta.url)), '.pele');
-    const entry = join(prefix, 'node_modules', 'pele', 'package.json');
-    if (!existsSync(entry)) {
-      execFileSync('npm', ['install', '--silent', '--prefix', prefix, `pele@${PELE_VERSION}`], { stdio: 'inherit' });
-    }
-    const pkg = JSON.parse(readFileSync(entry, 'utf8'));
-    const main = pkg.exports?.['.']?.import ?? pkg.exports?.['.']?.default ?? pkg.module ?? pkg.main;
-    return import(pathToFileURL(join(prefix, 'node_modules', 'pele', typeof main === 'string' ? main : main.default)).href);
+  // ponytail: private install next to the script, so the skill needs no package.json
+  const prefix = process.env.VAULTCRAFT_PELE_DIR ?? join(dirname(fileURLToPath(import.meta.url)), '.pele');
+  const entry = join(prefix, 'node_modules', 'pele', 'package.json');
+  if (!process.env.VAULTCRAFT_PELE_DIR) {
+    try { return await import('pele'); } catch { /* fall through to the private install */ }
   }
+  if (!existsSync(entry)) {
+    // Never install on our own: the user decides.
+    console.error([
+      'PELE_MISSING: the diagram check needs the pele package, which is not installed.',
+      'Ask the user, then install it with:',
+      `  npm install --prefix "${prefix}" pele@${PELE_VERSION}`,
+      'Or skip this script and check the diagrams by hand (references/goal-checks.md).',
+    ].join('\n'));
+    process.exit(3);
+  }
+  const pkg = JSON.parse(readFileSync(entry, 'utf8'));
+  const main = pkg.exports?.['.']?.import ?? pkg.exports?.['.']?.default ?? pkg.module ?? pkg.main;
+  return import(pathToFileURL(join(prefix, 'node_modules', 'pele', typeof main === 'string' ? main : main.default)).href);
 }
 
 function* markdownFiles(dir) {
