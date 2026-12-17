@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.20] - 2026-12-17
+
+### Changed
+
+- ChatGPT and Codex: the vaultcraft server now accepts other vault types (reference, teaching) and template names instead of failing, and logs the reason for failed calls.
+
 ## [0.6.19] - 2026-12-14
 
 ### Changed
