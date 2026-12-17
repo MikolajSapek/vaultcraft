@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.24] - 2026-12-17
+
+### Fixed (rest of the Kilo marketplace review)
+
+- Goal check skips `_Templates`/`Templates` folders, finds Mermaid blocks inside callouts, reads quoted aliases with commas, and resolves `source:` and extract links by path or alias like Obsidian does.
+- Diagram check sees the diagram type behind a Mermaid frontmatter block.
+- Resume is offered for an unfinished vault: `.vault-progress.md` is checked before Incremental.
+- Nothing is removed without asking: `.pptx`/`.docx` copies and duplicate PDFs in the vault are removed only after the user says yes; originals are never touched.
+- Bridge template has a diagram and an example, so it passes the vault's own checks; relation labels read "Broader concept" / "Narrower variants".
+- Chart keywords `xychart-beta` and `sankey-beta` (work in Obsidian's Mermaid 11.13 and newer); quoted paths in shell snippets; block reference syntax `[[Note#^id]]`; one work-vault folder layout; turn budget no longer assumes Claude Code.
+- New regression test `tests/review-findings-test.sh` runs the skill's own templates through the goal check.
+
 ## [0.6.23] - 2026-12-17
 
 ### Fixed

@@ -121,7 +121,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
    **Diagram and chart standard: Pele.** Every diagram and chart is a ```` ```mermaid ```` block that parses with [Pele](https://pele.run), the Mermaid renderer built for Obsidian (Mermaid 12.1 syntax, themed SVG). Rules:
    - **Visuals are a MUST, not optional.** Every concept note and every lecture note contains at least one visual: a Pele-valid Mermaid diagram or chart, an image extracted from the source slides/PDFs, or an openly licensed web image (downloaded into `Assets/`, caption with source and licence). Prefer the real slide when one shows the concept; never hand-draw images or invent data. In lecture notes each slide image sits inline, directly under the paragraph it illustrates, with a one-line caption; never a "slide gallery" block. The goal check `scripts/check_vault.py` fails (`missing_visual`) on any concept or lecture note without one.
-   - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart` (bar/line), `pie`, `quadrantChart`, `sankey`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
+   - **Charts are Mermaid too, not images.** Numbers from the material go into `xychart-beta` (bar/line), `pie`, `quadrantChart`, `sankey-beta`, `radar-beta` or `treemap-beta`; dates into `timeline` or `gantt`. A PNG chart is only for a figure extracted from the source slides.
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `agentflow-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
    - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through the `--pele-*` CSS variables.
    - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks (links are fine).
@@ -229,7 +229,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    `references/goal-checks.md` is empty) and every source has its lecture, lab or paper note.* The run is not finished until the goal is met.
 
    (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`)
-   **The goal check** is `python3 <SKILL_DIR>/scripts/check_vault.py <vault>` (add `--json`
+   **The goal check** is `python3 "<SKILL_DIR>/scripts/check_vault.py" "<vault>"` (add `--json`
    for a list you can split into fix briefs). It needs only Python's standard library and
    runs in every host with code execution, so it costs nothing extra. It reports coverage
    (named items in `.vaultcraft/extract/*.md` without a note), broken links, orphans, concept
@@ -435,7 +435,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
 1. **What kind of vault is this?** - pick one. This is the most load-bearing answer; everything below adapts to it:
    - **`studies`** - academic course notes, exam prep. (Default if user mentions a course / exam / lecture.) Folder structure: `Lectures/`, `Concepts/`, `Labs/`, `Examples/`. Generates exam questions, `Tables.md`, oral-exam pitches.
-   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure: `Topics/`, `Concepts/`, `Playbooks/`, `Decisions/`, `People/` (orgs and stakeholders), `Meetings/`. No exam questions; Tables.md becomes a "decision matrix" instead. Tone: professional but plain.
+   - **`work`** - professional knowledge base for a job, project, or domain. Folder structure (canonical, see the work layout in `references/phase-2-3-extract.md`): `00 - Dashboard.md`, `Projects/`, `Meetings/`, `Stakeholders/` (`People/`, `Companies/`), `Decisions/`, `Concepts/`, `Documents/`, `Assets/`. No exam questions; Tables.md becomes a "decision matrix" instead. Tone: professional but plain.
    - **`personal`** - hobbies, life skills, curiosity-driven learning. Folder structure: `Topics/`, `Concepts/`, `Practice/` (skill drills), `Inspiration/`, `Journal/`. No exam questions; ELI5 default explanation style; flashcards optional.
    - **`research`** - paper / literature notes for academic or industry research. Folder structure: `Papers/`, `Concepts/`, `Methods/`, `Hypotheses/`, `Data/`, `Bibliography/`. Heavy on citations, BibTeX-compatible frontmatter. No exam questions; instead "open questions" sections.
    - **`reference`** - technical documentation reference, internal API docs, runbook collection. Folder structure: `Topics/`, `Concepts/`, `Procedures/`, `Troubleshooting/`. Heavy on copy-pasteable code, terse, no analogies needed.
@@ -498,10 +498,10 @@ Wait for confirmation before Phase 2.
 
 ## Phase 1.5 - Budget Plan & Progress File
 
-Before Phase 2, do a rough budget estimate and initialize progress tracking. You have `maxTurns=150` turns per run; each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
+Before Phase 2, do a rough budget estimate and initialize progress tracking. If your host caps tool turns per run (the Claude Code agent has `maxTurns=150`; use your own host's limit, or skip the budget when there is none): each concept note costs ~1 Read + 1 Write = 2 uses, each lecture ~3 uses (read slides + verify concepts + write), each lab ~2 uses.
 
 ```text
-budget_total = 150  (maxTurns per run)
+budget_total = <turn cap>  (150 for the Claude Code agent)
 reserved_for_audit = 10
 budget_work = 140
 ```
@@ -580,10 +580,10 @@ which pdfimages || echo "poppler missing: ask the user before running brew insta
 
 # 2. Extract all embedded images from the PDF
 # -png: output as PNG, -p: prefix filenames with page number
-pdfimages -png -p "<source.pdf>" <vault>/.vaultcraft/tmp/fig-extract
+pdfimages -png -p "<source.pdf>" "<vault>/.vaultcraft/tmp/fig-extract"
 
 # 3. Inspect what was extracted (reject very small images - likely icons/bullets)
-ls -lh <vault>/.vaultcraft/tmp/fig-extract-*.png | awk '$5 > 20k'
+find "<vault>/.vaultcraft/tmp" -name 'fig-extract-*.png' -size +20k
 ```
 
 After extraction:
@@ -1040,8 +1040,8 @@ flowchart LR
 
 ## Relations
 
-- Specialization of: [[<more-general-concept>]]
-- Generalization: [[<broader-concept>]]
+- Broader concept: [[<more-general-concept>]]
+- Narrower variants: [[<more-specific-concept>]]
 - Contrast: [[<similar-but-different>]]
 - Applied in: [[<lab-or-lecture>]]
 
@@ -1064,7 +1064,7 @@ When to AVOID <Name>?::<condition>
 **Rules:**
 
 - Fill every applicable section - if a section genuinely does not apply, delete it (don't leave "TODO" or "N/A").
-- Mermaid diagrams for: workflows, state machines, hierarchies, data flows, decision trees. Keep ≤ 12 nodes. Numbers become a Mermaid chart (`xychart`, `pie`, `quadrantChart`), never a hand-made image. Follow the Pele diagram standard in the principles.
+- Mermaid diagrams for: workflows, state machines, hierarchies, data flows, decision trees. Keep ≤ 12 nodes. Numbers become a Mermaid chart (`xychart-beta`, `pie`, `quadrantChart`), never a hand-made image. Follow the Pele diagram standard in the principles.
 - Python examples must be runnable as-is (include imports, use small illustrative data).
 - Flashcards use `::` (inline) - compatible with `obsidian-spaced-repetition`.
 - Frontmatter fields: `tags` (single classifier), `aliases`, `source`, `status` (`new` | `review` | `mastered`), `difficulty` (1–5), `created`, `exam-likely` (bool).
@@ -1610,7 +1610,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir <vault>/<Course>/Slides/ <input.pptx>
+soffice --headless --convert-to pdf --outdir "<vault>/<Course>/Slides/" "<input.pptx>"
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -1621,7 +1621,7 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 2. Identify lecture-to-file mapping by content peek (`pdftotext "$f" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
 3. Create `<vault>/<Course>/Slides/` directory if missing.
 4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
-5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. Delete the source pptx/docx from the vault after a successful conversion (the PDF carries identical content; keeping both wastes 100–500 MB across a course).
+5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
 6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
 
    ```markdown
@@ -1656,12 +1656,14 @@ def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] 
     note_path.write_text(txt[:insert_at] + callout + txt[insert_at:], encoding='utf-8')
     return True
 
-# Walk lectures and embed matching slides
-for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
+# Walk lectures and embed matching slides. Set these two for the vault you are building.
+VAULT = Path("<vault>")
+COURSE = "<Course>"
+for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
     m = re.match(r'L(\d+)', note.stem)
     if not m: continue
     n = int(m.group(1))
-    slide = VAULT / "ML" / "Slides" / f"L{n:02d}_slides.pdf"
+    slide = VAULT / COURSE / "Slides" / f"L{n:02d}_slides.pdf"
     if slide.exists():
         insert_slide_callout(note, slide.name)
 ```
@@ -1683,8 +1685,8 @@ for note in sorted((VAULT / "ML" / "Lectures").glob("*.md")):
 **File naming hygiene after the import:**
 
 - Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (`pdftotext "$f" - | head -10` reveals title/author).
-- Delete duplicate PDFs (compare with `md5 -q`).
-- After conversion, delete `.pptx` / `.docx` sources from `<vault>/<Course>/Slides/` — the PDF replaces them, embeds work, and you save 50–80% disk space.
+- Duplicate PDFs inside the vault (same `md5 -q`): list them and ask the user before removing the extra copies.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -1742,7 +1744,7 @@ Before declaring done:
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks; ≥ 2 flashcards only when the user turned flashcards on at intake.
-- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>` must print `DONE` (exit 0). It needs Node, npm and the `pele` package, and never installs anything itself: if `pele` is missing it exits 3 and prints the `npm install` command. Ask the user, run that command only on a yes, then rerun the check; on a no, check the diagrams by hand. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+- Verify every diagram with Pele: `node "<skill-dir>/scripts/check_diagrams.mjs" "<vault>"` must print `DONE` (exit 0). It needs Node, npm and the `pele` package, and never installs anything itself: if `pele` is missing it exits 3 and prints the `npm install` command. Ask the user, run that command only on a yes, then rerun the check; on a no, check the diagrams by hand. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 - If Canvas exists: verify it's valid JSON and references real note paths.
 - Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
 
@@ -1901,7 +1903,7 @@ These are edge cases that burned prior runs - be aware:
 
 9. **Status field values** must be strings Obsidian can filter. Use bare words: `new`, `review`, `mastered`. If including spaces: `"in review"` (quoted). Do not mix languages in the same vault's status values.
 
-10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
+10. **Heading-level wikilinks.** `[[Note#Heading]]` jumps to a specific heading; block refs use `[[Note#^block-id]]`. Only use these when the target note is long and you want to jump to a specific section - for atomic notes, prefer simple `[[Note]]`.
 
 ## Research Best Practices (for Web Supplements)
 
@@ -1956,7 +1958,7 @@ done only when every check below reports nothing. Work through the notes in batc
 `.vaultcraft/goal-check.md` in the vault (one heading per check, one line per finding), fix them, and run the checks again
 until every list is empty.
 
-Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Navigation notes never count as orphans:
+Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`, `_Templates`, `Templates` (any letter case). Navigation notes never count as orphans:
 `00 - Start here`, `00 - Dashboard`, `README_plugins`, `01 - Course map`, `Tables` (any letter case). Files whose
 name starts with a dot, such as `.vault-progress.md`, are build state, not notes.
 

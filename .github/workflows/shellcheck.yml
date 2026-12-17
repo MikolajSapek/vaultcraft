@@ -51,3 +51,6 @@ jobs:
 
       - name: Diagram check regression test (Pele)
         run: ./tests/check-diagrams-test.sh
+
+      - name: Marketplace review findings regression test
+        run: ./tests/review-findings-test.sh

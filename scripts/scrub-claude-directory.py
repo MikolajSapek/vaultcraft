@@ -93,7 +93,7 @@ CUTS = [
     (REF + "phase-2-3-extract.md", "- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.",
      "", "- **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already on the machine, then Read the resulting PDF."),
     (REF + "phase-2-3-extract.md", "Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.", "", "Create the scratch folder before using it."),
-    (REF + "phase-2-3-extract.md", "```bash\n# 1. Check if poppler is installed (provides pdfimages)", "awk '$5 > 20k'\n```\n",
+    (REF + "phase-2-3-extract.md", "```bash\n# 1. Check if poppler is installed (provides pdfimages)", "-size +20k\n```\n",
      "1. Check that a PDF image extraction tool is available. If none is, ask the user before adding one.\n"
      "2. Extract every embedded image from the PDF as PNG into `<vault>/.vaultcraft/tmp/`, with the page number in each file name.\n"
      "3. Reject very small images (under about 20 KB): they are usually icons or bullets.\n"),
@@ -123,7 +123,7 @@ CUTS = [
      "`Course slides (auto-embedded)` marker yet, insert the callout right after the frontmatter (or at the top when\n"
      "there is none), followed by one `**Bonus**` line per bonus file.\n"),
     (REF + "phase-6-9-finish.md", "rename PDFs by content (`pdftotext \"$f\" - | head -10` reveals title/author).", "", "rename PDFs by content (the first page shows title and author)."),
-    (REF + "phase-6-9-finish.md", "- Verify every diagram with Pele: `node <skill-dir>/scripts/check_diagrams.mjs <vault>`", "references/goal-checks.md`).\n",
+    (REF + "phase-6-9-finish.md", "- Verify every diagram with Pele: `node \"<skill-dir>/scripts/check_diagrams.mjs\" \"<vault>\"`", "references/goal-checks.md`).\n",
      "- Verify every diagram by hand with `references/goal-checks.md`.\n"),
     (REF + "phase-6-9-finish.md", "- Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):\n\n  ```python",
      "if m.strip() not in existing: broken.append((f, m.strip()))\n  ```\n",
@@ -169,15 +169,15 @@ CUTS = [
     (REF + "operations.md", "and never rely on an earlier `cd`: if a `cd` fails, relative writes land in the home folder.", "",
      "and never rely on relative paths: they can land in the home folder."),
     (REF + "operations.md", "If renaming externally (Bash `mv`), run a find-replace", "", "If renaming outside Obsidian, run a find-replace"),
-    (REF + "phase-0-1-intake.md", "You have `maxTurns=150` turns per run;", "", "Assume about 150 tool uses per run;"),
+    (REF + "phase-0-1-intake.md", "If your host caps tool turns per run (the Claude Code agent has `maxTurns=150`; use your own host's limit, or skip the budget when there is none):", "", "Assume about 150 tool uses per run:"),
+    (REF + "phase-0-1-intake.md", "budget_total = <turn cap>  (150 for the Claude Code agent)", "", "budget_total = 150  (tool uses per run)"),
     (REF + "phase-0-1-intake.md", "what should the agent call this in titles", "", "what should vaultcraft call this in titles"),
     (REF + "phase-0-1-intake.md", "   The agent picks the chosen styles' callouts", "", "   vaultcraft picks the chosen styles' callouts"),
     (REF + "phase-0-1-intake.md", "user types language name; agent uses it for prose", "", "user types language name; vaultcraft uses it for prose"),
     (REF + "phase-0-1-intake.md", "the user can paste into a new agent invocation.", "", "the user can paste into a new conversation."),
-    (REF + "phase-6-9-finish.md", "- Delete duplicate PDFs (compare with `md5 -q`).", "", "- Delete duplicate PDFs (compare file checksums)."),
+    (REF + "phase-6-9-finish.md", "- Duplicate PDFs inside the vault (same `md5 -q`): list them", "", "- Duplicate PDFs inside the vault (same file checksum): list them"),
     (REF + "phase-6-9-finish.md", "Always copy first (`cp`), never move (`mv`)", "", "Always copy first, never move"),
     (REF + "phase-2-3-extract.md", "never in `/tmp` or anywhere else outside the vault.", "", "never in a system temp folder or anywhere else outside the vault."),
-    (REF + "phase-0-1-intake.md", "budget_total = 150  (maxTurns per run)", "", "budget_total = 150  (tool uses per run)"),
 ]
 
 P01 = REF + "phase-0-1-intake.md"
@@ -250,7 +250,7 @@ CUTS += [
 
 # (file, old, new, count): exact text that must occur exactly `count` times after CUTS.
 SUBS = [
-    (SKILL, "glob it:", "look inside it:", 1),
+    (SKILL, "glob it and check in this order:", "look inside it and check in this order:", 1),
     (SKILL, "(file paths, folder paths, URLs, or files attached to this chat)", "(file paths, folder paths, or files attached to this chat)", 1),
     (SKILL, "| `WebSearch` / `WebFetch` | Use your host's web tool. If there is none, skip web supplements and mark gaps with",
      "| A search tool for outside sources | Use the one your host offers. If there is none, skip outside supplements and mark gaps with", 1),

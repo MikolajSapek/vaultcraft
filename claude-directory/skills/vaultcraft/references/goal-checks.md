@@ -5,7 +5,7 @@ done only when every check below reports nothing. Work through the notes in batc
 `.vaultcraft/goal-check` in the vault (one heading per check, one line per finding), fix them, and run the checks again
 until every list is empty.
 
-Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`. Navigation notes never count as orphans:
+Skip these folders everywhere: `.obsidian`, `.vaultcraft`, `.trash`, `.git`, `_Templates`, `Templates` (any letter case). Navigation notes never count as orphans:
 `00 - Start here`, `00 - Dashboard`, `01 - Course map`, `Tables` (any letter case). Files whose
 name starts with a dot, such as `.vault-progress`, are build state, not notes.
 

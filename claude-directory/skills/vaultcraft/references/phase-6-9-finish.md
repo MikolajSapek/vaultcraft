@@ -16,7 +16,7 @@ ask the user before adding one.
 2. Identify lecture-to-file mapping by content peek (read the first page of each file). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
 3. Create `<vault>/<Course>/Slides/` directory if missing.
 4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
-5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. Delete the source pptx/docx from the vault after a successful conversion (the PDF carries identical content; keeping both wastes 100–500 MB across a course).
+5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
 6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
 
    [begin markdown block]
@@ -50,8 +50,8 @@ there is none), followed by one `**Bonus**` line per bonus file.
 **File naming hygiene after the import:**
 
 - Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (the first page shows title and author).
-- Delete duplicate PDFs (compare file checksums).
-- After conversion, delete `.pptx` / `.docx` sources from `<vault>/<Course>/Slides/` — the PDF replaces them, embeds work, and you save 50–80% disk space.
+- Duplicate PDFs inside the vault (same file checksum): list them and ask the user before removing the extra copies.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
