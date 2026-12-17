@@ -110,6 +110,7 @@ Existing notes are never rewritten: new material lands in `## Update from [[sour
 | ChatGPT and Codex | [Open vaultcraft in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ad2d875b8648191b6e43ed5675b2c0b), or search **vaultcraft** in the **Plugins** tab. Codex CLI: `/plugins` |
 | Claude (directory) | [Claude plugin directory](https://claude.ai/customize/plugins/id/1b21e2c1-5e6b-4133-84c1-3a3f1b9ff551%40anthropic-plugin-directory?via=directory) |
 | Claude Code, Codex CLI | Commands below, straight from this repository |
+| Google Antigravity, OpenCode, Gemini CLI, Qwen Code, Amp, Goose, Kilo Code, Warp and other agents that read skills | `npx skills add MikolajSapek/vaultcraft` (picks up the agents on your machine; add `-a antigravity` for Antigravity only). Installs the skill without the Claude helper agents: the build runs in the main conversation, as in Codex |
 | Obsidian desktop plugin | **Settings > Community plugins > Browse**, search **vaultcraft** ([plugin page](https://community.obsidian.md/plugins/vaultcraft), [source](https://github.com/MikolajSapek/obsidian-vaultcraft)). Runs on Claude Code, Codex or your own API key |
 
 ```text

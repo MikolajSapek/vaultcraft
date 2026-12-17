@@ -13,8 +13,9 @@ v_claude="$(json .claude-plugin/plugin.json 'd["version"]')"
 v_market="$(json .claude-plugin/marketplace.json 'd["plugins"][0]["version"]')"
 v_codex="$(json .codex-plugin/plugin.json 'd["version"]')"
 v_cursor="$(json .cursor-plugin/plugin.json 'd["version"]')"
-[ "${v_claude}" = "${v_market}" ] && [ "${v_claude}" = "${v_codex}" ] && [ "${v_claude}" = "${v_cursor}" ] \
-  || fail "versions differ: claude ${v_claude}, marketplace ${v_market}, codex ${v_codex}, cursor ${v_cursor}"
+v_agent="$(json plugin.json 'd["version"]')"
+[ "${v_claude}" = "${v_market}" ] && [ "${v_claude}" = "${v_codex}" ] && [ "${v_claude}" = "${v_cursor}" ] && [ "${v_claude}" = "${v_agent}" ] \
+  || fail "versions differ: claude ${v_claude}, marketplace ${v_market}, codex ${v_codex}, cursor ${v_cursor}, agent-plugins ${v_agent}"
 [ -f "$(json .cursor-plugin/plugin.json 'd["logo"]')" ] || fail "cursor logo missing"
 grep -q "^## \[${v_claude}\]" CHANGELOG.md || fail "CHANGELOG has no entry for ${v_claude}"
 
