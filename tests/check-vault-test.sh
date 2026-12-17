@@ -93,4 +93,17 @@ out="$(python3 "${CHECK}" "${V}" --json || true)"
 [ "$(get extract_without_note)" = '["L03.md"]' ] || fail "extract without note: $(get extract_without_note)"
 [ "$(get coverage_missing)" = '["Glove (L03.md)"]' ] || fail "bare named items: $(get coverage_missing)"
 
+# Kilo review 2026-12-17: the resume file and the work-vault dashboard are not orphans,
+# and a lecture tagged `lecture` outside Lectures/ needs a visual like any lecture.
+printf '# progress\nlast_completed_phase: 4\n' > "${V}/.vault-progress.md"
+printf '# Dashboard\n' > "${V}/00 - Dashboard.md"
+printf -- '---\ntags: [lecture]\n---\n# Week 3\n[[TF-IDF]] [[Bag of Words]]\n' > "${V}/Week 3.md"
+printf -- '---\ntags:\n  - lecture\n---\n# Week 4\n[[TF-IDF]] [[Week 3]]\n' > "${V}/Week 4.md"
+printf '[[Week 4]]\n' >> "${V}/Concepts/TF-IDF.md"
+out="$(python3 "${CHECK}" "${V}" --json || true)"
+orph="$(get orphan_notes)"
+case "${orph}" in *vault-progress*|*Dashboard*) fail "resume file or dashboard reported as orphan: ${orph}" ;; esac
+case "$(get missing_visual)" in *"Week 3"*) ;; *) fail "tagged lecture without visual not found: $(get missing_visual)" ;; esac
+case "$(get missing_visual)" in *"Week 4"*) ;; *) fail "block-list tagged lecture without visual not found: $(get missing_visual)" ;; esac
+
 echo "check_vault.py: all checks passed"

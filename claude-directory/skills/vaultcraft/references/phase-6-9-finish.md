@@ -108,7 +108,7 @@ Before declaring done:
 
 - **Depth check (CRITICAL)** - for each lecture, re-read slides and verify: "Did I create a note for every named technique, variant, algorithm, metric, or method? If a slide lists {A, B, C, D}, do I have notes for A, B, C, and D?" If a named sub-technique is only in prose inside another note, extract it.
 - Scan for orphan notes (0 backlinks) - add wikilinks from a natural parent to connect them. Exclude MOC and README from this check.
-- Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks, ≥ 2 flashcards.
+- Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks; ≥ 2 flashcards only when the user turned flashcards on at intake.
 - Verify every diagram by hand with `references/goal-checks`.
 - If Canvas exists: verify it's valid JSON and references real note paths.
 - Broken-reference audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.
@@ -130,7 +130,7 @@ Quality report — <vault name>
 Total notes:          N
 Missing definition:   N  (list first 5 filenames)
 Missing example:      N
-Missing flashcards:   N  (studies vaults only)
+Missing flashcards:   N  (only when flashcards are on)
 Missing wikilinks:    N  (notes with 0 outbound references)
 Status breakdown:     new: N · review: N · mastered: N
 Difficulty dist:      1: N · 2: N · 3: N · 4: N · 5: N

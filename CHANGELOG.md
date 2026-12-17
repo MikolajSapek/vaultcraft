@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.22] - 2026-12-17
+
+### Added
+
+- Google Antigravity plugin build in `antigravity/` (`agy plugin install https://github.com/MikolajSapek/vaultcraft/tree/main/antigravity`), and `npx skills add MikolajSapek/vaultcraft` for agents that read skills.
+
+### Fixed
+
+- Goal check: notes tagged `lecture` outside `Lectures/` are now recognised as lectures (the tag pattern held invisible control characters and never matched; block-list tags count too).
+- Goal check: `.vault-progress.md` and other dot files are build state, not notes, and `00 - Dashboard` counts as a navigation note, so neither is reported as an orphan.
+- Phase 9 asks for flashcards only when the user turned them on at intake.
+
 ## [0.6.21] - 2026-12-17
 
 ### Changed
