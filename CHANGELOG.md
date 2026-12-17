@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.23] - 2026-12-17
+
+### Fixed
+
+- The concept note template has a Diagram section, so a note built from it passes the visual goal check.
+- Frontmatter examples quote their wikilinks (`source: "[[L01 - Intro]]"`); unquoted, YAML reads them as nested lists and Obsidian shows no link.
+
 ## [0.6.22] - 2026-12-17
 
 ### Added

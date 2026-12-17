@@ -106,4 +106,14 @@ case "${orph}" in *vault-progress*|*Dashboard*) fail "resume file or dashboard r
 case "$(get missing_visual)" in *"Week 3"*) ;; *) fail "tagged lecture without visual not found: $(get missing_visual)" ;; esac
 case "$(get missing_visual)" in *"Week 4"*) ;; *) fail "block-list tagged lecture without visual not found: $(get missing_visual)" ;; esac
 
+# A concept note copied from the template already passes the visual check.
+cp "skills/vaultcraft/templates/concept.md" "${V}/Concepts/From Template.md"
+out="$(python3 "${CHECK}" "${V}" --json || true)"
+case "$(get missing_visual)" in *"From Template"*) fail "concept template has no visual" ;; esac
+
+# Frontmatter wikilinks in the references are quoted, or YAML reads them as nested lists.
+if grep -nE '^[a-z_-]+: \[\[' skills/vaultcraft/references/*.md skills/vaultcraft/templates/*.md; then
+  fail "unquoted [[link]] in a frontmatter example"
+fi
+
 echo "check_vault.py: all checks passed"
