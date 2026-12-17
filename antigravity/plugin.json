@@ -1,0 +1,20 @@
+{
+  "name": "vaultcraft",
+  "displayName": "vaultcraft",
+  "version": "0.6.21",
+  "description": "Turns lecture slides, labs, meeting notes and papers into a linked Obsidian study vault.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Mikołaj Sapek"
+  },
+  "homepage": "https://github.com/MikolajSapek/vaultcraft",
+  "repository": "https://github.com/MikolajSapek/vaultcraft",
+  "license": "Apache-2.0",
+  "keywords": [
+    "obsidian",
+    "study",
+    "notes",
+    "knowledge-vault",
+    "education"
+  ]
+}

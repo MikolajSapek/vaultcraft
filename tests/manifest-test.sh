@@ -107,6 +107,9 @@ echo "manifests: all checks passed (version ${v_claude})"
 tmp_dir="$(mktemp -d)"; trap 'rm -rf "${tmp_dir}"' EXIT
 bash scripts/build-claude-directory.sh "${tmp_dir}/cd"
 diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ is stale: run scripts/build-claude-directory.sh"
+bash scripts/build-antigravity.sh "${tmp_dir}/ag"
+diff -r "${tmp_dir}/ag" antigravity >/dev/null || fail "antigravity/ is stale: run scripts/build-antigravity.sh"
+[ ! -e antigravity/agents ] || fail "antigravity/ must not ship the Claude agents (agy plugin validate refuses them)"
 while IFS= read -r f; do
   case "${f}" in
     */LICENSE|*/NOTICE) ;;
