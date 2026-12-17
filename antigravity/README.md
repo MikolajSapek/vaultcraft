@@ -9,4 +9,4 @@ in the main conversation.
 Install: `agy plugin install https://github.com/MikolajSapek/vaultcraft/tree/main/antigravity`
 
 Then ask "Build an Obsidian study vault from these lecture slides". Documentation, privacy and support:
-https://github.com/MikolajSapek/vaultcraft
+<https://github.com/MikolajSapek/vaultcraft>
