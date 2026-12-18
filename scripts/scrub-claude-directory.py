@@ -258,7 +258,6 @@ SUBS = [
     (SKILL, "pick the unzipped folder", "pick the extracted folder", 1),
     (SKILL, "using the zip they upload back", "using the zip they send back", 1),
 
-    (P01, "6. Input sources? (file paths, folder paths, URLs)", "6. Input sources? (file paths, folder paths)", 1),
     (P01, "(LibreOffice not installed → chip: `Install hint` /", "(LibreOffice missing → chip: `Setup hint` /", 1),
     (P01, ".md, web URLs, or pasted text.", ".md, or pasted text.", 1),
     (P01, "- session1.pdf: sha256:abc123...\n- session2.pptx: sha256:def456...\n- (generate via: `shasum -a 256 <file>` on macOS / `sha256sum` on Linux)\n",

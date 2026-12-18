@@ -139,8 +139,8 @@ json="$(python3 "${SKILL}/scripts/check_vault.py" "${P}" --json || true)"
 [ -z "$(gap orphan_notes)" ] || fail "[[B/Topic.md]] resolved to the wrong note: orphans $(gap orphan_notes)"
 [ -n "$(gap coverage_missing)" ] || fail "loose match collapsed distinct names with combining marks"
 
-# Intake options live in SKILL.md (Step 3) and references/phase-0-1-intake.md: they must not drift.
-python3 - "${SKILL}" <<'PY' || fail "intake options differ between SKILL.md and phase-0-1-intake.md"
+# Intake options live only in SKILL.md (Step 3); references/phase-0-1-intake.md must not repeat them.
+python3 - "${SKILL}" <<'PY' || fail "intake options are not in SKILL.md only"
 import sys
 d = sys.argv[1]
 a, b = (open(f"{d}/{f}", encoding="utf-8").read() for f in ("SKILL.md", "references/phase-0-1-intake.md"))
@@ -151,7 +151,8 @@ must = ["studies (Recommended) · work · research · personal",
         "<1 week · 1–4 weeks (Recommended) · 1–3 months · No rush", "weekly · monthly (Recommended) · quarterly · ongoing",
         "ELI5 + Worked example + Historical + Real-world", "Real-world + Counter-example + Worked example + Devil's advocate",
         "Counter-example + Historical + Devil's advocate + Worked example", "ELI5 + Real-world + Historical + Visual metaphor"]
-missing = [(m, f) for m in must for f, t in (("SKILL.md", a), ("phase-0-1-intake.md", b)) if m not in t]
+missing = [(m, "SKILL.md") for m in must if m not in a]
+missing += [(m, "phase-0-1-intake.md repeats it") for m in must if m in b]
 print(*missing, sep="\n", file=sys.stderr)
 sys.exit(1 if missing else 0)
 PY

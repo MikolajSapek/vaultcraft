@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.28] - 2026-12-18
+
+### Changed
+
+- The intake questions and options live only in `SKILL.md` Step 3. `phase-0-1-intake.md` keeps how to ask them and what each answer means, and its Format list now matches Batch A. A test fails if the reference repeats the options.
+
 ## [0.6.27] - 2026-12-18
 
 ### Fixed
