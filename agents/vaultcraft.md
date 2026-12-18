@@ -168,7 +168,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 - **Lecture notes** → `templates/lecture-golden.md` (Golden Template) or `templates/lecture.md` (classic skeleton)
 - **Concept notes** → `templates/concept.md`
 
-   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections, except the optional `## Flashcards` section, which stays out unless flashcards were turned on). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
+   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections, except two optional kinds: the `## Flashcards` section, which stays out unless flashcards were turned on, and the explanation-style sections (ELI5, Real-world and the others), of which only the styles chosen at intake are kept). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
 
 1. **Comparison tables by DEFAULT (not on request)** - `Tables.md` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables.md` only if user explicitly opts out.
 
@@ -355,11 +355,11 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
   cat "$VP/.vault-progress.md" 2>/dev/null
 ```
 
-**Three possible modes:**
+**Three possible modes.** Check them in this order and take the first that matches: RESUME, then INCREMENTAL, then BOOTSTRAP.
 
 | Mode | Trigger | Pipeline |
 |---|---|---|
-| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
+| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet and no `.vault-progress.md` below phase 9 (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
 | **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 3.5 (reconcile with existing notes) → 4/5 (new notes only) → 8 (add new rows to `Tables.md` and the MOC) → 9 (goal check on the whole vault) |
 | **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
@@ -370,7 +370,7 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 - Do NOT rename or delete existing notes.
 - Do NOT overwrite existing content - APPEND new sections or create new notes.
 - DO reconcile (Phase 3.5): every existing note that the new material covers gets an `## Update from [[<new source note>]]` section. Old notes are never left unaware of new sources.
-- The only edits allowed inside existing notes: appended `## Update from` sections, new `aliases` entries in front matter, and new rows or links in `Tables.md`, the MOC and the start note. Everything already written stays word for word.
+- The only edits allowed inside existing notes: appended `## Update from` sections, new `aliases` entries in front matter, new rows or links in `Tables.md`, the MOC and the start note, and the Phase 6 slide callout once the user has approved it for the listed notes. Everything already written stays word for word.
 - Announce explicitly: *"Detected existing vault with N notes. Running INCREMENTAL MODE - preserving all config and existing notes. I will ADD new notes and append update sections to the existing notes the new material covers."*
 
 Announce the detected mode before proceeding to Phase 1.5.
@@ -390,7 +390,7 @@ Announce the detected mode before proceeding to Phase 1.5.
 
 **Batch sequence (always in this order):**
 
-**Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path):**
+**Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path with `last_completed_phase` below 9; a finished vault goes to INCREMENTAL without this question):**
 Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, ask the user how to proceed: offer to start a new vault in a new folder and leave the existing one untouched. Never move or delete the old vault, and quote every path in shell commands. If Inspect, print the progress file then re-ask.
 
 **Batch A - Vault shape (always first, 4 questions, all single-select):**
@@ -947,42 +947,13 @@ find "<vault>" -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > "
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
 
-After Phase 4 completes, do a pre-audit sweep:
+After Phase 4 completes, do a pre-audit sweep with the goal check, which resolves links the way Obsidian does (by path, name or alias, Unicode-normalised, skipping `.obsidian`, `.vaultcraft`, `.trash`, `.git` and template folders, ignoring code):
 
 ```bash
-python3 - "<vault>" <<'PY'
-import os, re, sys
-vault = sys.argv[1]
-existing = set()  # every file name, with and without extension (embeds of PDFs and images count)
-for r,_,fs in os.walk(vault):
-    if '.obsidian' in r: continue
-    for f in fs:
-        existing.update({f.lower(), os.path.splitext(f)[0].lower()})
-aliases = set()
-for r,_,fs in os.walk(vault):
-    if '.obsidian' in r: continue
-    for f in fs:
-        if not f.endswith('.md'): continue
-        with open(os.path.join(r,f), encoding='utf-8') as fh:
-            for line in fh:
-                m = re.match(r'^aliases:\s*\[(.*?)\]', line)
-                if m:
-                    aliases.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
-valid = existing | aliases
-def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
-broken = []
-for r,_,fs in os.walk(vault):
-    if '.obsidian' in r: continue
-    for f in fs:
-        if not f.endswith('.md'): continue
-        with open(os.path.join(r,f), encoding='utf-8') as fh: c = strip_code(fh.read())
-        for m in re.findall(r'\[\[([^\]|#\^]+)', c):
-            tgt = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
-            if tgt.lower() not in valid and os.path.basename(tgt).lower() not in valid: broken.append((f, tgt))
-print(f'Broken: {len(broken)}')
-for b in broken[:20]: print(b)
-PY
+python3 "<skill-dir>/scripts/check_vault.py" "<vault>"
 ```
+
+Its `broken_links` list is the pre-audit. Without the script, apply the same rules by hand from `references/goal-checks.md`.
 
 Fix every hit before moving to Phase 5. This catches filename drift (plural/singular, L0X prefix) at write time, not post-delivery.
 
@@ -1616,7 +1587,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir "<vault>/Assets/" "<input.pptx>"
+soffice --headless --convert-to pdf --outdir "<assets>" "<input.pptx>"  # <assets>: the folder from step 3
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -1625,8 +1596,8 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 
 1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders).
 2. Identify lecture-to-file mapping by content peek, for each source file `$f` (`pdftotext "$f" - | head -10` or `unzip -p "$f" 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
-3. Create `<vault>/Assets/` if missing (in a multi-course vault, `<vault>/<Course>/Assets/`, as in the folder tree in `phase-2-3-extract.md`).
-4. Copy each file with a stable normalized name: `COURSE-L01_slides.pdf`, `COURSE-L02_slides.pdf`, ..., `COURSE-S00_slides.pdf` (use S## when the course calls them sessions), where `COURSE` is the course code, the same one used in the lecture note. For Examples / problem sets: `<vault>/Assets/COURSE-PS01_solutions.pdf`. All slide files sit flat in `Assets/`; the `COURSE-` prefix keeps names unique across courses. In INCREMENTAL or RESUME mode on a vault that already keeps slides elsewhere (for example `<Course>/Slides/L01_slides.pdf`), keep that folder and naming; the `Assets/COURSE-` layout is for new vaults only.
+3. Create the assets folder `<assets>` if missing: `<vault>/Assets/` in a single-course vault, `<vault>/<Course>/Assets/` in a multi-course vault, as in the folder tree in `phase-2-3-extract.md`.
+4. Copy each file with a stable normalized name: `COURSE-L01_slides.pdf`, `COURSE-L02_slides.pdf`, ..., `COURSE-S00_slides.pdf` (use S## when the course calls them sessions), where `COURSE` is the course code, the same one used in the lecture note. For Examples / problem sets: `<assets>/COURSE-PS01_solutions.pdf`. All slide files sit flat in `<assets>`; the `COURSE-` prefix keeps names unique across courses. In INCREMENTAL or RESUME mode on a vault that already keeps slides elsewhere (for example `<Course>/Slides/L01_slides.pdf`), keep that folder and naming; the `Assets/COURSE-` layout is for new vaults only.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
 6. For each lecture note created in this run, insert this callout immediately after the frontmatter closing `---`. In INCREMENTAL or RESUME mode, notes from earlier runs are not rewritten: list the older lecture notes that lack the callout and ask the user before inserting it into them. The insert adds the callout only; it never changes other text.
 
@@ -1667,11 +1638,16 @@ def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] 
 VAULT = Path("<vault>")
 ROOT = VAULT
 COURSE = "<COURSE>"  # course code, as in the slide filenames
+ASSETS = ROOT / "Assets"  # an existing vault that keeps slides elsewhere: point this at that folder
+SLIDE_NAME = "{course}-{kind}{n:02d}_slides.pdf"  # an existing vault: its own pattern, e.g. "{kind}{n:02d}_slides.pdf"
+# Notes this run may edit: the lecture notes created in this run, plus older ones the user approved.
+# None means every lecture note, allowed only in BOOTSTRAP.
+ONLY = None  # e.g. {"L01 - Intro", "L02 - Regression"}
 for note in sorted((ROOT / "Lectures").glob("*.md")):
-    m = re.match(r'L(\d+)', note.stem)
+    if ONLY is not None and note.stem not in ONLY: continue
+    m = re.match(r'([LS])(\d+)', note.stem)  # L## lectures or S## sessions
     if not m: continue
-    n = int(m.group(1))
-    slide = ROOT / "Assets" / f"{COURSE}-L{n:02d}_slides.pdf"
+    slide = ASSETS / SLIDE_NAME.format(course=COURSE, kind=m.group(1), n=int(m.group(2)))
     if slide.exists():
         insert_slide_callout(note, slide.name)
 ```
@@ -1694,7 +1670,7 @@ for note in sorted((ROOT / "Lectures").glob("*.md")):
 
 - Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content, for each PDF `$f` (`pdftotext "$f" - | head -10` reveals title/author).
 - Duplicate PDFs inside the vault (same `md5 -q`): list them and ask the user before removing the extra copies.
-- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/Assets/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<assets>` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -1754,69 +1730,21 @@ Before declaring done:
 - Check every concept note has: definition callout at top, ≥ 1 example, ≥ 2 outbound wikilinks; ≥ 2 flashcards only when the user turned flashcards on at intake.
 - Verify every diagram with Pele: `node "<skill-dir>/scripts/check_diagrams.mjs" "<vault>"` must print `DONE` (exit 0). It needs Node, npm and the `pele` package, and never installs anything itself: if `pele` is missing it exits 3 and prints the `npm install` command. Ask the user, run that command only on a yes, then rerun the check; on a no, check the diagrams by hand. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 - If Canvas exists: verify it's valid JSON and references real note paths.
-- Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
+- Broken-link audit: run the goal check, the single source of truth for link rules:
 
-  ```python
-  import os, re, sys
-  vault = sys.argv[1]  # run as: python3 - "<vault>" <<'PY' ... PY
-  existing = set()     # every file name, with and without extension (embeds of PDFs and images count)
-  for root, _, fs in os.walk(vault):
-      if '.obsidian' in root: continue
-      for f in fs:
-          existing.update({f.lower(), os.path.splitext(f)[0].lower()})
-          if f.endswith('.md'):
-              fm = re.match(r'^---\n(.*?)\n---', open(os.path.join(root, f), encoding='utf-8').read(), re.S)
-              m = fm and re.search(r'^aliases:\s*\[(.*?)\]', fm.group(1), re.M)
-              if m:
-                  existing.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
-  def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
-  broken = []
-  for root, _, fs in os.walk(vault):
-      if '.obsidian' in root: continue
-      for f in fs:
-          if not f.endswith('.md'): continue
-          with open(os.path.join(root, f), encoding='utf-8') as fh: c = strip_code(fh.read())
-          for m in re.findall(r'\[\[([^\]|#\^]+)(?:[|#\^][^\]]*)?\]\]', c):
-              t = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
-              if t.lower() not in existing and os.path.basename(t).lower() not in existing:
-                  broken.append((f, t))
-  print(broken)
+  ```bash
+  python3 "<skill-dir>/scripts/check_vault.py" "<vault>"
   ```
+
+  Its `broken_links` list is the audit. Without the script, apply the rules by hand from `references/goal-checks.md`.
 
   Fix every hit (wrong target → correct; missing but ≥3 refs → stub; missing and <3 refs → plain italic text).
 
 **Bidirectional link audit (studies vaults):**
-Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Run this check:
+Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. The goal check reports every gap in its `lecture_misses_concept` list (a concept is a note with the whole tag `concept` or a nested `concept/...` tag):
 
-```python
-import os, re
-vault = '<path>'
-# Build: concept -> declared source lecture
-concept_sources = {}
-for root, _, fs in os.walk(vault):
-    if '.obsidian' in root: continue
-    for f in fs:
-        if not f.endswith('.md'): continue
-        try:
-            with open(os.path.join(root, f), encoding='utf-8') as fh: txt = fh.read()
-        except (OSError, ValueError):
-            continue
-        fm = re.match(r'^---\n(.*?)\n---', txt, re.DOTALL)
-        if not fm: continue
-        head = fm.group(1)
-        if not re.search(r'^\s*-\s*concept\s*$|^tags:.*\bconcept\b', head, re.M): continue
-        lec = re.search(r'^source:\s*"?\[\[(.+?)\]\]', head, re.M)
-        if lec: concept_sources[f[:-3]] = lec.group(1)
-# Check each lecture's "Concepts introduced" section contains its declared concepts
-for concept, lecture in concept_sources.items():
-    lec_path = os.path.join(vault, 'Lectures', lecture + '.md')  # adjust path as needed
-    if not os.path.exists(lec_path): continue
-    try:
-        with open(lec_path, encoding='utf-8') as fh: lec_txt = fh.read()
-    except (OSError, ValueError):
-        continue
-    if f'[[{concept}]]' not in lec_txt:
-        print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')
+```bash
+python3 "<skill-dir>/scripts/check_vault.py" "<vault>"
 ```
 
 For every gap found: add `[[ConceptName]]` to the lecture's `## Concepts introduced` section.
@@ -1990,7 +1918,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs 
 ## 2. Links
 
 - Read every `[[wikilink]]` and `![[embed]]` outside code spans and code blocks. Cut the part after `|`, `#` or `^`.
-- A link resolves when a note has that file name or alias, or when a file with that name (with or without extension, or that
+- A link resolves when a note has that path from the vault root (`[[A/Foo]]` or `[[A/Foo.md]]`), file name or alias, or when a file with that name (with or without extension, or that
   relative path) exists in the vault.
 - **Broken links:** every link that does not resolve, listed once per note.
 - **Orphan notes:** every note that no other note links to (links from a note to itself do not count), except the
@@ -1998,7 +1926,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs 
 
 ## 3. Concept notes
 
-A concept note has the whole tag `concept` in its `tags` (`concepts` or `concept-drift` do not count). For each one:
+A concept note has the whole tag `concept` or a nested `concept/...` tag in its `tags` (`concepts` or `concept-drift` do not count; a YAML comment after `#` is not a tag). For each one:
 
 - **Definition:** a `> [!definition]` callout must exist and its text (without the `>` markers) must be at most 200 characters.
 - **Example:** a `> [!example]` callout or a heading (level 2 to 4) that contains the word "example".
@@ -2026,7 +1954,7 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 - **Source unlinked:** every lecture, lab or paper note (in a `Lectures` folder, tagged `lecture`, or named by an extract
   file's `note: [[...]]` line) needs a link from at least one note that is not a navigation note.
 - **Extract without note:** every extract file with `## Named items` needs a `note: [[<source note>]]` line under its
-  title. Report each file without one.
+  title, and that note must exist. Report each file without one, and each `<file> -> [[<note>]] (note missing)`.
 - **Stale notes:** for each extract file with a `note: [[<source note>]]` line, every note that matches one of its
   `## Named items` (file name or alias) must link to that source note, for example through its `## Update from` section.
   Report `<note> -> <source note>`.

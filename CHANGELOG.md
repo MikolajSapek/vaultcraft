@@ -10,6 +10,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.26] - 2026-12-18
+
+### Changed
+
+- The pre-audit, broken-link and backlink audits run the goal check (`check_vault.py`) instead of hand-written snippets that had drifted from it.
+- The slide embedding script edits only the notes it is given (`ONLY`): notes made in this run, plus older notes the user approved. It handles `S##` sessions and an existing vault's own slide folder and naming.
+
+### Fixed
+
+- Goal check: a YAML comment after `tags:` is not a tag; `[[A/Foo.md]]` resolves by path; loose name matching keeps combining marks, so distinct names in scripts such as Devanagari stay distinct.
+- Mode detection order is RESUME, then INCREMENTAL, then BOOTSTRAP; the Resume question appears only for an unfinished run.
+- Duplicate `course:` key removed from the golden lecture template.
+- Multi-course vaults use `<Course>/Assets/` everywhere; the approved slide callout is on the INCREMENTAL edit whitelist; explanation-style sections not chosen at intake may be left out of templates.
+- A test keeps the intake options in `SKILL.md` and `phase-0-1-intake.md` the same.
+
 ## [0.6.25] - 2026-12-18
 
 ### Changed

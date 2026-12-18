@@ -44,10 +44,8 @@ Create the scratch folder first if it does not exist. List the names of all exis
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
 
-After Phase 4 completes, do a pre-audit sweep:
-
-Collect every note name plus every alias from the notes' `aliases:` frontmatter. Then, ignoring text inside code
-blocks, list every wikilink whose target is in neither set, with the file it appears in.
+After Phase 4 completes, do a pre-audit sweep with the reference rules in `references/goal-checks`: list every wikilink whose target matches no
+note by path, name or alias, ignoring code.
 
 Fix every hit before moving to Phase 5. This catches filename drift (plural/singular, L0X prefix) at write time, not post-delivery.
 

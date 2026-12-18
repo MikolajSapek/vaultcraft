@@ -102,9 +102,9 @@ CUTS = [
     (REF + "phase-4-notes.md", "Create the scratch directory first if it does not exist: `mkdir -p \"<vault>/.vaultcraft/tmp/\"`.\n\n```bash\n# Existing notes", "registry.txt\"\n```\n",
      "Create the scratch folder first if it does not exist. List the names of all existing notes (every `.md` file outside\n"
      "`.obsidian/`, without the extension) into `<vault>/.vaultcraft/tmp/registry.txt`.\n"),
-    (REF + "phase-4-notes.md", "```bash\npython3 - \"<vault>\" <<'PY'\nimport os, re", "for b in broken[:20]: print(b)\nPY\n```\n",
-     "Collect every note name plus every alias from the notes' `aliases:` frontmatter. Then, ignoring text inside code\n"
-     "blocks, list every wikilink whose target is in neither set, with the file it appears in.\n"),
+    (REF + "phase-4-notes.md", "do a pre-audit sweep with the goal check, which resolves links", "by hand from `references/goal-checks.md`.\n",
+     "do a pre-audit sweep with the link rules in `references/goal-checks.md`: list every wikilink whose target matches no\n"
+     "note by path, name or alias, ignoring code.\n"),
     (REF + "phase-4-notes.md", "| Website | [company.com](https://company.com) |", "", "| Website | <company website> |"),
 
     # phase-5-lectures.md
@@ -119,18 +119,18 @@ CUTS = [
     (REF + "phase-6-9-finish.md", ", for each source file `$f` (`pdftotext \"$f\" - | head -10` or `unzip -p \"$f\" 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`)", "",
      " (read the first page of each file)"),
     (REF + "phase-6-9-finish.md", "**Reference Python embedding script:**\n\n```python", "        insert_slide_callout(note, slide.name)\n```\n",
-     "**Embedding rule:** for each lecture note `LNN`, if `Assets/COURSE-LNN_slides.pdf` exists and the note has no\n"
+     "**Embedding rule:** for each lecture note `LNN` made in this run (older notes only after the user approves), if `<assets>/COURSE-LNN_slides.pdf` exists and the note has no\n"
      "`Course slides (auto-embedded)` marker yet, insert the callout right after the frontmatter (or at the top when\n"
      "there is none), followed by one `**Bonus**` line per bonus file.\n"),
     (REF + "phase-6-9-finish.md", "rename PDFs by content, for each PDF `$f` (`pdftotext \"$f\" - | head -10` reveals title/author).", "", "rename PDFs by content (the first page shows title and author)."),
     (REF + "phase-6-9-finish.md", "- Verify every diagram with Pele: `node \"<skill-dir>/scripts/check_diagrams.mjs\" \"<vault>\"`", "references/goal-checks.md`).\n",
      "- Verify every diagram by hand with `references/goal-checks.md`.\n"),
-    (REF + "phase-6-9-finish.md", "- Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):\n\n  ```python",
-     "  print(broken)\n  ```\n",
-     "- Broken-link audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.\n"),
-    (REF + "phase-6-9-finish.md", "Run this check:\n\n```python\nimport os, re\n", "print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')\n```\n",
-     "Check: for every concept note, read the lecture named in its `source:` frontmatter and confirm that lecture's\n"
-     "`## Concepts introduced` section links to the concept.\n"),
+    (REF + "phase-6-9-finish.md", "- Broken-link audit: run the goal check, the single source", "by hand from `references/goal-checks.md`.\n",
+     "- Broken-link audit: ignoring text inside code blocks, list every wikilink whose target matches no note by path,\n"
+     "  name or alias (rules in `references/goal-checks.md`).\n"),
+    (REF + "phase-6-9-finish.md", "The goal check reports every gap in its `lecture_misses_concept` list", "```bash\npython3 \"<skill-dir>/scripts/check_vault.py\" \"<vault>\"\n```\n",
+     "Check: for every note with the whole tag `concept` (or a nested `concept/...` tag), read the lecture named in its\n"
+     "`source:` frontmatter and confirm that lecture's `## Concepts introduced` section links to the concept.\n"),
 
     # templates: example code in notes stays, but without dotted calls (the check reads them as addresses)
     ("skills/vaultcraft/templates/concept.md", "import numpy as np\n# concrete example with small data\nX = np.array([[1, 2], [3, 4]])\nprint(X.mean())  # → 2.5\n", "",

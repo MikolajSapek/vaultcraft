@@ -118,6 +118,42 @@ assert cv.is_concept("tags: [\"#concept\"]")
 assert cv.is_concept("tags: [Concept]")
 assert cv.is_concept("tags:\n  - concept/ml\n")
 assert not cv.is_concept("tags: [course/concept-drift, concepts]")
+assert cv.is_concept("tags: [concept] # main topic")
+assert cv.is_concept("tags:  # list below\n  - concept # c\n")
+assert not cv.is_concept("tags:\n  - lecture\n  - #concept\n")
+PY
+
+# Path links with .md, and loose matching keeps combining marks (two Hindi names stay distinct).
+P="$(mktemp -d)"; trap 'rm -rf "${V}" "${P}"' EXIT
+python3 - "${P}" <<'PY'
+import os, sys
+p = sys.argv[1]
+w = lambda rel, text: (os.makedirs(os.path.dirname(os.path.join(p, rel)), exist_ok=True), open(os.path.join(p, rel), "w", encoding="utf-8").write(text))
+w("A/Topic.md", "---\ntags: [concept]\n---\n[[B/Topic.md]]\n")
+w("B/Topic.md", "---\ntags: [concept]\n---\n[[A/Topic.md]] [[\u0915\u0924\u093e\u092c]]\n")
+w(".vaultcraft/extract/x.md", "# x\nnote: [[A/Topic]]\n\n## Named items\n- \u0915\u093f\u0924\u093e\u092c\n")
+w("\u0915\u0924\u093e\u092c.md", "[[A/Topic]]\n")
+PY
+json="$(python3 "${SKILL}/scripts/check_vault.py" "${P}" --json || true)"
+[ -z "$(gap broken_links)" ] || fail "path link with .md reported broken: $(gap broken_links)"
+[ -z "$(gap orphan_notes)" ] || fail "[[B/Topic.md]] resolved to the wrong note: orphans $(gap orphan_notes)"
+[ -n "$(gap coverage_missing)" ] || fail "loose match collapsed distinct names with combining marks"
+
+# Intake options live in SKILL.md (Step 3) and references/phase-0-1-intake.md: they must not drift.
+python3 - "${SKILL}" <<'PY' || fail "intake options differ between SKILL.md and phase-0-1-intake.md"
+import sys
+d = sys.argv[1]
+a, b = (open(f"{d}/{f}", encoding="utf-8").read() for f in ("SKILL.md", "references/phase-0-1-intake.md"))
+must = ["studies (Recommended) · work · research · personal",
+        "Detailed narrative (Recommended) · Study sheet · Golden template · Reference",
+        "standard (Recommended) · lean · thorough", "English (Recommended) · Polish · German · Spanish",
+        "None (Recommended) · Key concepts only · Every concept",
+        "<1 week · 1–4 weeks (Recommended) · 1–3 months · No rush", "weekly · monthly (Recommended) · quarterly · ongoing",
+        "ELI5 + Worked example + Historical + Real-world", "Real-world + Counter-example + Worked example + Devil's advocate",
+        "Counter-example + Historical + Devil's advocate + Worked example", "ELI5 + Real-world + Historical + Visual metaphor"]
+missing = [(m, f) for m in must for f, t in (("SKILL.md", a), ("phase-0-1-intake.md", b)) if m not in t]
+print(*missing, sep="\n", file=sys.stderr)
+sys.exit(1 if missing else 0)
 PY
 
 echo "review-findings-test: OK"
