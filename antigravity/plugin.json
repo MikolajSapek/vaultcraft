@@ -1,7 +1,7 @@
 {
   "name": "vaultcraft",
   "displayName": "vaultcraft",
-  "version": "0.6.24",
+  "version": "0.6.25",
   "description": "Turns lecture slides, labs, meeting notes and papers into a linked Obsidian study vault.",
   "logo": "assets/logo.svg",
   "author": {

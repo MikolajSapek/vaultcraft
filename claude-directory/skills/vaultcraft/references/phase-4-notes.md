@@ -246,7 +246,7 @@ created: <YYYY-MM-DD>
 
 - Competitor of: [[<Other Company>]]
 - Partner with: [[<Partner>]]
-- Covered in: [[Lead Radar — scan #<N>]]
+- Covered in: [[Lead Radar — scan <N>]]
 [end block]
 
 **Decision log note:**
@@ -388,9 +388,9 @@ flowchart LR
 
 | Phase | Status | Owner | Due |
 |-------|--------|-------|-----|
-| Research | ✅ done | [[<Name>]] | <date> |
-| Design | 🔄 in progress | [[<Name>]] | <date> |
-| Build | ⬜ pending | — | <date> |
+| Research | done | [[<Name>]] | <date> |
+| Design | in progress | [[<Name>]] | <date> |
+| Build | pending | — | <date> |
 
 ## Decisions
 

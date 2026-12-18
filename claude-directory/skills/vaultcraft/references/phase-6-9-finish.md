@@ -14,14 +14,14 @@ ask the user before adding one.
 
 1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Documents/`, OneDrive folders).
 2. Identify lecture-to-file mapping by content peek (read the first page of each file). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
-3. Create `<vault>/<Course>/Slides/` directory if missing.
-4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
+3. Create `<vault>/Assets/` if missing (in a multi-course vault, `<vault>/<Course>/Assets/`, as in the folder tree in `phase-2-3-extract`).
+4. Copy each file with a stable normalized name: `COURSE-L01_slides.pdf`, `COURSE-L02_slides.pdf`, ..., `COURSE-S00_slides.pdf` (use S## when the course calls them sessions), where `COURSE` is the course code, the same one used in the lecture note. For Examples / problem sets: `<vault>/Assets/COURSE-PS01_solutions.pdf`. All slide files sit flat in `Assets/`; the `COURSE-` prefix keeps names unique across courses. In INCREMENTAL or RESUME mode on a vault that already keeps slides elsewhere (for example `<Course>/Slides/L01_slides.pdf`), keep that folder and naming; the `Assets/COURSE-` layout is for new vaults only.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
-6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
+6. For each lecture note created in this run, insert this callout immediately after the frontmatter closing `---`. In INCREMENTAL or RESUME mode, notes from earlier runs are not rewritten: list the older lecture notes that lack the callout and ask the user before inserting it into them. The insert adds the callout only; it never changes other text.
 
    [begin markdown block]
    > [!example]+ 🎞️ Course slides (auto-embedded)
-   > ![[L01_slides.pdf]]
+   > ![[COURSE-L01_slides.pdf]]
    [end block]
 
    - The `+` after `[!example]` means expanded by default. Use `-` (collapsed) if the user prefers slides hidden until clicked.
@@ -29,7 +29,7 @@ ask the user before adding one.
 7. If the note already contains the marker `Course slides (auto-embedded)`, skip it (idempotent).
 8. Add `source-file: <original filename>` to the lecture note frontmatter so the original mapping is preserved.
 
-**Embedding rule:** for each lecture note `LNN`, if `Slides/LNN_slides.pdf` exists and the note has no
+**Embedding rule:** for each lecture note `LNN`, if `Assets/COURSE-LNN_slides.pdf` exists and the note has no
 `Course slides (auto-embedded)` marker yet, insert the callout right after the frontmatter (or at the top when
 there is none), followed by one `**Bonus**` line per bonus file.
 
@@ -37,7 +37,7 @@ there is none), followed by one `**Bonus**` line per bonus file.
 
 [begin markdown block]
 > [!example]+ 📄 Solution PDF
-> ![[PS01_solutions.pdf]]
+> ![[COURSE-PS01_solutions.pdf]]
 [end block]
 
 **Same pattern for Readings** — embed full paper PDF in the reading summary note:
@@ -51,7 +51,7 @@ there is none), followed by one `**Bonus**` line per bonus file.
 
 - Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (the first page shows title and author).
 - Duplicate PDFs inside the vault (same file checksum): list them and ask the user before removing the extra copies.
-- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/Assets/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -61,7 +61,7 @@ Always copy first, never move — vault must have an independent copy.
 **Scratch cleanup:** delete `<vault>/.vaultcraft/tmp/` at the end of the run, and leave it out of the zip in a sandbox.
 
 **Audit after embedding:**
-Run the broken-embed check from Phase 9 — `![[L01_slides.pdf]]` should resolve in every lecture note. Slide files become "orphan" in some naive audits because the same filename (`L01_slides.pdf`) exists in multiple courses; a path-aware resolver (Phase 9) avoids that false positive.
+Run the broken-embed check from Phase 9 — `![[COURSE-L01_slides.pdf]]` should resolve in every lecture note. The `COURSE-` prefix keeps slide filenames unique across courses, so a bare filename never collides.
 
 ---
 

@@ -125,13 +125,13 @@ This makes the note read as a coherent lecture, not disconnected Q&A.
 
 **Format (c) - Golden Template (CBS standard, fixed sections):**
 
-Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden` verbatim - keep section order, never drop a section. Differences vs. formats (a)/(b):
+Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden` verbatim - keep section order, never drop a section (except the optional `## Flashcards` section, which stays out unless flashcards were turned on). Differences vs. formats (a)/(b):
 
 [begin markdown block]
 ---
 tags:
   - lecture
-  - course/COURSE_CODE
+course: COURSE_CODE
 aliases:
   - L0X
   - Lecture 0X COURSE_SHORT
@@ -139,7 +139,6 @@ source: COURSE-L0X_slides.pdf
 status: new
 created: YYYY-MM-DD
 exam-likely: true
-course: COURSE_CODE
 topic-area: [primary theme, secondary theme]
 description: "One sentence naming what this lecture establishes and why it matters."
 ---

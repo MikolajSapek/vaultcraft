@@ -70,7 +70,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scri
 
 7. **Respect Obsidian Flavored Markdown** - use wikilinks `[[Note]]`, embeds `![[Note]]`, callouts `> [!definition]`, frontmatter properties, Mermaid fenced blocks. Do not output GitHub-flavored markdown where Obsidian syntax is richer.
 
-8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Use emoji icons sparingly in callout titles only, never in body prose.
+8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Emoji are allowed only in callout titles (sparingly); never use them as icons anywhere else (headings, tables, lists, body prose).
 
 9. **Minimal tags - structure over tags (CRITICAL)** - tags create orphan nodes in the graph view and add noise. Use tags ONLY as folder-level classifiers, one per note:
    - `concept` for `Concepts/`
@@ -86,7 +86,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scri
 
 11. **Filename consistency (CRITICAL)** - every `[[wikilink]]` target must match an existing filename exactly. Common drift patterns to avoid: plural/singular mismatch ("N-gram Language Models" vs "N-gram Language Model"), title variants ("LLMs and Transformers" vs "Large Language Models & Transformers"), topic shortenings ("Text Preprocessing" vs "L02 - Text Preprocessing"). Before writing a wikilink, confirm the target exists or create a stub.
 
-12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard + `status: new`). Better a stub than a broken (grey) graph node.
+12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard only when flashcards are on + `status: new`). Better a stub than a broken (grey) graph node.
 
 13. **Exam questions on every lecture** - every `Lectures/L0X` ends with a `## Potential Exam Questions` section, 8–12 questions across 4 categories: Theory/Definitions, Understanding/Comparison, Application/Worked problem, Critical thinking. Short answer pointers (1–2 lines) with wikilinks.
 
@@ -107,7 +107,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (Python scri
 - **Lecture notes** → `templates/lecture-golden` (Golden Template) or `templates/lecture` (classic skeleton)
 - **Concept notes** → `templates/concept`
 
-   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
+   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections, except the optional `## Flashcards` section, which stays out unless flashcards were turned on). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
 
 1. **Comparison tables by DEFAULT (not on request)** - `Tables` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables` only if user explicitly opts out.
 

@@ -25,7 +25,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*` file needs a n
 
 ## 3. Concept notes
 
-A concept note has `concept` in its `tags`. For each one:
+A concept note has the whole tag `concept` in its `tags` (`concepts` or `concept-drift` do not count). For each one:
 
 - **Definition:** a `> [!definition]` callout must exist and its text (without the `>` markers) must be at most 200 characters.
 - **Example:** a `> [!example]` callout or a heading (level 2 to 4) that contains the word "example".
@@ -59,6 +59,8 @@ For every mermaid block block (also inside callouts, where each line starts with
   Report `<note> -> <source note>`.
 
 ## Report
+
+A vault with no notes is never done. Match note names after Unicode NFC normalisation, so `é` typed two ways is one name.
 
 When every list is empty, write `Goal check: <n> notes - DONE` at the top of `.vaultcraft/goal-check` and give the user the
 final report. Otherwise write `NOT DONE`, the count per check, and keep fixing.

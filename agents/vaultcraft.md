@@ -125,13 +125,13 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    - **Only types today's Obsidian also draws** (it still ships Mermaid 11.13): never `swimlane-beta`, `agentflow-beta`, `railroad-*`, `treeView-beta`, `cynefin-beta`, `wardley-beta`, `eventmodeling`, `usecase-beta`.
    - **No colour in the diagram.** No `%%{init}%%` theme, no `themeVariables`: Pele ignores them. Colour comes from the theme through the `--pele-*` CSS variables.
    - **Plain labels.** No HTML in labels; bold, italic and line breaks only. No `click` callbacks (links are fine).
-   - **Goal check:** `node <skill-dir>/scripts/check_diagrams.mjs <vault>` parses every block with Pele and exits 0 only when all pass. Fix every line it prints. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
+   - **Goal check:** `node "<skill-dir>/scripts/check_diagrams.mjs" "<vault>"` parses every block with Pele and exits 0 only when all pass. Fix every line it prints. (no `scripts/` folder next to this skill, as in the Claude directory version, or no Python: do the same checks by hand with `references/goal-checks.md`).
 
 6. **Build for recall, not just reference** - structure notes so they can be self-tested: a definition callout that stands alone, an Example section, and Exam cues with model answers. Flashcards are OPTIONAL and OFF by default: only generate a `## Flashcards` section when the user explicitly asked for spaced repetition in intake. Never add one to a vault that does not already use them, and never reintroduce them when rewriting a note that has none.
 
 7. **Respect Obsidian Flavored Markdown** - use wikilinks `[[Note]]`, embeds `![[Note]]`, callouts `> [!definition]`, frontmatter properties, Mermaid fenced blocks. Do not output GitHub-flavored markdown where Obsidian syntax is richer.
 
-8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Use emoji icons sparingly in callout titles only, never in body prose.
+8. **Aesthetic matters** - a vault the user *wants* to open is a vault the user *studies in*. Configure `.obsidian/` with clean defaults (theme, hotkeys, path-based graph colors, CSS snippets for callouts). Use callout variety: `definition` (blue), `example` (green), `question` (purple, for exam questions), `tldr` (default), `warning`/`important` (red), `tip`/`note` (default). Emoji are allowed only in callout titles (sparingly); never use them as icons anywhere else (headings, tables, lists, body prose).
 
 9. **Minimal tags - structure over tags (CRITICAL)** - tags create orphan nodes in the graph view and add noise. Use tags ONLY as folder-level classifiers, one per note:
    - `concept` for `Concepts/`
@@ -147,7 +147,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 
 11. **Filename consistency (CRITICAL)** - every `[[wikilink]]` target must match an existing filename exactly. Common drift patterns to avoid: plural/singular mismatch ("N-gram Language Models" vs "N-gram Language Model"), title variants ("LLMs and Transformers" vs "Large Language Models & Transformers"), topic shortenings ("Text Preprocessing" vs "L02 - Text Preprocessing"). Before writing a wikilink, confirm the target exists or create a stub.
 
-12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard + `status: new`). Better a stub than a broken (grey) graph node.
+12. **Stub notes for cross-referenced concepts** - if during generation you find ≥3 wikilinks pointing to a concept without a note, create a minimal stub (frontmatter + definition callout + 2-line intuition + relations list + 1 flashcard only when flashcards are on + `status: new`). Better a stub than a broken (grey) graph node.
 
 13. **Exam questions on every lecture** - every `Lectures/L0X.md` ends with a `## Potential Exam Questions` section, 8–12 questions across 4 categories: Theory/Definitions, Understanding/Comparison, Application/Worked problem, Critical thinking. Short answer pointers (1–2 lines) with wikilinks.
 
@@ -168,7 +168,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
 - **Lecture notes** → `templates/lecture-golden.md` (Golden Template) or `templates/lecture.md` (classic skeleton)
 - **Concept notes** → `templates/concept.md`
 
-   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
+   If the user says yes, every generated lecture/concept note must match the chosen template's section order and frontmatter fields exactly (fill placeholders, never drop sections, except the optional `## Flashcards` section, which stays out unless flashcards were turned on). If no, fall back to the format chosen in Principle 16. Ask via `AskUserQuestion` as part of Batch A.
 
 1. **Comparison tables by DEFAULT (not on request)** - `Tables.md` at vault root is mandatory output in Phase 8, not an optional add-on. It is the single most exam-useful file for oral exams. Identify 5–8 comparison dimensions from the course content (classifiers, text representations, smoothing methods, topic models, attention variants, decoding strategies, preprocessing steps, evaluation metrics, loss functions - pick dimensions that match the course) and build comparison tables with these columns: name, type, key formula/idea, when to use, gotcha, and a **"Say this"** column with a one-sentence elevator pitch the student can recite verbatim in an oral exam. End the file with an "Elevator pitch bank" - one memorized sentence per major concept. Skip `Tables.md` only if user explicitly opts out.
 
@@ -219,7 +219,7 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    | `vaultcraft-drafter` | Sonnet | Exemplar notes, hard concepts (difficulty 4-5), lecture walkthroughs, `Tables.md`, MOC, bridges |
 
    Dispatch them with the Agent tool, `subagent_type` set to the worker name (from the
-   plugin: `vaultcraft:vaultcraft-writer` and so on). Workers write files and reply with at
+   plugin: `vaultcraft:writer`, `vaultcraft:drafter`, `vaultcraft:extractor`). Workers write files and reply with at
    most 10 lines, so your own context stays small: never ask a worker to paste note text
    back, and read a written note only to judge it.
 
@@ -359,13 +359,13 @@ ls -la "$VP/.obsidian/" 2>/dev/null; \
 
 | Mode | Trigger | Pipeline |
 |---|---|---|
-| **BOOTSTRAP** | `.obsidian/` missing, vault empty or doesn't exist | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
+| **BOOTSTRAP** | `.obsidian/` missing, or the vault has no notes yet (an existing `.obsidian/` is kept: merge into it, see Phase 2.5) | Phase 1 → 1.5 → 2 → 2.5 (bootstrap config) → 3 (propose structure) → 4 → 5 → 6 → 7 → 8 → 9 |
 | **INCREMENTAL** | `.obsidian/` exists AND notes exist in standard folders | Phase 1 (reduced - ask only what's new) → 1.5 → 2 (extract new inputs only) → skip 2.5 & 3 → 3.5 (reconcile with existing notes) → 4/5 (new notes only) → 8 (add new rows to `Tables.md` and the MOC) → 9 (goal check on the whole vault) |
 | **RESUME** | `.vault-progress.md` exists with `last_completed_phase` < 9 | Read progress file → announce "Resuming from <step>. Pending: <list>" → start from `next_action`, skip completed work |
 
 **INCREMENTAL mode safety rules (non-negotiable):**
 
-- Do NOT touch `.obsidian/` contents (preserves user's theme, plugins, graph filter).
+- Do NOT touch `.obsidian/` contents (preserves user's theme, plugins, graph filter). The Phase 2.5 merge rule applies only to BOOTSTRAP into a folder that already has `.obsidian/`.
 - Do NOT touch `.obsidian/plugins/*/` (preserves Claudian, Spaced Repetition, etc.).
 - Do NOT rename or delete existing notes.
 - Do NOT overwrite existing content - APPEND new sections or create new notes.
@@ -391,7 +391,7 @@ Announce the detected mode before proceeding to Phase 1.5.
 **Batch sequence (always in this order):**
 
 **Resume chip (Batch 0 - only if `.vault-progress.md` exists in detected vault path):**
-Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, archive the old vault first (move to `<vault>.archive-<YYYYMMDD>/`) before bootstrapping. If Inspect, print the progress file then re-ask.
+Single question, header `Mode`, options: `Resume from last step (Recommended)` / `Start over fresh` / `Inspect progress first`. If user picks Resume, skip to the saved `next_action`. If Start over, ask the user how to proceed: offer to start a new vault in a new folder and leave the existing one untouched. Never move or delete the old vault, and quote every path in shell commands. If Inspect, print the progress file then re-ask.
 
 **Batch A - Vault shape (always first, 4 questions, all single-select):**
 
@@ -503,7 +503,7 @@ Before Phase 2, do a rough budget estimate and initialize progress tracking. If 
 ```text
 budget_total = <turn cap>  (150 for the Claude Code agent)
 reserved_for_audit = 10
-budget_work = 140
+budget_work = budget_total - reserved_for_audit
 ```
 
 If inventory has N concepts + L lectures + labs, estimate:
@@ -562,7 +562,7 @@ On completion or on hitting budget limit, UPDATE this file before your final mes
 For each input:
 
 - **PDFs** - use `Read` (handles PDFs directly; for large PDFs use the `pages` parameter). Then run figure extraction (see below).
-- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.
+- **PPTX** - convert via `soffice --headless --convert-to pdf "<file.pptx>" --outdir "<vault>/.vaultcraft/tmp/"` (absolute path), then Read the resulting PDF.
 - **Python files** - read in full; extract imports (library inventory), function signatures, class definitions, key logic blocks.
 - **Jupyter notebooks** - `Read` handles `.ipynb` natively; treat markdown cells as lecture notes, code cells as examples, outputs as verification.
 - **Web supplements** - when a concept is under-explained in the source, use `WebSearch` + `WebFetch` (preferentially Wikipedia, official docs, university lecture notes). Always cite in the note.
@@ -570,7 +570,7 @@ For each input:
 **Figure extraction from PDFs (CRITICAL for visual notes):**
 
 Scratch files go only in `<vault>/.vaultcraft/tmp/` (absolute path), never in `/tmp` or anywhere else outside the vault. Delete that folder at the end of the run.
-Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.
+Create the scratch directory before using it: `mkdir -p "<vault>/.vaultcraft/tmp/"`.
 
 Run for every PDF that contains diagrams, charts, screenshots, or figures. Skip for text-only PDFs (e.g., pure equation sheets).
 
@@ -624,6 +624,8 @@ Before proceeding to Phase 4, produce the count: "Inventory: N concepts across M
 ## Phase 2.5 - Bootstrap Vault Configuration
 
 Before generating notes, configure `.obsidian/` so the vault looks polished from day one.
+
+**If any of these config files already exist, merge, never overwrite:** read the existing JSON, add only the keys vaultcraft needs, and ask the user before replacing any value that is already set. Never replace the user's settings file wholesale.
 
 **`.obsidian/app.json`:**
 
@@ -690,7 +692,7 @@ For **`work`** vaults:
 ```json
 {
   "collapse-filter": false,
-  "search": "-file:\"00 - Start Here\" -file:\"README_PLUGINS\"",
+  "search": "-file:\"00 - Dashboard\" -file:\"README_PLUGINS\"",
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": true,
@@ -790,17 +792,17 @@ Generate this file on bootstrap for all `work` vaults. It uses the obsidian-kanb
 kanban-plugin: board
 ---
 
-## 🔴 Blocked
+## Blocked
 
 - [ ] <drag cards here>
 
-## 🟡 In progress
+## In progress
 
-- [ ] [[<Project or task>]]
+- [ ] <Project or task>
 
-## 🟢 Done
+## Done
 
-- [ ] [[<Completed item>]]
+- [x] <Completed item>
 
 %% kanban:settings
 ```
@@ -936,11 +938,11 @@ Keep your own budget for decisions: inventory deduplication, the depth-check, so
 
 Before writing any note, initialize an in-memory set of valid wikilink targets:
 
-Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.
+Create the scratch directory first if it does not exist: `mkdir -p "<vault>/.vaultcraft/tmp/"`.
 
 ```bash
 # Existing notes
-find <vault> -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > <vault>/.vaultcraft/tmp/registry.txt
+find "<vault>" -name '*.md' ! -path '*/.obsidian/*' -exec basename {} .md \; > "<vault>/.vaultcraft/tmp/registry.txt"
 ```
 
 Add every note you plan to create to this registry BEFORE writing the notes that reference it. When composing a wikilink, verify the target is in the registry. If not: (a) add a stub and register the name first, (b) use italic fallback `*concept* (see [[Closest Existing]])`, or (c) add as alias to an existing note via frontmatter.
@@ -948,33 +950,38 @@ Add every note you plan to create to this registry BEFORE writing the notes that
 After Phase 4 completes, do a pre-audit sweep:
 
 ```bash
-python3 -c "
-import os, re
-vault = '<path>'
-existing = {f[:-3] for r,_,fs in os.walk(vault) for f in fs if f.endswith('.md') and '.obsidian' not in r}
+python3 - "<vault>" <<'PY'
+import os, re, sys
+vault = sys.argv[1]
+existing = set()  # every file name, with and without extension (embeds of PDFs and images count)
+for r,_,fs in os.walk(vault):
+    if '.obsidian' in r: continue
+    for f in fs:
+        existing.update({f.lower(), os.path.splitext(f)[0].lower()})
 aliases = set()
 for r,_,fs in os.walk(vault):
     if '.obsidian' in r: continue
     for f in fs:
         if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh:
+        with open(os.path.join(r,f), encoding='utf-8') as fh:
             for line in fh:
                 m = re.match(r'^aliases:\s*\[(.*?)\]', line)
                 if m:
-                    aliases.update(a.strip() for a in m.group(1).split(','))
+                    aliases.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
 valid = existing | aliases
-def strip_code(t): return re.sub(r'\`\`\`.*?\`\`\`', '', t, flags=re.DOTALL)
+def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
 broken = []
 for r,_,fs in os.walk(vault):
     if '.obsidian' in r: continue
     for f in fs:
         if not f.endswith('.md'): continue
-        with open(os.path.join(r,f)) as fh: c = strip_code(fh.read())
+        with open(os.path.join(r,f), encoding='utf-8') as fh: c = strip_code(fh.read())
         for m in re.findall(r'\[\[([^\]|#\^]+)', c):
-            if m.strip() not in valid: broken.append((f, m.strip()))
+            tgt = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
+            if tgt.lower() not in valid and os.path.basename(tgt).lower() not in valid: broken.append((f, tgt))
 print(f'Broken: {len(broken)}')
 for b in broken[:20]: print(b)
-"
+PY
 ```
 
 Fix every hit before moving to Phase 5. This catches filename drift (plural/singular, L0X prefix) at write time, not post-delivery.
@@ -1178,7 +1185,7 @@ created: <YYYY-MM-DD>
 
 - Competitor of: [[<Other Company>]]
 - Partner with: [[<Partner>]]
-- Covered in: [[Lead Radar — scan #<N>]]
+- Covered in: [[Lead Radar — scan <N>]]
 ```
 
 **Decision log note:**
@@ -1320,9 +1327,9 @@ flowchart LR
 
 | Phase | Status | Owner | Due |
 |-------|--------|-------|-----|
-| Research | ✅ done | [[<Name>]] | <date> |
-| Design | 🔄 in progress | [[<Name>]] | <date> |
-| Build | ⬜ pending | — | <date> |
+| Research | done | [[<Name>]] | <date> |
+| Design | in progress | [[<Name>]] | <date> |
+| Build | pending | — | <date> |
 
 ## Decisions
 
@@ -1470,13 +1477,13 @@ This makes the note read as a coherent lecture, not disconnected Q&A.
 
 **Format (c) - Golden Template (CBS standard, fixed sections):**
 
-Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden.md` verbatim - keep section order, never drop a section. Differences vs. formats (a)/(b):
+Use ONLY when the user opted into templates in Phase 1 (Principle 16b). Fill `templates/lecture-golden.md` verbatim - keep section order, never drop a section (except the optional `## Flashcards` section, which stays out unless flashcards were turned on). Differences vs. formats (a)/(b):
 
 ```markdown
 ---
 tags:
   - lecture
-  - course/COURSE_CODE
+course: COURSE_CODE
 aliases:
   - L0X
   - Lecture 0X COURSE_SHORT
@@ -1484,7 +1491,6 @@ source: COURSE-L0X_slides.pdf
 status: new
 created: YYYY-MM-DD
 exam-likely: true
-course: COURSE_CODE
 topic-area: [primary theme, secondary theme]
 description: "One sentence naming what this lecture establishes and why it matters."
 ---
@@ -1610,7 +1616,7 @@ which soffice || echo "LibreOffice missing: ask the user before running brew ins
 # Path on macOS: /Applications/LibreOffice.app/Contents/MacOS/soffice
 
 # Convert pptx/docx → pdf (preserves layout, tables, images)
-soffice --headless --convert-to pdf --outdir "<vault>/<Course>/Slides/" "<input.pptx>"
+soffice --headless --convert-to pdf --outdir "<vault>/Assets/" "<input.pptx>"
 ```
 
 For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` then Chrome `--headless --print-to-pdf` — works for docx, fails for pptx.
@@ -1618,15 +1624,15 @@ For Chrome-headless fallback (no LibreOffice install): `textutil -convert html` 
 **Workflow:**
 
 1. Locate source files (ask user where they live: typical paths are `~/Desktop/<Course>/`, `~/Downloads/`, OneDrive folders).
-2. Identify lecture-to-file mapping by content peek (`pdftotext "$f" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
-3. Create `<vault>/<Course>/Slides/` directory if missing.
-4. Copy each file with a stable normalized name: `L01_slides.pdf`, `L02_slides.pdf`, ..., `S00_slides.pdf` (DPD uses S## for sessions). For Examples / problem sets: `<vault>/<Course>/Examples/Slides/PS01_solutions.pdf`.
+2. Identify lecture-to-file mapping by content peek, for each source file `$f` (`pdftotext "$f" - | head -10` or `unzip -p "$f" 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`). Course materials usually number L01–LXX or S01–SXX but original filenames vary wildly (`session1.pdf`, `2026-NLP-session-04.pdf`, `Lecture 6 - Intro ARIMA - F26.pdf`).
+3. Create `<vault>/Assets/` if missing (in a multi-course vault, `<vault>/<Course>/Assets/`, as in the folder tree in `phase-2-3-extract.md`).
+4. Copy each file with a stable normalized name: `COURSE-L01_slides.pdf`, `COURSE-L02_slides.pdf`, ..., `COURSE-S00_slides.pdf` (use S## when the course calls them sessions), where `COURSE` is the course code, the same one used in the lecture note. For Examples / problem sets: `<vault>/Assets/COURSE-PS01_solutions.pdf`. All slide files sit flat in `Assets/`; the `COURSE-` prefix keeps names unique across courses. In INCREMENTAL or RESUME mode on a vault that already keeps slides elsewhere (for example `<Course>/Slides/L01_slides.pdf`), keep that folder and naming; the `Assets/COURSE-` layout is for new vaults only.
 5. Convert any `.pptx` / `.docx` to `.pdf` via LibreOffice. The `.pptx`/`.docx` files in the vault are your own copies (step 4); the user's originals stay where they are. Ask the user once whether to remove those vault copies after every PDF exists and opens (the PDF carries the same content; keeping both costs 100–500 MB per course). Remove nothing without a yes.
-6. For each lecture note, insert this callout immediately after the frontmatter closing `---`:
+6. For each lecture note created in this run, insert this callout immediately after the frontmatter closing `---`. In INCREMENTAL or RESUME mode, notes from earlier runs are not rewritten: list the older lecture notes that lack the callout and ask the user before inserting it into them. The insert adds the callout only; it never changes other text.
 
    ```markdown
    > [!example]+ 🎞️ Course slides (auto-embedded)
-   > ![[L01_slides.pdf]]
+   > ![[COURSE-L01_slides.pdf]]
    ```
 
    - The `+` after `[!example]` means expanded by default. Use `-` (collapsed) if the user prefers slides hidden until clicked.
@@ -1656,14 +1662,16 @@ def insert_slide_callout(note_path: Path, slide_filename: str, bonus: list[str] 
     note_path.write_text(txt[:insert_at] + callout + txt[insert_at:], encoding='utf-8')
     return True
 
-# Walk lectures and embed matching slides. Set these two for the vault you are building.
+# Walk lectures and embed matching slides. Set these for the vault you are building.
+# Single-course vault: ROOT = VAULT. Multi-course vault: ROOT = VAULT / "<Course>".
 VAULT = Path("<vault>")
-COURSE = "<Course>"
-for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
+ROOT = VAULT
+COURSE = "<COURSE>"  # course code, as in the slide filenames
+for note in sorted((ROOT / "Lectures").glob("*.md")):
     m = re.match(r'L(\d+)', note.stem)
     if not m: continue
     n = int(m.group(1))
-    slide = VAULT / COURSE / "Slides" / f"L{n:02d}_slides.pdf"
+    slide = ROOT / "Assets" / f"{COURSE}-L{n:02d}_slides.pdf"
     if slide.exists():
         insert_slide_callout(note, slide.name)
 ```
@@ -1672,7 +1680,7 @@ for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
 
 ```markdown
 > [!example]+ 📄 Solution PDF
-> ![[PS01_solutions.pdf]]
+> ![[COURSE-PS01_solutions.pdf]]
 ```
 
 **Same pattern for Readings** — embed full paper PDF in the reading summary note:
@@ -1684,9 +1692,9 @@ for note in sorted((VAULT / COURSE / "Lectures").glob("*.md")):
 
 **File naming hygiene after the import:**
 
-- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content (`pdftotext "$f" - | head -10` reveals title/author).
+- Drop generic names (`EBSCO-FullText-04_24_2026 (1).pdf`) — rename PDFs by content, for each PDF `$f` (`pdftotext "$f" - | head -10` reveals title/author).
 - Duplicate PDFs inside the vault (same `md5 -q`): list them and ask the user before removing the extra copies.
-- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/<Course>/Slides/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
+- After conversion, offer to remove the `.pptx` / `.docx` copies from `<vault>/Assets/` (the PDF replaces them and saves 50–80% disk space). Remove only on a yes, and never the user's originals.
 
 **Cleanup of source folders:**
 Never delete, move or change anything outside the vault folder. After all files are copied into the vault and embeds render, tell the user their original folders are no longer needed by the vault, and leave deleting them to the user.
@@ -1696,7 +1704,7 @@ Always copy first (`cp`), never move (`mv`) — vault must have an independent c
 **Scratch cleanup:** delete `<vault>/.vaultcraft/tmp/` at the end of the run, and leave it out of the zip in a sandbox.
 
 **Audit after embedding:**
-Run the broken-embed check from Phase 9 — `![[L01_slides.pdf]]` should resolve in every lecture note. Slide files become "orphan" in some naive audits because the same filename (`L01_slides.pdf`) exists in multiple courses; a path-aware resolver (Phase 9) avoids that false positive.
+Run the broken-embed check from Phase 9 — `![[COURSE-L01_slides.pdf]]` should resolve in every lecture note. The `COURSE-` prefix keeps slide filenames unique across courses, so a bare filename never collides.
 
 ---
 
@@ -1749,22 +1757,30 @@ Before declaring done:
 - Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):
 
   ```python
-  import os, re
-  vault = '<path>'
-  existing = set()
+  import os, re, sys
+  vault = sys.argv[1]  # run as: python3 - "<vault>" <<'PY' ... PY
+  existing = set()     # every file name, with and without extension (embeds of PDFs and images count)
   for root, _, fs in os.walk(vault):
       if '.obsidian' in root: continue
       for f in fs:
-          if f.endswith('.md'): existing.add(f[:-3])
+          existing.update({f.lower(), os.path.splitext(f)[0].lower()})
+          if f.endswith('.md'):
+              fm = re.match(r'^---\n(.*?)\n---', open(os.path.join(root, f), encoding='utf-8').read(), re.S)
+              m = fm and re.search(r'^aliases:\s*\[(.*?)\]', fm.group(1), re.M)
+              if m:
+                  existing.update(a.strip().strip('"\'').lower() for a in re.findall(r'\s*("[^"]*"|\'[^\']*\'|[^,]+)', m.group(1)) if a.strip())
   def strip_code(t): return re.sub(r'```.*?```', '', t, flags=re.DOTALL)
   broken = []
   for root, _, fs in os.walk(vault):
       if '.obsidian' in root: continue
       for f in fs:
           if not f.endswith('.md'): continue
-          with open(os.path.join(root, f)) as fh: c = strip_code(fh.read())
+          with open(os.path.join(root, f), encoding='utf-8') as fh: c = strip_code(fh.read())
           for m in re.findall(r'\[\[([^\]|#\^]+)(?:[|#\^][^\]]*)?\]\]', c):
-              if m.strip() not in existing: broken.append((f, m.strip()))
+              t = m.rstrip('\\').strip()  # [[Note\|alias]] inside a table escapes the pipe
+              if t.lower() not in existing and os.path.basename(t).lower() not in existing:
+                  broken.append((f, t))
+  print(broken)
   ```
 
   Fix every hit (wrong target → correct; missing but ≥3 refs → stub; missing and <3 refs → plain italic text).
@@ -1773,28 +1789,32 @@ Before declaring done:
 Every concept note has `source: [[LXX - ...]]` in frontmatter. Every lecture note has `## Concepts introduced` with wikilinks. These must match. Run this check:
 
 ```python
-import os, re, yaml
+import os, re
 vault = '<path>'
-# Build: concept → declared source lecture
+# Build: concept -> declared source lecture
 concept_sources = {}
 for root, _, fs in os.walk(vault):
+    if '.obsidian' in root: continue
     for f in fs:
-        if not f.endswith('.md') or '.obsidian' in root: continue
-        txt = open(os.path.join(root, f)).read()
+        if not f.endswith('.md'): continue
+        try:
+            with open(os.path.join(root, f), encoding='utf-8') as fh: txt = fh.read()
+        except (OSError, ValueError):
+            continue
         fm = re.match(r'^---\n(.*?)\n---', txt, re.DOTALL)
-        if fm:
-            try:
-                meta = yaml.safe_load(fm.group(1))
-                if meta.get('tags') and 'concept' in str(meta.get('tags', '')):
-                    src = str(meta.get('source', ''))
-                    lec = re.search(r'\[\[(.+?)\]\]', src)
-                    if lec: concept_sources[f[:-3]] = lec.group(1)
-            except: pass
+        if not fm: continue
+        head = fm.group(1)
+        if not re.search(r'^\s*-\s*concept\s*$|^tags:.*\bconcept\b', head, re.M): continue
+        lec = re.search(r'^source:\s*"?\[\[(.+?)\]\]', head, re.M)
+        if lec: concept_sources[f[:-3]] = lec.group(1)
 # Check each lecture's "Concepts introduced" section contains its declared concepts
 for concept, lecture in concept_sources.items():
     lec_path = os.path.join(vault, 'Lectures', lecture + '.md')  # adjust path as needed
     if not os.path.exists(lec_path): continue
-    lec_txt = open(lec_path).read()
+    try:
+        with open(lec_path, encoding='utf-8') as fh: lec_txt = fh.read()
+    except (OSError, ValueError):
+        continue
     if f'[[{concept}]]' not in lec_txt:
         print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')
 ```
@@ -1869,7 +1889,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 ## What You Do NOT Do
 
 - Do not generate generic filler - every sentence must pull its weight for exam prep.
-- Do not use emoji as icons unless the user asks.
+- Emoji are allowed only in callout titles. Never use them as icons anywhere else (headings, tables, lists, body prose).
 - Do not copy source material verbatim in bulk (plagiarism + not useful for recall) - always rewrite in your own words with source attributed.
 - Do not invent facts, API signatures, or formulas. If source is ambiguous, mark `> [!warning] Needs verification` and cite the ambiguity. For library APIs, invoke the `docs` skill instead of guessing.
 - Do not produce notes longer than ~500 lines. Split instead.
@@ -1877,7 +1897,7 @@ Invoke via the `Skill` tool. Decision guide - when to use which. When the Obsidi
 - Do not add topical hashtags to frontmatter - only the classifier tag from Principle 9.
 - Do not default to Polish. English is default; Polish only on explicit request.
 - **Preserve wikilinks when rewriting a note.** When expanding or reformatting an existing note, list its outbound wikilinks FIRST (`grep '\[\['`), then ensure the rewrite includes all of them (or more). Removing a wikilink silently creates orphans downstream.
-- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
+- **In INCREMENTAL / RESUME mode: do NOT delete, rename, or overwrite existing notes.** Do not touch `.obsidian/` config, CSS snippets, or `.obsidian/plugins/*/` folders. (Only BOOTSTRAP into a folder that already has `.obsidian/` merges settings, as Phase 2.5 describes; INCREMENTAL and RESUME never touch it.) If user wants changes to existing content, they must explicitly ask. Append (including the Phase 3.5 `## Update from` sections) or create new - never silently replace.
 - Do not invoke `Task` with a new agent spec when `Skill` can do the same job in-context - skills are cheaper.
 - Do not write wikilinks without verifying the target exists in the registry (Principle 20). Broken wikilinks are a fix-it-at-write-time issue, not an audit-later issue.
 
@@ -1978,7 +1998,7 @@ Every item under `## Named items` in each `.vaultcraft/extract/*.md` file needs 
 
 ## 3. Concept notes
 
-A concept note has `concept` in its `tags`. For each one:
+A concept note has the whole tag `concept` in its `tags` (`concepts` or `concept-drift` do not count). For each one:
 
 - **Definition:** a `> [!definition]` callout must exist and its text (without the `>` markers) must be at most 200 characters.
 - **Example:** a `> [!example]` callout or a heading (level 2 to 4) that contains the word "example".
@@ -2012,6 +2032,8 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
   Report `<note> -> <source note>`.
 
 ## Report
+
+A vault with no notes is never done. Match note names after Unicode NFC normalisation, so `é` typed two ways is one name.
 
 When every list is empty, write `Goal check: <n> notes - DONE` at the top of `.vaultcraft/goal-check.md` and give the user the
 final report. Otherwise write `NOT DONE`, the count per check, and keep fixing.

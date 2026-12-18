@@ -46,17 +46,79 @@ gap broken_links | grep -q "Fit, predict" && fail "quoted alias with a comma not
 # 4. source given as a path still finds the lecture (it links the concept via the alias, so no gap).
 gap lecture_misses_concept | grep -q "Callout Visual" && fail "path-form source not resolved"
 
+# 4b. Inline alias lists: quotes stripped on every entry, commas inside quotes kept.
+python3 - "${SKILL}/scripts" <<'PYT' || fail "inline alias parsing"
+import sys; sys.path.insert(0, sys.argv[1]); import check_vault as c
+assert c.aliases('aliases: ["A", "B"]') == ["A", "B"], c.aliases('aliases: ["A", "B"]')
+assert c.aliases('aliases: [CV, "Fit, predict"]') == ["CV", "Fit, predict"], c.aliases('aliases: [CV, "Fit, predict"]')
+assert c.aliases("aliases: [ 'x' , y ]") == ["x", "y"]
+PYT
+# 4c. An extract that declares a missing source note is reported, not skipped.
+W="$(mktemp -d)"; mkdir -p "${W}/.vaultcraft/extract"
+printf '# L09\nnote: [[L09 - Missing]]\n## Named items\n- Thing\n' > "${W}/.vaultcraft/extract/L09.md"
+w_out="$(python3 "${SKILL}/scripts/check_vault.py" "${W}" --json || true)"
+grep -q 'L09 - Missing' <<<"${w_out}" || fail "missing declared source note not reported"
+rm -rf "${W}"
+
+# 4d. Edge cases from an independent review (Unicode, BOM, same names, tags, empty vault).
+E="$(mktemp -d)"
+python3 - "${E}" <<'PYT'
+import os, sys, unicodedata
+r = sys.argv[1]
+os.makedirs(f"{r}/A"); os.makedirs(f"{r}/B"); os.makedirs(f"{r}/.vaultcraft/extract")
+nfd = unicodedata.normalize("NFD", "Łąka żółć")
+open(f"{r}/{nfd}.md", "w").write("[[Hub]]\n")
+open(f"{r}/A/Foo.md", "w").write("x\n"); open(f"{r}/B/Foo.md", "w").write("x\n")
+open(f"{r}/Hub.md", "w").write("[[Łąka żółć]] [[B/Foo]] [[A/Foo]] [[Lab Note]] [[Bom]]\n")
+open(f"{r}/Lab Note.md", "w").write("---\ntags: [lab, course/concept-drift]\n---\n[[Hub]]\n")
+open(f"{r}/Bom.md", "w", encoding="utf-8-sig").write("---\ntags: [concept]\n---\nno definition\n")
+open(f"{r}/.vaultcraft/extract/L1.md", "w").write("# L1\n## Named items\n- 数据\n- Foo (pp. 4-6)\n- **Hub**: the start\n")
+PYT
+e_out="$(python3 "${SKILL}/scripts/check_vault.py" "${E}" --json || true)"
+python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+assert not d["broken_links"], d["broken_links"]
+assert "Foo" not in d["orphan_notes"], d["orphan_notes"]
+assert "Lab Note" not in d["missing_definition"], "course/concept-drift read as concept"
+assert "Bom" in d["missing_definition"], "BOM frontmatter skipped"
+miss = " ".join(d["coverage_missing"])
+assert "数据" in miss, "non-Latin item dropped"
+assert "pp." not in miss and "**" not in miss, miss
+' <<<"${e_out}" || fail "edge cases"
+rm -rf "${E}"
+Z="$(mktemp -d)"
+python3 "${SKILL}/scripts/check_vault.py" "${Z}" >/dev/null && fail "empty vault reported done"
+rm -rf "${Z}"
+
 # 5. Diagram check: frontmatter in a Mermaid block does not hide a Pele-only type.
 if node -e "require.resolve('pele')" 2>/dev/null || [[ -d "${SKILL}/scripts/.pele/node_modules/pele" ]]; then
   D="$(mktemp -d)"
   # shellcheck disable=SC2016
   printf '```mermaid\n---\ntitle: Map\n---\nwardley-beta\ntitle Map\n```\n' > "${D}/n.md"
   out="$(node "${SKILL}/scripts/check_diagrams.mjs" "${D}" || true)"
-  rm -rf "${D}"
   grep -q 'Pele-only' <<<"${out}" || fail "Pele-only type behind frontmatter not reported: ${out}"
+  # Template folders are skipped by the diagram check too.
+  mkdir -p "${D}/_Templates"; rm "${D}/n.md"
+  # shellcheck disable=SC2016
+  printf '```mermaid\nwardley-beta\n```\n' > "${D}/_Templates/t.md"
+  node "${SKILL}/scripts/check_diagrams.mjs" "${D}" | grep -q 'DONE: 0' || fail "_Templates diagrams checked"
+  rm -rf "${D}"
 fi
 
 # 6. Docs: Mermaid chart keywords that Obsidian's Mermaid 11.13 understands.
 # shellcheck disable=SC2016
 grep -qE '`xychart`|`sankey`' "${SKILL}/references/principles.md" && fail "use xychart-beta / sankey-beta"
+# Tag classifier: '#', case and nested children count; longer words do not.
+python3 - "${SKILL}/scripts/check_vault.py" <<'PY' || fail "tag classifier"
+import importlib.util, sys
+spec = importlib.util.spec_from_file_location("cv", sys.argv[1])
+cv = importlib.util.module_from_spec(spec); spec.loader.exec_module(cv)
+assert cv.is_concept("tags: [\"#concept\"]")
+assert cv.is_concept("tags: [Concept]")
+assert cv.is_concept("tags:\n  - concept/ml\n")
+assert not cv.is_concept("tags: [course/concept-drift, concepts]")
+PY
+
 echo "review-findings-test: OK"
+

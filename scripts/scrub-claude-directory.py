@@ -43,7 +43,7 @@ CUTS = [
     # principles.md
     (REF + "principles.md", "is a ```` ```mermaid ```` block that parses with [Pele](https://pele.run), the Mermaid renderer built for Obsidian",
      "", "is a ```` ```mermaid ```` block that parses with Pele, the Mermaid renderer built for Obsidian"),
-    (REF + "principles.md", "   - **Goal check:** `node <skill-dir>/scripts/check_diagrams.mjs <vault>` parses every block", "references/goal-checks.md`).",
+    (REF + "principles.md", "   - **Goal check:** `node \"<skill-dir>/scripts/check_diagrams.mjs\" \"<vault>\"` parses every block", "references/goal-checks.md`).",
      "   - **Goal check:** check every diagram by hand with `references/goal-checks.md`."),
     (REF + "principles.md", "**Always announce which tier you're using when delegating, so the user can see cost shaping in real time.**", "",
      "Work through the vault in batches and keep your own context small."),
@@ -90,19 +90,19 @@ CUTS = [
      "`Concepts/`, `Lectures/` and `Labs/`, and read `.vault-progress.md` if it exists.\n"),
 
     # phase-2-3-extract.md
-    (REF + "phase-2-3-extract.md", "- **PPTX** - convert via `soffice --headless --convert-to pdf <file.pptx> --outdir <vault>/.vaultcraft/tmp/` (absolute path), then Read the resulting PDF.",
+    (REF + "phase-2-3-extract.md", "- **PPTX** - convert via `soffice --headless --convert-to pdf \"<file.pptx>\" --outdir \"<vault>/.vaultcraft/tmp/\"` (absolute path), then Read the resulting PDF.",
      "", "- **PPTX** - convert it to PDF in `<vault>/.vaultcraft/tmp/` (absolute path) with the office suite already on the machine, then Read the resulting PDF."),
-    (REF + "phase-2-3-extract.md", "Create the scratch directory before using it: `mkdir -p <vault>/.vaultcraft/tmp/`.", "", "Create the scratch folder before using it."),
+    (REF + "phase-2-3-extract.md", "Create the scratch directory before using it: `mkdir -p \"<vault>/.vaultcraft/tmp/\"`.", "", "Create the scratch folder before using it."),
     (REF + "phase-2-3-extract.md", "```bash\n# 1. Check if poppler is installed (provides pdfimages)", "-size +20k\n```\n",
      "1. Check that a PDF image extraction tool is available. If none is, ask the user before adding one.\n"
      "2. Extract every embedded image from the PDF as PNG into `<vault>/.vaultcraft/tmp/`, with the page number in each file name.\n"
      "3. Reject very small images (under about 20 KB): they are usually icons or bullets.\n"),
 
     # phase-4-notes.md
-    (REF + "phase-4-notes.md", "Create the scratch directory first if it does not exist: `mkdir -p <vault>/.vaultcraft/tmp/`.\n\n```bash\n# Existing notes", "registry.txt\n```\n",
+    (REF + "phase-4-notes.md", "Create the scratch directory first if it does not exist: `mkdir -p \"<vault>/.vaultcraft/tmp/\"`.\n\n```bash\n# Existing notes", "registry.txt\"\n```\n",
      "Create the scratch folder first if it does not exist. List the names of all existing notes (every `.md` file outside\n"
      "`.obsidian/`, without the extension) into `<vault>/.vaultcraft/tmp/registry.txt`.\n"),
-    (REF + "phase-4-notes.md", "```bash\npython3 -c \"\nimport os, re", "for b in broken[:20]: print(b)\n\"\n```\n",
+    (REF + "phase-4-notes.md", "```bash\npython3 - \"<vault>\" <<'PY'\nimport os, re", "for b in broken[:20]: print(b)\nPY\n```\n",
      "Collect every note name plus every alias from the notes' `aliases:` frontmatter. Then, ignoring text inside code\n"
      "blocks, list every wikilink whose target is in neither set, with the file it appears in.\n"),
     (REF + "phase-4-notes.md", "| Website | [company.com](https://company.com) |", "", "| Website | <company website> |"),
@@ -116,19 +116,19 @@ CUTS = [
      "**Required conversion:** if source materials are `.pptx` or `.docx`, convert them to PDF first with an office suite\n"
      "that is already on the machine (LibreOffice in headless mode keeps layout, tables and images). If there is none,\n"
      "ask the user before adding one.\n"),
-    (REF + "phase-6-9-finish.md", "(`pdftotext \"$f\" - | head -10` or `unzip -p file.pptx 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`)", "",
-     "(read the first page of each file)"),
+    (REF + "phase-6-9-finish.md", ", for each source file `$f` (`pdftotext \"$f\" - | head -10` or `unzip -p \"$f\" 'ppt/slides/slide1.xml' | sed 's/<[^>]*>/ /g'`)", "",
+     " (read the first page of each file)"),
     (REF + "phase-6-9-finish.md", "**Reference Python embedding script:**\n\n```python", "        insert_slide_callout(note, slide.name)\n```\n",
-     "**Embedding rule:** for each lecture note `LNN`, if `Slides/LNN_slides.pdf` exists and the note has no\n"
+     "**Embedding rule:** for each lecture note `LNN`, if `Assets/COURSE-LNN_slides.pdf` exists and the note has no\n"
      "`Course slides (auto-embedded)` marker yet, insert the callout right after the frontmatter (or at the top when\n"
      "there is none), followed by one `**Bonus**` line per bonus file.\n"),
-    (REF + "phase-6-9-finish.md", "rename PDFs by content (`pdftotext \"$f\" - | head -10` reveals title/author).", "", "rename PDFs by content (the first page shows title and author)."),
+    (REF + "phase-6-9-finish.md", "rename PDFs by content, for each PDF `$f` (`pdftotext \"$f\" - | head -10` reveals title/author).", "", "rename PDFs by content (the first page shows title and author)."),
     (REF + "phase-6-9-finish.md", "- Verify every diagram with Pele: `node \"<skill-dir>/scripts/check_diagrams.mjs\" \"<vault>\"`", "references/goal-checks.md`).\n",
      "- Verify every diagram by hand with `references/goal-checks.md`.\n"),
     (REF + "phase-6-9-finish.md", "- Broken-link audit (the goal check `scripts/check_vault.py` covers this and the checks above; the snippet shows the rule):\n\n  ```python",
-     "if m.strip() not in existing: broken.append((f, m.strip()))\n  ```\n",
+     "  print(broken)\n  ```\n",
      "- Broken-link audit: ignoring text inside code blocks, list every wikilink whose target matches no note name.\n"),
-    (REF + "phase-6-9-finish.md", "Run this check:\n\n```python\nimport os, re, yaml", "print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')\n```\n",
+    (REF + "phase-6-9-finish.md", "Run this check:\n\n```python\nimport os, re\n", "print(f'MISSING BACKLINK: {lecture} should list [[{concept}]]')\n```\n",
      "Check: for every concept note, read the lecture named in its `source:` frontmatter and confirm that lecture's\n"
      "`## Concepts introduced` section links to the concept.\n"),
 

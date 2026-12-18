@@ -36,10 +36,10 @@ Then one status line, e.g. `→ Bootstrap mode. Starting intake.`
 ## Step 2 — Quick mode detection
 
 If the user's prompt names a vault path you can read, look inside it and check in this order:
-`.vault-progress` present (an unfinished run) → offer **Resume** (Resume / Start over / Inspect).
+`.vault-progress` present with `last_completed_phase` below 9 (an unfinished run) → offer **Resume** (Resume / Start over / Inspect).
 Else `.obsidian/` present + notes in standard folders → **INCREMENTAL** (only ask what's new; new
 material also updates the existing notes it covers, see Phase 3.5 in `references/phase-4-notes`).
-Otherwise → **BOOTSTRAP** (full intake). Announce the detected mode.
+Otherwise → **BOOTSTRAP** (full intake; an existing `.obsidian/` is merged into, never overwritten, see Phase 2.5). Announce the detected mode.
 
 ## Step 3 — Intake
 

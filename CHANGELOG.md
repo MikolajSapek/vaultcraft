@@ -10,6 +10,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.25] - 2026-12-18
+
+### Changed
+
+- New vaults keep slides flat in `Assets/` as `COURSE-L01_slides.pdf`, matching the folder tree, so names never collide across courses. Existing vaults keep their own slide folder.
+- A note also counts as a concept or lecture on a nested tag (`concept/ml`).
+
+### Fixed
+
+- Goal check (`check_vault.py`): note names match after Unicode NFC normalisation; a file with a UTF-8 BOM is read correctly; the same note name in two folders resolves by path (`[[A/Foo]]`); quoted aliases (`["A", "B"]`) parse right; a note counts as a concept or lecture only on the whole tag (`concept-drift` does not); a source or extract that names a missing note is reported; an empty vault is never done; page references such as `(pp. 4-6)` and `**Term**:` items are read as named items.
+- Diagram check (`check_diagrams.mjs`) skips `_Templates` and `Templates` folders.
+- Templates carry only their classifier tag (`concept`, `lecture`, `lab`); the course code moves to `course:`.
+- Resume runs only while `last_completed_phase` is below 9. "Start over" asks first and never moves the old vault.
+- The slide callout is inserted only into notes made in this run; older notes are listed and the user is asked.
+- BOOTSTRAP into a folder with an existing `.obsidian/` asks before replacing settings; INCREMENTAL and RESUME never touch it.
+- Audit snippets take the vault path as an argument, count non-Markdown files and use the standard library only.
+- Shell paths quoted throughout; turn budget, agent names and dashboard placeholders made consistent.
+
 ## [0.6.24] - 2026-12-17
 
 ### Fixed (rest of the Kilo marketplace review)

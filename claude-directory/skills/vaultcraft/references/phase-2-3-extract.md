@@ -60,6 +60,8 @@ Before proceeding to Phase 4, produce the count: "Inventory: N concepts across M
 
 Before generating notes, configure `.obsidian/` so the vault looks polished from day one.
 
+**If any of these config files already exist, merge, never overwrite:** read the existing JSON, add only the keys vaultcraft needs, and ask the user before replacing any value that is already set. Never replace the user's settings file wholesale.
+
 **`.obsidian/app.json`:**
 
 [begin json block]
@@ -160,17 +162,17 @@ Write this file for all `work` vaults, in the Kanban board format:
 kanban-plugin: board
 ---
 
-## 🔴 Blocked
+## Blocked
 
 - [ ] <drag cards here>
 
-## 🟡 In progress
+## In progress
 
-- [ ] [[<Project or task>]]
+- [ ] <Project or task>
 
-## 🟢 Done
+## Done
 
-- [ ] [[<Completed item>]]
+- [x] <Completed item>
 
 %% kanban:settings
 [begin plain block]
