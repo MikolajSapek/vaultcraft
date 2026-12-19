@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
 
+## [0.6.29] - 2026-12-19
+
+### Changed
+
+- Claude directory build: no helper agents, and the README says what vaultcraft can and cannot do. The directory policy refused 0.6.25 to 0.6.28 as offering "a general tool" without naming a file, although 0.6.25 changed only note wording against the live 0.6.24. The build now carries no part that takes open-ended tasks (the skill never started the helpers), and the figure step no longer points to a code tool. The repo-root plugin, Codex, Cursor and OpenAI packages are unchanged except the version.
+
 ## [0.6.28] - 2026-12-18
 
 ### Changed

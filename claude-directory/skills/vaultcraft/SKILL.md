@@ -107,7 +107,7 @@ Run the pipeline in this conversation.
 | The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks`; done = every list there is empty. |
 | `Skill` (obsidian-markdown, json-canvas, docs, …) | Use the syntax rules already in the references and your own knowledge. |
 | `AskUserQuestion` | Ask in plain text, as in Step 3. |
-| A figure extraction tool | Use whatever PDF library your code tool already has. Never add software without asking. If figures can't be extracted, embed the source PDF and say so. |
+| A figure extraction tool | Use a PDF figure extractor you already have. Ask before adding software. If figures can't be extracted, embed the source PDF and say so. |
 | Outside sources | Not used: work only from the user's materials and mark gaps with `> [!warning] Needs verification`. |
 | The user's vault path on disk | See "Where the vault goes" below. |
 

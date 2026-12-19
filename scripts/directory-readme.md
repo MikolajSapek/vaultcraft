@@ -23,4 +23,11 @@ to build a vault, Claude uses its own tools as follows:
 - **Converts and reads your files** (for example PDF text and figures) with Claude's own tools, using only your own
   materials.
 
+## What it can and cannot do
+
+vaultcraft has one job: building and updating an Obsidian vault from the files you give it. It ships no commands, helpers,
+scripts or servers. It does not take open-ended tasks, open pages on the internet or act in other apps. To read your
+slides it may convert your own PowerPoint or Word files to PDF and pull figures from your PDFs, and it asks before adding
+any software for that. It writes only inside the vault folder you choose.
+
 License: Apache 2.0. Author: Mikołaj Sapek.

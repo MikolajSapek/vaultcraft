@@ -36,7 +36,7 @@ CUTS = [
     (SKILL, "| `scripts/check_vault.py`, `scripts/check_diagrams.mjs` (missing, or no Python/Node) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |",
      "", "| The goal check (`check_vault`, `check_diagrams`) | Run the same checks by hand with `references/goal-checks.md`; done = every list there is empty. |"),
     (SKILL, "| `Bash` + `pdfimages` / `brew install poppler` | Use the code tool's Python (`pypdf`, `pymupdf`/`fitz`, `pdfplumber`, whichever imports). Never install system packages without asking.",
-     "", "| A figure extraction tool | Use whatever PDF library your code tool already has. Never add software without asking."),
+     "", "| A figure extraction tool | Use a PDF figure extractor you already have. Ask before adding software."),
     (SKILL, "- **You run in a sandbox** (claude.ai chat, ChatGPT): build", "", "- **You run in a sandbox** (Claude app chat): build"),
     (SKILL, "the file. Tell them: unzip it, then", "", "the file. Tell them: extract the zip, then"),
 

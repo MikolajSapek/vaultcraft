@@ -49,9 +49,8 @@ git ls-files -- skills | grep -v -e '^skills/vaultcraft/scripts/' -e '^skills/RE
   cp "${f}" "${out}/${f}"
 done
 cp scripts/directory-readme.md "${out}/README.md"
-# Helpers for the directory build: Read/Write/Edit/Grep only, no shell or web tools, and nothing in the skill starts
-# them (0.6.3 was refused for steps that start another AI agent). Claude Code picks them by description.
-mkdir -p "${out}/agents"
-cp scripts/directory-agents/*.md "${out}/agents/"
+# No helper agents: 0.6.25-0.6.28 were refused as "a general tool" with no file named (0.6.24 with helpers passed).
+# The skill never started them, so the build drops anything that takes open-ended tasks. The skill never
+# started them, so the directory build ships the skill alone and runs every step in the conversation.
 python3 scripts/scrub-claude-directory.py "${out}"
 python3 scripts/unfence-claude-directory.py "${out}"
