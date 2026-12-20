@@ -11,3 +11,7 @@ tests/
 node_modules/
 __pycache__/
 antigravity/
+CLAUDE.md
+REVIEW.md
+.claude/
+scripts/check.sh

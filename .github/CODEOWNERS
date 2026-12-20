@@ -1,0 +1,14 @@
+* @MikolajSapek
+/scripts/check.sh @MikolajSapek
+/.claude/ @MikolajSapek
+/.github/ @MikolajSapek
+/CLAUDE.md @MikolajSapek
+/REVIEW.md @MikolajSapek
+/tests/ @MikolajSapek
+/.claude-plugin/ @MikolajSapek
+/.codex-plugin/ @MikolajSapek
+/.agents/ @MikolajSapek
+/openai/ @MikolajSapek
+/install.sh @MikolajSapek
+/plugin.json @MikolajSapek
+/scripts/package.sh @MikolajSapek

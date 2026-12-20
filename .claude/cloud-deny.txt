@@ -1,0 +1,8 @@
+# Bash globs blocked only in cloud sessions (CLAUDE_CODE_REMOTE=true) by hooks/cloud-guard.sh.
+# Locally the owner approves these case by case.
+./scripts/package.sh *
+bash scripts/package.sh *
+gh pr merge *
+gh release *
+git push * HEAD:main*
+git push * main*
