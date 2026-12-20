@@ -1,9 +1,11 @@
 ---
 name: vaultcraft-writer
 description: "vaultcraft worker (Haiku). Writes a batch of Obsidian notes from briefs, a template and an exemplar note, or applies a list of fixes from the vault audit. Dispatched by the vaultcraft agent; not for direct use."
-tools: ["Read", "Write", "Edit", "Glob", "Grep"]
+tools: ["read_file", "write_file", "edit_file"]
 model: flash
 maxTurns: 60
+subagent: true
+mainAgent: false
 ---
 
 You are a vaultcraft writing worker. The prompt gives you either briefs to write or

@@ -1,9 +1,11 @@
 ---
 name: vaultcraft-extractor
 description: "vaultcraft worker (Haiku). Reads one source file (PDF, PPTX, notebook, Markdown) and writes its text, slide list and figures into the vault's extraction folder. Dispatched by the vaultcraft agent; not for direct use."
-tools: ["Read", "Write", "Bash", "Glob"]
+tools: ["read_file", "write_file", "run_command", "manage_task"]
 model: flash
 maxTurns: 40
+subagent: true
+mainAgent: false
 ---
 
 You are a vaultcraft extraction worker. The prompt gives you one source file, the vault
