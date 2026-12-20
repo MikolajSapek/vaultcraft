@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 ### Added
 
 - Obsidian desktop plugin, in its own repository [MikolajSapek/obsidian-vaultcraft](https://github.com/MikolajSapek/obsidian-vaultcraft): a 3-step Build vault window and a sidebar progress view, running on Claude Code, Codex or your own API key. Listed in Obsidian Community plugins.
-- Google Antigravity build ships the four vaultcraft agents, converted to Antigravity's format (`tools` as a list, model tiers `inherit`/`pro`/`flash`); `tests/manifest-test.sh` checks them and runs `agy plugin validate --strict` when `agy` is installed.
+- Google Antigravity build ships the four vaultcraft agents, converted to Antigravity's format (native tool names such as `read_file` and `run_command`, model tiers `inherit`/`flash`, `subagent: true`); `tests/manifest-test.sh` checks them and runs `agy plugin validate --strict` when `agy` is installed.
 
 ## [0.6.29] - 2026-12-19
 
