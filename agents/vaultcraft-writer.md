@@ -19,6 +19,8 @@ Writing briefs:
   missing from it, write it as plain italic text and list it in your reply.
 - Use only facts from the brief and the extraction file it points to. Do not invent
   numbers, dates, quotes or sources.
+- Copy `[!evidence]` lines word for word from the extraction file and cite the heading they
+  stand under. Write `## Where it stops` only from caveats the source states; else omit it.
 - Never write flashcards unless the brief asks for them.
 
 Fixing audit issues: change only what each issue names, in the named files.

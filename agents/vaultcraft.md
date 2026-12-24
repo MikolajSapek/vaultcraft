@@ -233,7 +233,8 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    for a list you can split into fix briefs). It needs only Python's standard library and
    runs in every host with code execution, so it costs nothing extra. It reports coverage
    (named items in `.vaultcraft/extract/*.md` without a note), broken links, orphans, concept
-   notes without definition or example, and lectures that miss their concepts. Extraction
+   notes without definition or example, lectures that miss their concepts, cited lines that are
+   not in the source, and keep-out phrases. Extraction
    files must end with `## Named items`, one item per line, for coverage to count.
 
    **The work loop.** Run it once per source batch (one lecture, lab or paper set):
@@ -464,6 +465,8 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
     Code identifiers, code comments, and library names always stay in English regardless of vault language. Wikilink targets stay in the chosen vault language (e.g., `[[Cross-Entropie]]` in a German vault, `[[Entropía Cruzada]]` in Spanish).
 
+12. **Phrases to keep out?** (`work` and `research` only) - write them to `<vault>/.vaultcraft/keep-out.txt`, one per line, before Phase 2; add to an existing file, never replace it. No note may contain one, in its text, front matter, file name or folder name: use a role instead ("the client"), and pick another evidence line rather than change one. Name extract files and files copied into the vault without the phrases too, because notes cite and embed them. The goal check reports a hit in `keep_out_hit` by line number; never print the phrases in a report. Tell the user plainly: **this does not anonymise the vault folder.** The extract files, embedded source files and `keep-out.txt` still contain the phrases, and `.vault-progress.md` may.
+
 Minimum answers required before proceeding: 1 (vault type), 2 (name), 3 (goal), 4 (priorities), 8 (explanation styles), 9 (path), 10 (sources). For `studies` type, also require 5 (deadline).
 
 **Exception:** If the user provided answers in their initial prompt, skip asking those. Always ask vault type if it's not crystal clear.
@@ -577,6 +580,8 @@ Naming convention for non-study vaults:
 - Work/meeting PDFs: `{PROJECT}-{YYYYMMDD}-fig{N}-{description}.png`
 - Research papers: `{FirstAuthor}{Year}-fig{N}-{description}.png`
 - Reports: `{REPORT-SLUG}-fig{N}-{description}.png`
+
+**Position headings (every extract file):** put the full text of each slide, page or cell, word for word, under its own heading: `## Slide 4` for decks (also decks saved as PDF), `## Page 4` for documents, `## Cell 4` for notebooks, numbered from 1 in source order. A source without slides, pages or cells (Markdown, plain text) gets none. `## Named items` stays the last section. The goal check uses these headings to check cited lines (evidence rules in `references/phase-4-notes.md`).
 
 Build an in-memory **concept inventory**: every distinct concept mentioned, with its source(s) and first-mention context. Deduplicate synonyms.
 
@@ -1011,8 +1016,9 @@ What is <Name>?::<one-sentence definition>
 What is the formula for <X>?::<formula>
 When to AVOID <Name>?::<condition>
 
----
-**Sources:** `<slide-or-pdf-filename>`, [wikipedia](<url>)
+## Sources
+
+- [[L0X - Lecture Title]], slide <n>: `<slide-or-pdf-filename>`, [wikipedia](<url>)
 
 ````
 
@@ -1024,6 +1030,20 @@ When to AVOID <Name>?::<condition>
 - Flashcards use `::` (inline) - compatible with `obsidian-spaced-repetition`.
 - Frontmatter fields: `tags` (single classifier), `aliases`, `source`, `status` (`new` | `review` | `mastered`), `difficulty` (1–5), `created`, `exam-likely` (bool).
 - Target length: **250–500 words per atomic concept note**. Lean and hover-friendly.
+- `## Sources` names each source with its slide or page, in every vault type.
+
+**Evidence and limits (concept notes in `work` and `research` vaults):**
+
+- **Evidence:** at the end of `## Sources`, add one or two short lines copied word for word from the extract file, in the source's language, one callout per line:
+
+  ```markdown
+  > [!evidence] Q3 review, slide 12
+  > Churn is not driven by price.
+  ```
+
+  The title is the extract file name without its extension, then `slide`, `page` or `cell` (always in English) and the number, as in the extract's position heading. When the extract has no position headings, use the file name alone.
+- Copy a whole clause with its "not" or "only". Add no quotation marks and leave nothing out. If the goal check lists the line in `quote_not_in_source`, correct the note, never the extract.
+- **Limits:** `## Where it stops`, before `## Relations`, lists the caveats the source itself states, with nothing invented. Omit the section when the source states none.
 
 ---
 
@@ -1935,6 +1955,24 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 - **Stale notes:** for each extract file with a `note: [[<source note>]]` line, every note that matches one of its
   `## Named items` (file name or alias) must link to that source note, for example through its `## Update from` section.
   Report `<note> -> <source note>`.
+
+## 7. Evidence
+
+For every `> [!evidence] <extract file>, slide <n>` callout (or `page`, `cell`) outside code blocks, open
+`.vaultcraft/extract/<extract file>.md` and find the callout's text under the heading `## Slide <n>` (`## Page <n>`,
+`## Cell <n>`), up to the next such heading or `## Named items`. Report `<note> -> <citation>` (**quote not in source**) when:
+
+- the extract file does not exist, or it has position headings and the citation names none of them;
+- the text is not there word for word. Only Unicode form, spacing, a hyphen at a line break and curly or straight
+  quotation marks may differ. A changed or missing word, above all a "not", is a finding, and so is text that starts or ends inside a word or number.
+
+When the extract has no position headings (older vaults, Markdown sources), look for the text anywhere in it.
+
+## 8. Keep-out list
+
+Only when `.vaultcraft/keep-out.txt` exists (one phrase per line): look for each phrase in every note's text, front matter,
+file name and folder name, as whole words in any letter case. Report the note and the phrase's line number in that file,
+never the phrase itself; write `***` for it in a file name.
 
 ## Report
 
