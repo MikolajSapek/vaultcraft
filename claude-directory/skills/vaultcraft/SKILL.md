@@ -79,7 +79,7 @@ For `studies`/`teaching`, add a follow-up `Templates` — Yes both (Recommended)
 [end block]
 
 Ask question 5 only when you can write to the user's own disk (see Step 5), and question 7 only for
-`work` and `research` (what it does and does not cover: item 12 in `references/phase-0-1-intake`).
+`work` and `research` (what it covers, and the inflected forms of names to propose: item 12 in `references/phase-0-1-intake`).
 INCREMENTAL mode: skip Batches A and B, run only Batch C for new sources.
 
 ## Step 4 — Restate the plan, then confirm

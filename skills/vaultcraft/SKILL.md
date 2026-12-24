@@ -77,7 +77,7 @@ For `studies`/`teaching`, add a follow-up `Templates` — Yes both (Recommended)
 ```
 
 Ask question 5 only when you can write to the user's own disk (see Step 5), and question 7 only for
-`work` and `research` (what it does and does not cover: item 12 in `references/phase-0-1-intake.md`).
+`work` and `research` (what it covers, and the inflected forms of names to propose: item 12 in `references/phase-0-1-intake.md`).
 INCREMENTAL mode: skip Batches A and B, run only Batch C for new sources.
 
 ## Step 4 — Restate the plan, then confirm
@@ -117,7 +117,7 @@ do NOT run Phase 1 AskUserQuestion. Start at Phase 0 with these LOCKED PARAMETER
 - deadline: <…>
 - vault_path: <…>
 - sources: <…>
-- keep_out: <phrases, or none>
+- keep_out: <phrases and confirmed inflected forms, or none>
 - mode: BOOTSTRAP | INCREMENTAL | RESUME
 Run the full phase pipeline and write the vault. Print status footers as specified.
 ```

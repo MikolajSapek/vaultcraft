@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 - Evidence: concept notes in `work` and `research` vaults carry one or two lines copied from the source in a `> [!evidence] <extract file>, slide <n>` callout. The goal check lists a line that is not on the cited slide, page or cell in `quote_not_in_source`. Extract files now put each slide, page or cell under its own heading; in older extracts without these headings the line may stand anywhere.
 - "Where it stops": a short section in the same notes with the caveats the source itself states.
-- Keep-out list: optional phrases in `.vaultcraft/keep-out.txt` that no note may contain. The goal check lists hits in `keep_out_hit` by note and line number, never the phrase. Extract files and embedded source files still contain the phrases, so the vault folder is not anonymised.
+- Keep-out list: optional phrases in `.vaultcraft/keep-out.txt` that no note may contain. The goal check lists hits in `keep_out_hit` by note and line number, never the phrase. Matching is exact, so the intake proposes the inflected forms of each name (Polish, German and similar) and lists the ones you confirm. Extract files and embedded source files still contain the phrases, so the vault folder is not anonymised.
 
 The idea for the source check and the keep-out list comes from [icm-architect](https://github.com/RinDig/icm-architect) (MIT); the implementation is our own.
 

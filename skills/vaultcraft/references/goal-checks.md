@@ -63,7 +63,8 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 
 For every `> [!evidence] <extract file>, slide <n>` callout (or `page`, `cell`) outside code blocks, open
 `.vaultcraft/extract/<extract file>.md` and find the callout's text under the heading `## Slide <n>` (`## Page <n>`,
-`## Cell <n>`), up to the next such heading or `## Named items`. Report `<note> -> <citation>` (**quote not in source**) when:
+`## Cell <n>`), up to the next such heading or `## Named items`. A citation that already
+ends the file name in its extension is fine. Report `<note> -> <citation>` (**quote not in source**) when:
 
 - the extract file does not exist, or it has position headings and the citation names none of them;
 - the text is not there word for word. Only Unicode form, spacing, a hyphen at a line break and curly or straight
@@ -75,7 +76,8 @@ When the extract has no position headings (older vaults, Markdown sources), look
 
 Only when `.vaultcraft/keep-out.txt` exists (one phrase per line): look for each phrase in every note's text, front matter,
 file name and folder name, as whole words in any letter case. Report the note and the phrase's line number in that file,
-never the phrase itself; write `***` for it in a file name.
+never the phrase itself; write `***` for it in a file name. Matching is exact: an inflected form counts only when it has
+its own line, so propose missing forms to the user and add those they confirm.
 
 ## Report
 

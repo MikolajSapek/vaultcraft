@@ -465,7 +465,7 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
     Code identifiers, code comments, and library names always stay in English regardless of vault language. Wikilink targets stay in the chosen vault language (e.g., `[[Cross-Entropie]]` in a German vault, `[[Entropía Cruzada]]` in Spanish).
 
-12. **Phrases to keep out?** (`work` and `research` only) - write them to `<vault>/.vaultcraft/keep-out.txt`, one per line, before Phase 2; add to an existing file, never replace it. No note may contain one, in its text, front matter, file name or folder name: use a role instead ("the client"), and pick another evidence line rather than change one. Name extract files and files copied into the vault without the phrases too, because notes cite and embed them. The goal check reports a hit in `keep_out_hit` by line number; never print the phrases in a report. Tell the user plainly: **this does not anonymise the vault folder.** The extract files, embedded source files and `keep-out.txt` still contain the phrases, and `.vault-progress.md` may.
+12. **Phrases to keep out?** (`work` and `research` only) - write them to `<vault>/.vaultcraft/keep-out.txt`, one per line, before Phase 2; add to an existing file, never replace it. Matching is exact, so `Jan Żółw` does not catch `Janem Żółwiem`: in the plan confirmation, propose the inflected forms of each name (Polish, German and similar languages) and write each form the user confirms on its own line. No note may contain one, in its text, front matter, file name or folder name: use a role instead ("the client"), and pick another evidence line rather than change one. Name extract files and files copied into the vault without the phrases too, because notes cite and embed them. The goal check reports a hit in `keep_out_hit` by line number; never print the phrases in a report. Tell the user plainly: **this does not anonymise the vault folder.** The extract files, embedded source files and `keep-out.txt` still contain the phrases, and `.vault-progress.md` may.
 
 Minimum answers required before proceeding: 1 (vault type), 2 (name), 3 (goal), 4 (priorities), 8 (explanation styles), 9 (path), 10 (sources). For `studies` type, also require 5 (deadline).
 
@@ -1960,7 +1960,8 @@ For every ` ```mermaid ` block (also inside callouts, where each line starts wit
 
 For every `> [!evidence] <extract file>, slide <n>` callout (or `page`, `cell`) outside code blocks, open
 `.vaultcraft/extract/<extract file>.md` and find the callout's text under the heading `## Slide <n>` (`## Page <n>`,
-`## Cell <n>`), up to the next such heading or `## Named items`. Report `<note> -> <citation>` (**quote not in source**) when:
+`## Cell <n>`), up to the next such heading or `## Named items`. A citation that already
+ends the file name in its extension is fine. Report `<note> -> <citation>` (**quote not in source**) when:
 
 - the extract file does not exist, or it has position headings and the citation names none of them;
 - the text is not there word for word. Only Unicode form, spacing, a hyphen at a line break and curly or straight
@@ -1972,7 +1973,8 @@ When the extract has no position headings (older vaults, Markdown sources), look
 
 Only when `.vaultcraft/keep-out.txt` exists (one phrase per line): look for each phrase in every note's text, front matter,
 file name and folder name, as whole words in any letter case. Report the note and the phrase's line number in that file,
-never the phrase itself; write `***` for it in a file name.
+never the phrase itself; write `***` for it in a file name. Matching is exact: an inflected form counts only when it has
+its own line, so propose missing forms to the user and add those they confirm.
 
 ## Report
 

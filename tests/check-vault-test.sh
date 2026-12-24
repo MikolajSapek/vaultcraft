@@ -202,4 +202,13 @@ rm "${W}/Concepts/Plan_Bob Stone Works_v2.md"
 printf 'See [[Churn]] and [[Meeting]].\n' > "${W}/Concepts/Other.md"
 python3 "${CHECK}" "${W}" >/dev/null || { python3 "${CHECK}" "${W}"; fail "near miss reported as a keep-out hit"; }
 
+# Matching is exact: an inflected form is caught only when it is listed on its own line.
+printf 'We met with Janem Żółwiem. [[Churn]] [[Other]]\n' > "${W}/Concepts/Meeting.md"
+printf 'Jan Żółw\n' > "${W}/.vaultcraft/keep-out.txt"
+out="$(python3 "${CHECK}" "${W}" --json || true)"
+[ "$(get keep_out_hit)" = '[]' ] || fail "unlisted inflected form: $(get keep_out_hit)"
+printf 'Janem Żółwiem\n' >> "${W}/.vaultcraft/keep-out.txt"
+out="$(python3 "${CHECK}" "${W}" --json || true)"
+[ "$(get keep_out_hit)" = '["Concepts/Meeting.md (keep-out.txt line 2)"]' ] || fail "listed inflected form: $(get keep_out_hit)"
+
 echo "check_vault.py: all checks passed"
