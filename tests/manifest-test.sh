@@ -106,10 +106,20 @@ echo "manifests: all checks passed (version ${v_claude})"
 # Claude directory build: fresh and only the file types an unverified organisation may ship
 tmp_dir="$(mktemp -d)"; trap 'rm -rf "${tmp_dir}"' EXIT
 bash scripts/build-claude-directory.sh "${tmp_dir}/cd"
-diff -r "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ is stale: run scripts/build-claude-directory.sh"
+diff -r -x .DS_Store "${tmp_dir}/cd" claude-directory >/dev/null || fail "claude-directory/ is stale: run scripts/build-claude-directory.sh"
 bash scripts/build-antigravity.sh "${tmp_dir}/ag"
-diff -r "${tmp_dir}/ag" antigravity >/dev/null || fail "antigravity/ is stale: run scripts/build-antigravity.sh"
-[ ! -e antigravity/agents ] || fail "antigravity/ must not ship the Claude agents (agy plugin validate refuses them)"
+diff -r -x .DS_Store "${tmp_dir}/ag" antigravity >/dev/null || fail "antigravity/ is stale: run scripts/build-antigravity.sh"
+for ag_agent in vaultcraft vaultcraft-extractor vaultcraft-drafter vaultcraft-writer; do
+  [ -f "antigravity/agents/${ag_agent}.md" ] || fail "antigravity/agents/${ag_agent}.md missing"
+  grep -q '^tools: \[' "antigravity/agents/${ag_agent}.md" || fail "antigravity/agents/${ag_agent}.md tools must be a YAML/JSON list"
+  ! grep -qE '^tools: .*"(Read|Write|Edit|MultiEdit|Glob|Grep|Bash|WebSearch|WebFetch|Agent|Skill|AskUserQuestion)"' "antigravity/agents/${ag_agent}.md" \
+    || fail "antigravity/agents/${ag_agent}.md tools must use Antigravity native names (read_file, write_file, ...)"
+  grep -q '^subagent: true$' "antigravity/agents/${ag_agent}.md" || fail "antigravity/agents/${ag_agent}.md must set subagent: true"
+  grep -qE '^model: (inherit|pro|flash|flash_lite)$' "antigravity/agents/${ag_agent}.md" || fail "antigravity/agents/${ag_agent}.md has invalid Antigravity model tier"
+done
+if command -v agy >/dev/null 2>&1; then
+  agy plugin validate "${tmp_dir}/ag" --strict >/dev/null || fail "antigravity/ failed agy plugin validate --strict"
+fi
 while IFS= read -r f; do
   case "${f}" in
     */LICENSE|*/NOTICE) ;;
