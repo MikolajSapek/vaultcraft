@@ -173,7 +173,8 @@ Transform scattered inputs - lecture slides (PDF/PPTX), lab scripts (.py, .ipynb
    for a list you can split into fix briefs). It needs only Python's standard library and
    runs in every host with code execution, so it costs nothing extra. It reports coverage
    (named items in `.vaultcraft/extract/*.md` without a note), broken links, orphans, concept
-   notes without definition or example, and lectures that miss their concepts. Extraction
+   notes without definition or example, lectures that miss their concepts, cited lines that are
+   not in the source, and keep-out phrases. Extraction
    files must end with `## Named items`, one item per line, for coverage to count.
 
    **The work loop.** Run it once per source batch (one lecture, lab or paper set):

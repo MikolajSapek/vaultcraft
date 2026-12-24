@@ -15,6 +15,9 @@ the goal written at the start of a run:
   sources   each lecture, lab or paper note is linked from a note that is not navigation;
             each extract file names its source note (`note: [[...]]`), and every note for
             one of its named items links back to that note (reconciled on later runs)
+  evidence  each line in a `> [!evidence] <extract file>, slide <n>` callout is in that
+            extract, word for word, under that slide, page or cell
+  keep-out  no note holds a phrase from .vaultcraft/keep-out.txt (one per line)
 
 Usage:  python3 check_vault.py <vault> [--json]
 Exit code 0 when the goal is met, 1 when something is left to do.
@@ -31,6 +34,10 @@ LIST_CAP = 50
 SKIP_DIRS = {".obsidian", ".vaultcraft", ".trash", ".git", "_templates", "templates"}
 
 VISUAL_RE = re.compile(r"^(?:\s*>)*\s*(?:```|~~~)\s*mermaid|!\[\[[^\]]+\.(?:png|jpe?g|gif|svg|webp)(?:\|[^\]]*)?\]\]|!\[[^\]]*\]\([^)]+\.(?:png|jpe?g|gif|svg|webp)\)", re.M | re.I)
+POSITION_RE = re.compile(r"^## (?:(slide|page|cell) (\d+)\b|Named items)", re.M | re.I)
+CITATION_RE = re.compile(r"(.+?),\s*(slide|page|cell) (\d+)", re.I)
+EVIDENCE_RE = re.compile(r"\s*\[!evidence\][+-]?(.*)", re.I)
+LINE_BREAK_HYPHEN = "\0"
 LINK_RE = re.compile(r"(!?)\[\[([^\]|#^]+)(?:[|#^][^\]]*)?\]\]")
 
 
@@ -152,6 +159,100 @@ def named_items(root):
     return items
 
 
+def plain(text):
+    """Unicode, quote-mark and whitespace differences removed; a hyphen at a line break becomes a marker,
+    because only the reader knows whether it splits a word or belongs to a compound."""
+    text = unicodedata.normalize("NFC", text)
+    text = re.sub("[\u201c\u201d\u201e\u201f]", '"', re.sub("[\u2018\u2019\u201a\u201b]", "'", text))
+    text = re.sub(r"(?<=[^\W\d_])[-\u00ad][ \t]*\r?\n\s*(?=[^\W\d_])", LINE_BREAK_HYPHEN, text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def in_source(quote, source):
+    """The quote is in the source, and does not start or end inside a word, compound or number."""
+    hyphens = {LINE_BREAK_HYPHEN: f"[-{LINE_BREAK_HYPHEN}]?", "-": f"[-{LINE_BREAK_HYPHEN}]"}
+    body = f"{LINE_BREAK_HYPHEN}?".join(hyphens.get(c, re.escape(c)) for c in quote)
+    head = r"(?<![\w\0-])(?<!\d[.,])" if quote[0].isalnum() else ""
+    tail = r"(?![\w\0]|-\w|[.,]\d)" if quote[-1].isalnum() else ""
+    return bool(re.search(head + body + tail, source))
+
+
+def extracts(root):
+    """Extract key -> (whole text, {(kind, number): text}); no positions when it has no position headings."""
+    out = {}
+    folder = os.path.join(root, ".vaultcraft", "extract")
+    for f in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not f.endswith(".md"):
+            continue
+        with open(os.path.join(folder, f), encoding="utf-8-sig", errors="replace") as fh:
+            text = fh.read()
+        marks = list(POSITION_RE.finditer(text))
+        parts = {}
+        for m, end in zip(marks, [n.start() for n in marks[1:]] + [len(text)]):
+            if m.group(1):
+                at = (m.group(1).lower(), int(m.group(2)))
+                parts[at] = f"{parts.get(at, '')} {plain(text[m.end():end])}"
+        out[key(base_name(f))] = (plain(text), parts)
+    return out
+
+
+def evidence(text):
+    """(citation, quoted text) of every `> [!evidence]` callout outside code blocks."""
+    out, inside = [], False
+    for line in re.sub(r"^```.*?^```", "", text, flags=re.M | re.S).splitlines():
+        m = re.match(r"\s*>(.*)", line)
+        title = EVIDENCE_RE.match(m.group(1)) if m else None
+        if title:
+            out.append((title.group(1).strip(), []))
+        elif m and inside:
+            out[-1][1].append(m.group(1))
+        inside = bool(title or (m and inside))
+    return [(cited, plain("\n".join(lines))) for cited, lines in out]
+
+
+def evidence_problem(cited, quote, sources):
+    m = CITATION_RE.fullmatch(cited)
+    whole = sources.get(key(base_name(cited)))  # a file name may itself end in ", page 3"
+    text, parts = whole or (sources.get(key(base_name(m.group(1)))) if m else None) or (None, None)
+    if text is None:
+        return "no such extract file"
+    if parts:
+        if whole or not m:
+            return "slide, page or cell missing"
+        text = parts.get((m.group(2).lower(), int(m.group(3))))
+        if text is None:
+            return "no such slide, page or cell in the extract"
+    return None if quote and in_source(quote, text) else "text not found there"
+
+
+def keep_out(root):
+    """(line number, pattern) for each phrase in .vaultcraft/keep-out.txt; `_` and line breaks end a word."""
+    path = os.path.join(root, ".vaultcraft", "keep-out.txt")
+    if not os.path.isfile(path):
+        return []
+    with open(path, encoding="utf-8-sig", errors="replace") as fh:
+        phrases = [unicodedata.normalize("NFC", line).split() for line in fh]
+    return [(n, re.compile(r"(?<![^\W_])" + r"[\s>]+".join(map(re.escape, words)) + r"(?![^\W_])", re.I))
+            for n, words in enumerate(phrases, 1) if words]
+
+
+def masked(name, phrases):
+    """The name with every phrase as ***; overlapping phrases are hidden as one, so no part is left over."""
+    hidden = {i for _, pattern in phrases for m in pattern.finditer(name) for i in range(*m.span())}
+    return "".join("***" if i in hidden and i - 1 not in hidden else c for i, c in enumerate(name)
+                   if i not in hidden or i - 1 not in hidden)
+
+
+def keep_out_hits(root, notes):
+    """Note and line number only: the phrase is never printed, so it is masked in file names too."""
+    phrases, hits = keep_out(root), []
+    for path in sorted(notes):
+        name, text = (unicodedata.normalize("NFC", x) for x in (path, notes[path]))
+        hits += [f"{masked(name, phrases)} (keep-out.txt line {n})"
+                 for n, pattern in phrases if pattern.search(name) or pattern.search(text)]
+    return hits
+
+
 def check(root):
     notes, files = read_vault(root)
     paths = sorted(notes)
@@ -249,6 +350,14 @@ def check(root):
         if s_path and n_path and n_path != s_path and s_path not in outbound[n_path]:
             stale.add(f"{base_name(n_path)} -> {base_name(s_path)}")
 
+    sources = extracts(root)
+    unproven = []
+    for p in paths:
+        for cited, quote in evidence(notes[p]):
+            problem = evidence_problem(cited, quote, sources)
+            if problem:
+                unproven.append(f"{base_name(p)} -> {cited or '(no source)'}: {problem}")
+
     result = {
         "notes": len(notes),
         "coverage_missing": uncovered,
@@ -258,6 +367,8 @@ def check(root):
         "source_unlinked": source_unlinked,
         "extract_without_note": without_note,
         "stale_note": sorted(stale),
+        "quote_not_in_source": unproven,
+        "keep_out_hit": keep_out_hits(root, notes),
     }
     result["no_notes"] = [] if notes else ["the vault has no notes yet"]
     result["done"] = not any(v for k, v in result.items() if isinstance(v, list))

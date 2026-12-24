@@ -6,7 +6,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CHECK="${REPO_ROOT}/skills/vaultcraft/scripts/check_vault.py"
 V="$(mktemp -d)"
-trap 'rm -rf "${V}"' EXIT
+W="$(mktemp -d)"
+trap 'rm -rf "${V}" "${W}"' EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
 mkdir -p "${V}/Concepts" "${V}/Lectures" "${V}/.vaultcraft/extract" "${V}/Assets"
@@ -115,5 +116,99 @@ case "$(get missing_visual)" in *"From Template"*) fail "concept template has no
 if grep -nE '^[a-z_-]+: \[\[' skills/vaultcraft/references/*.md skills/vaultcraft/templates/*.md; then
   fail "unquoted [[link]] in a frontmatter example"
 fi
+
+# Evidence and keep-out list, in a vault of their own. Without either feature both lists are empty.
+[ "$(get quote_not_in_source)" = '[]' ] || fail "vault without evidence: $(get quote_not_in_source)"
+[ "$(get keep_out_hit)" = '[]' ] || fail "vault without keep-out.txt: $(get keep_out_hit)"
+
+mkdir -p "${W}/Concepts" "${W}/.vaultcraft/extract"
+cat > "${W}/.vaultcraft/extract/Plan 2026.md" <<'MD'
+# Plan 2026
+note: [[Churn]]
+## Slide 1
+Churn is not driven by price. The team’s “north star” is retention.
+### A heading of the source itself
+Growth was 5.7% in state-of-
+the-art regions, with bet-
+   ter infor-
+mation.
+## Slide 2
+Zażółć gęślą jaźń w każdym kwartale.
+Results are ineffective in small samples.
+## Slide 12: Outlook
+Costs fall in the second year.
+## Named items
+- Churn (slide 1)
+MD
+printf '# Old\nnote: [[Churn]]\nSlide 3\nRetention beats acquisition in year two.\n## Named items\n- Churn (slide 3)\n' > "${W}/.vaultcraft/extract/Old.md"
+printf 'See [[Churn]].\n' | tee "${W}/Concepts/Other.md" > "${W}/Concepts/Third.md"
+
+# evidence <citation> <line...>: a note with one cited line; prints the findings.
+evidence() {
+  { printf -- '---\ntags: [concept]\n---\n> [!definition] Churn\n> Customers who leave.\n\n> [!example] Example\n> 5 of 100\n\n```mermaid\npie\n  "a" : 1\n```\n\n[[Other]] [[Third]]\n\n## Sources\n\n> [!evidence] %s\n' "$1"
+    shift; printf '> %s\n' "$@"; } > "${W}/Concepts/Churn.md"
+  out="$(python3 "${CHECK}" "${W}" --json || true)"
+  get quote_not_in_source
+}
+found() { local r; r="$(evidence "$@")"; [ "${r}" = '[]' ] || fail "evidence wrongly refused ($*): ${r}"; }
+refused() { local r; r="$(evidence "$@")"; case "${r}" in '["Churn -> '*) ;; *) fail "evidence wrongly accepted ($*): ${r}" ;; esac; }
+
+found   'Plan 2026, slide 1' 'Churn is not driven by price.'
+found   'plan 2026.md, Slide 1' "The team's \"north star\" is" '  retention.'       # quotes, whitespace, key spelling
+found   'Plan 2026, slide 1' 'Growth was 5.7% in state-of-the-art regions, with better information.'
+found   'Plan 2026, slide 2' 'Zażółć gęślą jaźń'
+found   'Plan 2026, slide 2' "$(python3 -c 'import unicodedata; print(unicodedata.normalize("NFD", "Zażółć gęślą jaźń"))')"
+found   'Plan 2026, slide 12' 'Costs fall in the second year.'                     # titled position heading
+found   'Old, slide 3' 'Retention beats acquisition'                               # older extract: anywhere in it
+found   'Old' 'Retention beats acquisition'                                        # source without positions
+refused 'Plan 2026, slide 2' 'Churn is not driven by price.'                       # wrong slide
+refused 'Plan 2026, slide 9' 'Churn is not driven by price.'                       # no such slide
+refused 'Plan 2026, page 1' 'Churn is not driven by price.'                        # slides, not pages
+refused 'Plan 2026' 'Churn is not driven by price.'                                # position left out
+refused 'Plan 2026, slide 1' 'Churn is not caused by price.'                       # altered word
+refused 'Plan 2026, slide 1' 'Churn is driven by price.'                           # dropped negation
+refused 'Plan 2026, slide 2' 'Results are effective in small samples.'
+refused 'Plan 2026, slide 2' 'effective in small samples.'                         # cut inside a word
+refused 'Plan 2026, slide 1' 'Growth was 5'                                        # cut inside a number
+refused 'Plan 2026, slide 2' 'Zazolc gesla jazn'                                   # lost diacritics
+refused 'Plan 2027, slide 1' 'Churn is not driven by price.'                       # unknown source
+refused 'Old, slide 3' 'Retention beats price'
+refused 'Plan 2026, slide 1' ''                                                    # no line at all
+
+# Two callouts in a row are two citations; the historical callout and code samples are not evidence.
+found   'Plan 2026, slide 1' 'Churn is not driven by price.' '[!evidence] Old' 'Retention beats acquisition'
+printf '\n> [!quote] Historical context\n> Invented in 1990.\n\n```markdown\n> [!evidence] Nowhere, slide 1\n> Sample.\n```\n' >> "${W}/Concepts/Churn.md"
+python3 "${CHECK}" "${W}" >/dev/null || { python3 "${CHECK}" "${W}"; fail "vault with sound evidence not reported done"; }
+
+# Keep-out list: whole words, any case, front matter and file names included; the phrase is never printed.
+printf 'Łódź Works\n\nBob\nice\nBob Stone\nStone Works\n' > "${W}/.vaultcraft/keep-out.txt"
+printf -- '---\nclient: "ŁÓDŹ works"\n---\nMet bob\n> stone; the price is a Łódź Workshop.\n[[Churn]] [[Other]]\n' > "${W}/Concepts/Meeting.md"
+printf 'See [[Churn]] and [[Meeting]] and [[Plan_Bob Stone Works_v2]].\n' > "${W}/Concepts/Other.md"
+printf 'Nothing here. [[Other]]\n' > "${W}/Concepts/Plan_Bob Stone Works_v2.md"
+out="$(python3 "${CHECK}" "${W}" --json || true)"
+[ "$(get keep_out_hit)" = '["Concepts/Meeting.md (keep-out.txt line 1)", "Concepts/Meeting.md (keep-out.txt line 3)", "Concepts/Meeting.md (keep-out.txt line 5)", "Concepts/Other.md (keep-out.txt line 3)", "Concepts/Other.md (keep-out.txt line 5)", "Concepts/Other.md (keep-out.txt line 6)", "Concepts/Plan_***_v2.md (keep-out.txt line 3)", "Concepts/Plan_***_v2.md (keep-out.txt line 5)", "Concepts/Plan_***_v2.md (keep-out.txt line 6)"]' ] \
+  || fail "keep-out hits: $(get keep_out_hit)"
+[ "$(get done)" = false ] || fail "keep-out hit reported done"
+for mode in --json --text; do
+  # Capture first: the checker exits 1 here, which pipefail would turn into "nothing found".
+  printed="$(python3 "${CHECK}" "${W}" "${mode}" || true)"
+  python3 -c 'import sys; t = sys.argv[1].casefold(); sys.exit(not t or any(p in t for p in ("łódź", "bob", "stone")))' "${printed}" \
+    || fail "${mode} report prints a keep-out phrase"
+done
+
+# Near misses only: longer words around the phrase are no hit.
+printf 'The price of a Łódź Workshop, bobstone. [[Churn]] [[Other]]\n' > "${W}/Concepts/Meeting.md"
+rm "${W}/Concepts/Plan_Bob Stone Works_v2.md"
+printf 'See [[Churn]] and [[Meeting]].\n' > "${W}/Concepts/Other.md"
+python3 "${CHECK}" "${W}" >/dev/null || { python3 "${CHECK}" "${W}"; fail "near miss reported as a keep-out hit"; }
+
+# Matching is exact: an inflected form is caught only when it is listed on its own line.
+printf 'We met with Janem Żółwiem. [[Churn]] [[Other]]\n' > "${W}/Concepts/Meeting.md"
+printf 'Jan Żółw\n' > "${W}/.vaultcraft/keep-out.txt"
+out="$(python3 "${CHECK}" "${W}" --json || true)"
+[ "$(get keep_out_hit)" = '[]' ] || fail "unlisted inflected form: $(get keep_out_hit)"
+printf 'Janem Żółwiem\n' >> "${W}/.vaultcraft/keep-out.txt"
+out="$(python3 "${CHECK}" "${W}" --json || true)"
+[ "$(get keep_out_hit)" = '["Concepts/Meeting.md (keep-out.txt line 2)"]' ] || fail "listed inflected form: $(get keep_out_hit)"
 
 echo "check_vault.py: all checks passed"

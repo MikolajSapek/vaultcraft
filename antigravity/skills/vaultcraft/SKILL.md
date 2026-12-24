@@ -73,15 +73,17 @@ For `studies`/`teaching`, add a follow-up `Templates` — Yes both (Recommended)
 4. Deadline / target date? (YYYY-MM-DD or "no rush")
 5. Vault path? (default: ~/Documents/ObsidianVaults/<name>/)
 6. Input sources? (file paths, folder paths, URLs, or files attached to this chat)
+7. Names or phrases to keep out of the notes? (one per line, or "none")
 ```
 
-Ask question 5 only when you can write to the user's own disk (see Step 5).
+Ask question 5 only when you can write to the user's own disk (see Step 5), and question 7 only for
+`work` and `research` (what it covers, and the inflected forms of names to propose: item 12 in `references/phase-0-1-intake.md`).
 INCREMENTAL mode: skip Batches A and B, run only Batch C for new sources.
 
 ## Step 4 — Restate the plan, then confirm
 
 Restate the locked answers as a short markdown block (type, format, depth, language,
-styles, flashcards, name, path, sources, mode) and an **Estimated time** line. Estimate
+styles, flashcards, name, path, sources, number of keep-out phrases, mode) and an **Estimated time** line. Estimate
 from the number of source files N: about (2 + 2N) to (3 + 4N) minutes, e.g. 1 file → 4-7 min,
 12 lectures → 26-51 min. Then ask one confirm question:
 Proceed (Recommended) · Adjust answers · Show estimated cost first.
@@ -115,6 +117,7 @@ do NOT run Phase 1 AskUserQuestion. Start at Phase 0 with these LOCKED PARAMETER
 - deadline: <…>
 - vault_path: <…>
 - sources: <…>
+- keep_out: <phrases and confirmed inflected forms, or none>
 - mode: BOOTSTRAP | INCREMENTAL | RESUME
 Run the full phase pipeline and write the vault. Print status footers as specified.
 ```

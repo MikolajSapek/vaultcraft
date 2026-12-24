@@ -131,6 +131,8 @@ When PDF/PPTX parsing fails, show a chip question instead of dumping the error: 
 
     Code identifiers, code comments, and library names always stay in English regardless of vault language. Wikilink targets stay in the chosen vault language (e.g., `[[Cross-Entropie]]` in a German vault, `[[Entropía Cruzada]]` in Spanish).
 
+12. **Phrases to keep out?** (`work` and `research` only) - write them to `<vault>/.vaultcraft/keep-out.txt`, one per line, before Phase 2; add to an existing file, never replace it. Matching is exact, so `Jan Żółw` does not catch `Janem Żółwiem`: in the plan confirmation, propose the inflected forms of each name (Polish, German and similar languages) and write each form the user confirms on its own line. No note may contain one, in its text, front matter, file name or folder name: use a role instead ("the client"), and pick another evidence line rather than change one. Name extract files and files copied into the vault without the phrases too, because notes cite and embed them. The goal check reports a hit in `keep_out_hit` by line number; never print the phrases in a report. Tell the user plainly: **this does not anonymise the vault folder.** The extract files, embedded source files and `keep-out.txt` still contain the phrases, and `.vault-progress.md` may.
+
 Minimum answers required before proceeding: 1 (vault type), 2 (name), 3 (goal), 4 (priorities), 8 (explanation styles), 9 (path), 10 (sources). For `studies` type, also require 5 (deadline).
 
 **Exception:** If the user provided answers in their initial prompt, skip asking those. Always ask vault type if it's not crystal clear.

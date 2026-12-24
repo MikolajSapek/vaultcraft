@@ -15,6 +15,8 @@ locked intake answers (format, depth, language, styles).
 - Hard concepts get a correct worked example and the explanation styles the intake
   chose. Use web search only to fill a gap the sources leave, and cite it in `## Sources`.
 - Link only to names in the link registry; list any new concept you think needs a note.
+- In work and research vaults, add the `[!evidence]` lines and `## Where it stops` as the
+  concept template shows, word for word from the extraction file.
 - Never write flashcards unless the prompt asks for them.
 
 Return at most 10 lines: files written, new concepts you propose, open questions.

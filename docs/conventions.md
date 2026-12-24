@@ -44,7 +44,9 @@ One named concept per file. The atomic unit of the vault.
 7. `## Simple explanation (ELI5)` - for math-heavy or abstract concepts
 8. `## Relations` - wikilinks to related notes
 9. `## Flashcards` - OPTIONAL, `::` syntax for spaced repetition. Omitted by default; include only when the user asked for flashcards during intake.
-10. `**Sources:**` line at the bottom
+10. `## Sources` at the bottom, each source with its slide or page
+
+In `work` and `research` vaults, `## Sources` also holds one or two `> [!evidence]` lines copied from the source, and `## Where it stops` (before `## Relations`) lists the source's own caveats. Format: [phase 4 rules](../skills/vaultcraft/references/phase-4-notes.md).
 
 Length target: **250–500 words** for standard depth.
 

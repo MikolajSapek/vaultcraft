@@ -53,6 +53,10 @@ For theoretical concepts: a real-world scenario.
 - **Use when:** condition 1, condition 2
 - **Avoid when:** condition 1, condition 2
 
+## Where it stops
+
+Only in work and research vaults: the caveats the source itself states. Omit the section when it states none.
+
 ## Relations
 
 - Broader concept: [[Broader Concept]]
@@ -77,5 +81,7 @@ When would you use Concept Name over Alternative?::Brief comparison.
 
 ## Sources
 
-- [[L0X - Lecture Title]]
-- Original paper: Author et al. (Year)
+- [[L0X - Lecture Title]], slide 7
+- Original paper: Author et al. (Year), page 3
+
+Only in work and research vaults: one or two callouts that start `> [!evidence] <extract file name without extension>, slide 7`, each with one line copied word for word from the extract file. Else drop this paragraph.

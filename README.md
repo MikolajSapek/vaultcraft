@@ -32,6 +32,7 @@ Turns slides, notes and papers into a linked, visual [Obsidian](https://obsidian
 
 - Extraction runs on Haiku, exemplar notes on Sonnet, bulk writing on Haiku; your session's model plans and decides.
 - `scripts/check_vault.py` runs on your machine and loops until coverage, links, definitions, examples and visuals pass.
+- In work and research vaults it also checks that every cited source line is really on the slide or page it names, and that no note contains a phrase from your optional keep-out list (`.vaultcraft/keep-out.txt`). The list does not anonymise the vault folder: the extracted text and the embedded source files still contain those phrases.
 
 ### Adding material later
 

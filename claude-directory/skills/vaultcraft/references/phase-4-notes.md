@@ -122,8 +122,9 @@ What is <Name>?::<one-sentence definition>
 What is the formula for <X>?::<formula>
 When to AVOID <Name>?::<condition>
 
----
-**Sources:** `<slide-or-pdf-filename>`
+## Sources
+
+- [[L0X - Lecture Title]], slide <n>: `<slide-or-pdf-filename>`
 
 [end block]
 
@@ -135,6 +136,20 @@ When to AVOID <Name>?::<condition>
 - Flashcards use `::` (inline) - compatible with `obsidian-spaced-repetition`.
 - Frontmatter fields: `tags` (single classifier), `aliases`, `source`, `status` (`new` | `review` | `mastered`), `difficulty` (1–5), `created`, `exam-likely` (bool).
 - Target length: **250–500 words per atomic concept note**. Lean and hover-friendly.
+- `## Sources` names each source with its slide or page, in every vault type.
+
+**Evidence and limits (concept notes in `work` and `research` vaults):**
+
+- **Evidence:** at the end of `## Sources`, add one or two short lines copied word for word from the extract file, in the source's language, one callout per line:
+
+  [begin markdown block]
+  > [!evidence] Q3 review, slide 12
+  > Churn is not driven by price.
+  [end block]
+
+  The title is the extract file name without its extension, then `slide`, `page` or `cell` (always in English) and the number, as in the extract's position heading. When the extract has no position headings, use the file name alone.
+- Copy a whole clause with its "not" or "only". Add no quotation marks and leave nothing out. If the goal check lists the line in `quote_not_in_source`, correct the note, never the extract.
+- **Limits:** `## Where it stops`, before `## Relations`, lists the caveats the source itself states, with nothing invented. Omit the section when the source states none.
 
 ---
 

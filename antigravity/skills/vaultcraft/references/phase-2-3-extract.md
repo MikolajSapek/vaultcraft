@@ -44,6 +44,8 @@ Naming convention for non-study vaults:
 - Research papers: `{FirstAuthor}{Year}-fig{N}-{description}.png`
 - Reports: `{REPORT-SLUG}-fig{N}-{description}.png`
 
+**Position headings (every extract file):** put the full text of each slide, page or cell, word for word, under its own heading: `## Slide 4` for decks (also decks saved as PDF), `## Page 4` for documents, `## Cell 4` for notebooks, numbered from 1 in source order. A source without slides, pages or cells (Markdown, plain text) gets none. `## Named items` stays the last section. The goal check uses these headings to check cited lines (evidence rules in `references/phase-4-notes.md`).
+
 Build an in-memory **concept inventory**: every distinct concept mentioned, with its source(s) and first-mention context. Deduplicate synonyms.
 
 **Inventory depth check (mandatory before Phase 4):**
