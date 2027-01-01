@@ -5,22 +5,36 @@ on:
     branches: [main]
     paths:
       - '**.sh'
+      - 'plugin.json'
       - 'agents/**'
       - 'skills/**'
       - '.claude-plugin/**'
       - '.codex-plugin/**'
+      - '.cursor-plugin/**'
       - '.agents/**'
+      - 'claude-directory/**'
+      - 'antigravity/**'
+      - 'openai/**'
+      - 'scripts/**'
+      - 'tests/**'
       - 'CHANGELOG.md'
       - '.github/workflows/shellcheck.yml'
   pull_request:
     branches: [main]
     paths:
       - '**.sh'
+      - 'plugin.json'
       - 'agents/**'
       - 'skills/**'
       - '.claude-plugin/**'
       - '.codex-plugin/**'
+      - '.cursor-plugin/**'
       - '.agents/**'
+      - 'claude-directory/**'
+      - 'antigravity/**'
+      - 'openai/**'
+      - 'scripts/**'
+      - 'tests/**'
       - 'CHANGELOG.md'
       - '.github/workflows/shellcheck.yml'
 
